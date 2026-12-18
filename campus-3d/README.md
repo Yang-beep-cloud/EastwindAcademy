@@ -8,10 +8,19 @@
 | --- | --- |
 | 全图与步行切换 | M |
 | 行走、奔跑、互动 | WASD 或方向键、Shift、E |
+| 与人物交谈、参加楼前活动 | F 或点击交谈按钮 |
 | 俯视与第三人称切换 | C |
 | 第三人称环顾、缩放、回正 | 按住右键拖动或 J / L、滚轮、R |
 
 在导览中搜索「樱花」或「梧桐」可查看步行路线。西区和中区通过肥西路连接，东区和中区通过隧道连接，其他校区可从校车站前往。
+
+## 校园生活
+
+在地图上选择「本区人物」或搜索陈若禾，去东区学生公寓 230 接第一件委托。六校区的 218 个楼前互动点提供 22 类活动，36 位虚构人物有各自的问答。地图中的集章册可查看委托、相识记录和活动印章。
+
+![学生公寓楼长和对话选项](tools/qa/npc_conversation.png)
+
+[玩法和维护说明](CAMPUS_LIFE.md) · [食堂点餐](tools/qa/npc_menu.png) · [体育馆训练](tools/qa/npc_court.png) · [集章册](tools/qa/npc_journal.png)
 
 ## 模型与画面
 
@@ -28,6 +37,7 @@ godot --headless --editor --import
 godot --fixed-fps 60 res://tools/test_voxel_title.tscn
 godot --fixed-fps 60 res://tools/test_blender_campuses.tscn
 godot --fixed-fps 60 res://tools/test_blender_playable.tscn
+godot --fixed-fps 60 res://tools/test_campus_life.tscn -- --capture
 godot --fixed-fps 60 res://tools/test_native_student.tscn -- --capture
 godot --fixed-fps 60 res://tools/test_tree_avenues.tscn -- --capture
 godot --fixed-fps 60 res://tools/test_six_campus_views.tscn -- --capture

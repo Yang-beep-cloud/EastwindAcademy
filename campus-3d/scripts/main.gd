@@ -385,6 +385,20 @@ func _on_visit(place: Dictionary) -> void:
 	if campus:
 		campus.set_paused(true)
 	match kind:
+		"campus_life", "journal":
+			var panel := preload("res://scripts/world/campus_conversation.gd").new()
+			panel.campus = campus
+			if kind == "campus_life": panel.place = place
+			panel.route_requested.connect(func(id: String):
+				_close_overlay()
+				campus.set_atlas(true)
+				campus._choose_entry(campus.life.places[id])
+				campus.set_atlas(false))
+			panel.feature_requested.connect(func(marker: Dictionary):
+				_close_overlay()
+				if marker.get("id","") == "p10620": campus.experiment_approached = true
+				_on_visit(marker))
+			_open_panel(panel)
 		"course":
 			var cid := str(place.get("course", "physics"))
 			if cid == "physics" and not bool(Game.state.get("experiment", {}).get("completed", false)):
@@ -689,7 +703,7 @@ func _dismiss_panel(root: Control) -> void:
 func _show_guide() -> void:
 	_open_panel(_simple_card(
 		"欢迎来到校园",
-		"· 默认进入六校区立体像素校园，按 M 在全图与步行之间切换\n· WASD / 方向键移动，Shift 奔跑；靠近路牌按 E 互动\n· 教学楼课程、纪要、少年班奇遇、肥西路招募和恶龙试炼已接入\n· 西区⟷中区走肥西路，中区⟷东区走地下通道\n· 北区 / 南区 / 高新区到校车站乘校车（含过场与黑屏抵达）\n\n校园仍在按官方插画细化，未逐栋现场测绘。\n新手任务：完成纪要引导与一次答题，可领 1000 星石。",
+		"· 按 M 切换全图和步行。WASD / 方向键移动，Shift 奔跑\n· 地图选「本区人物」或搜陈若禾，沿青线走到学生公寓 230\n· 按 F 和人物交谈或参加楼前活动。在集章册查看委托和朋友\n· 路牌旁按 E 上课、做实验、参加试炼或乘校车\n· 西区和中区走肥西路，中区和东区走地下通道，其他校区乘校车\n\n楼前活动、人物和委托为游戏设定。\n完成纪要引导与一次课程答题，可领新手 1000 星石。",
 		func():
 			Game.state["guided"] = true
 			Game.save()

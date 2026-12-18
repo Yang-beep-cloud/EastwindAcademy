@@ -34,12 +34,13 @@ func prepare(campus: Node) -> void:
 		for marker in campus.markers:
 			if marker.id == steps[0].marker: leg = marker
 	else:
-		# A listed building with a known gameplay approach uses the verified
-		# interaction point. Other buildings have exterior destinations only.
-		for marker in campus.markers:
-			if marker.id == destination.id: leg = marker
-		if leg.is_empty() and destination.type == "building":
+		# The old course marker and the outdoor conversation can share a
+		# building ID. Route to exactly the entry that the player selected.
+		if destination.type == "building":
 			leg = {"kind":"building","id":destination.id,"label":destination.label}
+		else:
+			for marker in campus.markers:
+				if marker.id == destination.id: leg = marker
 	if not leg.is_empty(): replan(campus)
 
 func replan(campus: Node) -> void:
@@ -52,7 +53,8 @@ func replan(campus: Node) -> void:
 	retry_in = 1.0
 	cursor = 1
 	if leg.kind == "building":
-		points = router.route_to_building(last_plan,leg.id)
+		var stop:Vector3=campus.life.places[leg.id].stop
+		points = router.route(last_plan,stop)
 	else:
 		points = router.route(last_plan,campus.marker_position(leg))
 	metres_after.resize(points.size())
@@ -91,7 +93,7 @@ func hint(campus: Node) -> String:
 	if points.is_empty(): return "暂未找到可走路线 · 移到开阔处重试"
 	var left = remaining(campus.player.position)
 	if left < 1.3:
-		return ("已到建筑外侧 · " if leg.kind == "building" else "已到互动点 · ")+label
+		return ("已到楼外 · F 交谈 · " if leg.kind == "building" else "已到互动点 · ")+label
 	var index = mini(cursor,points.size()-1)
 	var offset = _flat(points[index]-campus.player.position)
 	var angle = atan2(offset.dot(campus.preview.projection_forward),offset.dot(campus.preview.projection_axis))

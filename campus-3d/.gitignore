@@ -12,3 +12,7 @@ tools/qa/*
 !tools/qa/east_yuquan_cherry_walk.png
 !tools/qa/cherry_walk_run_turn.gif
 !tools/qa/blender_playable_login_map.png
+!tools/qa/npc_conversation.png
+!tools/qa/npc_court.png
+!tools/qa/npc_journal.png
+!tools/qa/npc_menu.png

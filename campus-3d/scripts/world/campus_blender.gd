@@ -24,6 +24,11 @@ var last_gate = ""
 var active_marker: Dictionary = {}
 var selected_marker: Dictionary = {}
 var directory = preload("res://scripts/world/campus_atlas_directory.gd").new()
+var life := preload("res://scripts/world/campus_activities.gd").new()
+var neighbors
+var people_tab:Button
+var journal_button:Button
+var talk_button:Button
 var guide = preload("res://scripts/world/campus_wayfinder.gd").new()
 const PAGE_SIZE = 8
 var directory_mode = "marker"
@@ -64,6 +69,7 @@ func _ready() -> void:
 	regions = config.regions
 	transit = JSON.parse_string(FileAccess.get_file_as_string("res://data/reconstruction/campus_transit.json"))
 	directory.configure(regions,transit.bus_routes)
+	life.setup(directory)
 	_build_ui()
 	get_viewport().size_changed.connect(_resize_view)
 	var saved = str(Game.state.get("blender_campus_region",Game.state.get("full_campus_region","east")))
@@ -112,11 +118,11 @@ func is_walkable(at: Vector3) -> bool:
 	for marker in regions[region.id].markers:
 		if marker.get("mode","") == "tunnel" or marker.kind=="avenue": continue
 		var local = at-source_to_world(marker.position)
-		if absf(local.x-.9) < .875 and absf(local.z) < .31: return false
+		if absf(local.x-.9) < .875 and absf(local.z) < .35: return false
 		if marker.kind == "bus":
 			if absf(local.x)<1.85 and absf(local.z+2.1)<.5: return false
 			for offset in [-2.2,2.2]:
-				if absf(local.x-offset)<.315 and absf(local.z+1.8)<.315: return false
+				if absf(local.x-offset)<.345 and absf(local.z+1.8)<.345: return false
 	return true
 
 func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
@@ -172,6 +178,12 @@ func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
 	player.velocity = Vector3.ZERO
 	preview.previous_position = player.position
 	_build_marker_models()
+	neighbors=preload("res://scripts/world/campus_neighbors.gd").new()
+	neighbors.name="CampusNeighbors"
+	preview.world.add_child(neighbors)
+	neighbors.setup(life,id)
+	neighbors.visible=not map_open
+	talk_button.hide()
 	_frame_entry(desired,arrival_id)
 	if is_instance_valid(old):
 		remove_child(old)
@@ -365,6 +377,12 @@ func _build_ui() -> void:
 	lens_selector.tooltip_text = "滚轮调远近，或按 V 循环切换。仅改变镜头，不改变人物大小。"
 	lens_selector.item_selected.connect(_choose_walk_lens)
 	col.add_child(lens_selector)
+	talk_button=AppUI.button("",_speak)
+	talk_button.name="OutdoorTalk"
+	talk_button.focus_mode=Control.FOCUS_NONE
+	talk_button.add_theme_stylebox_override("normal",FIELD_THEME.frame(Color("23645d"),Color("74c6a4"),10,5))
+	col.add_child(talk_button)
+	talk_button.hide()
 	atlas = PanelContainer.new()
 	atlas.position = Vector2(24,196)
 	atlas.custom_minimum_size = Vector2(350,0)
@@ -372,10 +390,15 @@ func _build_ui() -> void:
 	ui.add_child(atlas)
 	var stack = AppUI.column(7)
 	atlas.add_child(stack)
-	stack.add_child(AppUI.label("校园导览",19,Color("ffd182")))
+	var heading:=AppUI.row(8)
+	heading.add_child(AppUI.expand(AppUI.label("校园导览",19,Color("ffd182"))))
+	journal_button=AppUI.button("集章册",func(): visit.emit({"kind":"journal"}))
+	journal_button.custom_minimum_size.y=30
+	heading.add_child(journal_button)
+	stack.add_child(heading)
 	atlas_search = LineEdit.new()
 	atlas_search.name = "CampusDirectorySearch"
-	atlas_search.placeholder_text = "搜索六校区：楼名、楼号、校车站…"
+	atlas_search.placeholder_text = "搜楼名、楼号、人物、活动或校车站"
 	atlas_search.clear_button_enabled = true
 	atlas_search.custom_minimum_size.y = 36
 	atlas_search.text_changed.connect(func(_text):
@@ -388,7 +411,8 @@ func _build_ui() -> void:
 	stack.add_child(filters)
 	marker_tab = AppUI.button("本区互动",func(): _directory_filter("marker"))
 	building_tab = AppUI.button("本区建筑",func(): _directory_filter("building"))
-	for tab in [marker_tab,building_tab]:
+	people_tab=AppUI.button("本区人物",func(): _directory_filter("person"))
+	for tab in [marker_tab,building_tab,people_tab]:
 		tab.custom_minimum_size.y = 32
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		filters.add_child(tab)
@@ -456,6 +480,8 @@ func _refresh_atlas() -> void:
 	directory_page = clampi(directory_page,0,pages-1)
 	marker_tab.disabled = query.is_empty() and directory_mode == "marker"
 	building_tab.disabled = query.is_empty() and directory_mode == "building"
+	people_tab.disabled = query.is_empty() and directory_mode == "person"
+	journal_button.text="集章册  %d / %d"%[life.journal().stamps.size(),life.places.size()]
 	atlas_count.text = ("%s · %d 项" % ["全校搜索" if not query.is_empty() else str(region.label),results.size()])
 	if pages > 1: atlas_count.text += "　%d / %d 页"%[directory_page+1,pages]
 	atlas_pages.visible = pages > 1
@@ -465,11 +491,16 @@ func _refresh_atlas() -> void:
 	for i in range(directory_page*PAGE_SIZE,mini(results.size(),(directory_page+1)*PAGE_SIZE)):
 		var entry = results[i]
 		var text: String = entry.label
+		if entry.type=="building":
+			if not str(entry.get("person","")).is_empty():
+				text=str(entry.person)+"  ·  "+life.short_label(life.places[entry.id])
+			else: text=life.short_label(life.places[entry.id])+"  ·  "+entry.activity
+			if life.journal().stamps.has(entry.id): text="✓  "+text
 		if not query.is_empty():
 			text = str(regions[entry.region].label)+" · "+text
 		var button = AppUI.button(text, _choose_entry.bind(entry))
 		button.clip_text = true
-		button.tooltip_text = text+("（建筑外观）" if entry.type == "building" else "（互动地点）")
+		button.tooltip_text = str(entry.label)+"  "+str(entry.get("activity","互动地点"))
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.add_theme_stylebox_override("normal",FIELD_THEME.frame(Color("1c3c4b"),Color("254855"),10,4))
 		button.custom_minimum_size.y = 33
@@ -515,7 +546,7 @@ func _sync_guidance() -> void:
 	atlas_inspect.text = "查看楼体"
 	atlas_clear.disabled = guide.destination.is_empty()
 	if guide.destination.is_empty():
-		atlas_trip.text = "蓝点是你，金点可互动。选择地点后显示步行路线。"
+		atlas_trip.text = "蓝色是你，金色是原有地点，薄荷绿是人物。选择地点后按 M 步行，靠近按 E 或 F。"
 		status.text = "选择地点查看路线" if map_open else "WASD / 方向键移动 · Shift 奔跑 · E 互动 · M 全图"
 		return
 	var target = str(regions[guide.destination.region].label)+" · "+str(guide.destination.label)
@@ -525,7 +556,8 @@ func _sync_guidance() -> void:
 	if guide.points.is_empty(): next = "没有已核实的可走路线"
 	atlas_trip.text = "目的地："+target+"\n"+next
 	if guide.leg.get("kind","") == "building" and not guide.points.is_empty():
-		atlas_trip.text += "（楼外落点，不代表楼门）"
+		var place:Dictionary=life.places[guide.leg.id]
+		atlas_trip.text += "　·　F "+str(place.category.title)
 	status.text = ("已选择目的地 · 青线为当前步行段" if not guide.points.is_empty() else "暂未找到路线 · 请移到开阔处") if map_open else guide.hint(self)
 
 func _inspect_guide_building() -> void:
@@ -605,6 +637,9 @@ func _choose_walk_lens(index: int) -> void:
 func set_atlas(value: bool) -> void:
 	if paused or is_transit_busy() or not is_instance_valid(preview): return
 	map_open = value
+	neighbors.visible=not value
+	talk_button.hide()
+	if value: _refresh_atlas()
 	_refresh_view_controls()
 	atlas.visible = value
 	if not value: atlas_search.release_focus()
@@ -619,6 +654,7 @@ func set_atlas(value: bool) -> void:
 func set_paused(value: bool) -> void:
 	paused = value
 	ui.visible = not value
+	if not value and map_open: _refresh_atlas()
 	_update_lock()
 
 func _update_lock() -> void:
@@ -677,6 +713,13 @@ func _in_reach(marker: Dictionary, automatic: bool) -> bool:
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(player) or paused or map_open or is_transit_busy(): return
+	var goal:=str(guide.leg.get("id","")) if guide.leg.get("kind","")=="building" else ""
+	neighbors.tick(delta,player,life,region.id,goal,Game.state.get("settings",{}).get("reduce_motion",false))
+	var near:Dictionary=neighbors.current
+	talk_button.visible=not near.is_empty()
+	if talk_button.visible:
+		var who:String=near.host.get("name",life.short_label(near))
+		talk_button.text="F  "+who+"  ·  "+str(near.category.title)
 	save_timer += delta
 	if save_timer >= 3:
 		save_timer = 0
@@ -704,11 +747,24 @@ func _process(delta: float) -> void:
 		status.text = str(active_marker.label)+" · 按 E 互动"
 		if guide.leg.get("id","") == active_marker.id and guide.leg.kind == "bus" and not guide.next_region.is_empty():
 			status.text = "按 E 乘校车 → "+str(regions[guide.next_region].label)+" · "+str(guide.destination.label)
+	elif not near.is_empty():
+		status.text=life.short_label(near)+"  ·  E 互动"
 	elif not guide.destination.is_empty():
 		status.text = guide.hint(self)
 	else:
 		status.text = "WASD / 方向键移动 · Shift 奔跑 · E 互动 · M 全图"
 	moved.emit(player.position)
+
+func _speak() -> void:
+	if paused or map_open or is_transit_busy(): return
+	var target:=str(guide.leg.get("id","")) if guide.leg.get("kind","")=="building" else ""
+	var place:=life.nearest(region.id,player.position,target,neighbors.actors)
+	if place.is_empty(): return
+	neighbors.greet(place,player)
+	var at:Vector3=neighbors.actors[place.id].position if neighbors.actors.has(place.id) else life.vec(place.geo.wall)
+	preview.student_body.face(at-player.position)
+	_save_position()
+	visit.emit(place)
 
 func _interact() -> void:
 	if paused or map_open or is_transit_busy(): return
@@ -719,7 +775,9 @@ func _interact() -> void:
 		if distance < nearest and _in_reach(value,false):
 			nearest = distance
 			marker = value
-	if marker.is_empty(): return
+	if marker.is_empty():
+		_speak()
+		return
 	match str(marker.kind):
 		"bus": open_station_menu()
 		"gate": request_gate(marker.id)
@@ -774,6 +832,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		elif event.physical_keycode == KEY_E:
 			_interact()
+			get_viewport().set_input_as_handled()
+		elif not map_open and event.physical_keycode == KEY_F:
+			_speak()
 			get_viewport().set_input_as_handled()
 		elif not map_open and event.physical_keycode == KEY_C:
 			_choose_perspective(not preview.third_person)

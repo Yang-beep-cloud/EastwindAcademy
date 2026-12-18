@@ -76,6 +76,12 @@ func _draw() -> void:
 		var outline = PackedVector2Array()
 		for corner in rim: outline.append(project(corner))
 		draw_polyline(outline,Color("fff0aa"),1.4,true)
+	for place in campus.life.regions[campus.region.id]:
+		if not place.host.is_empty(): _pin(project(place.stop),Color("7de2af"),false)
+	if campus.guide.leg.get("kind","")=="building":
+		var goal=project(campus.life.places[campus.guide.leg.id].stop).round()
+		_pin(goal,Color("ffbc53"),true)
+		draw_rect(Rect2(goal-Vector2(11,11),Vector2(22,22)),Color("ffe29b"),false,2)
 	for marker in campus.markers:
 		var at = project(campus.marker_position(marker))
 		_pin(at,Color("ffbe55"),false)
