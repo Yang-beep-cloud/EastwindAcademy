@@ -106,6 +106,8 @@ func initial() -> void:
 	c.guide.clear()
 	c._sync_guidance()
 	frame_place(life.places.p10665)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	await shot("residence",35)
 	check(c.talk_button.visible,"prompt at first residence")
 	await keypress(KEY_E)
@@ -300,14 +302,35 @@ func try_activity(p:Dictionary) -> void:
 			else: click("Return")
 		"stage": click("Act1")
 		"sports","youth":
-			if p.id=="p10777": await shot("court",22)
-			main.overlay.clock=0
-			click("Hit")
-			check(main.overlay.streak==0,"timing miss")
-			for i in 3:
-				main.overlay.clock=main.overlay.zone
+			if life.rules.training.get(p.id)=="投篮":
+				if p.category.id=="youth":
+					click("Outdoor")
+					check(c.guide.leg.kind=="court" and not c.guide.points.is_empty(),"the story routes to a real court")
+					c.player.position=c.guide.leg.stop
+					c.preview.previous_position=c.player.position
+					c.crowd.tick(.3,c.player,false)
+					c._speak()
+					c.guide.clear()
+				else:
+					check(main.overlay.indoor and not main.overlay.on_court(),"must walk in from gym entrance")
+					main.overlay.hero.position=Vector3(0,.04,4.45)
+					main.overlay._prepare()
+				if p.id=="p10777": await shot("court",12)
+				var basket=main.overlay.basket
+				for trial in 3:
+					basket.press()
+					basket.advance(1.32*basket.target_power())
+					basket.release()
+					for frame in 241: basket.advance(1./60.)
+				check(main.overlay.made==3,"scored three actual shots "+p.id)
+			else:
+				main.overlay.clock=0
 				click("Hit")
-			check(book.records[p.id]==3,"timing hits")
+				check(main.overlay.streak==0,"timing miss")
+				for i in 3:
+					main.overlay.clock=main.overlay.zone
+					click("Hit")
+				check(book.records[p.id]==3,"timing hits")
 		"office":
 			main.overlay.choices.get_child(0).pressed.emit()
 			check(not c.guide.destination.is_empty(),"route from office")

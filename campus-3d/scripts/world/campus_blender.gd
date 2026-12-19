@@ -26,6 +26,7 @@ var selected_marker: Dictionary = {}
 var directory = preload("res://scripts/world/campus_atlas_directory.gd").new()
 var life := preload("res://scripts/world/campus_activities.gd").new()
 var neighbors
+var crowd
 var people_tab:Button
 var journal_button:Button
 var talk_button:Button
@@ -182,6 +183,10 @@ func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
 	neighbors.name="CampusNeighbors"
 	preview.world.add_child(neighbors)
 	neighbors.setup(life,id)
+	crowd=preload("res://scripts/world/campus_crowd.gd").new()
+	crowd.name="CampusAfternoons"
+	neighbors.add_child(crowd)
+	crowd.setup(life,id,neighbors)
 	neighbors.visible=not map_open
 	talk_button.hide()
 	_frame_entry(desired,arrival_id)
@@ -398,7 +403,7 @@ func _build_ui() -> void:
 	stack.add_child(heading)
 	atlas_search = LineEdit.new()
 	atlas_search.name = "CampusDirectorySearch"
-	atlas_search.placeholder_text = "搜楼名、楼号、人物、活动或校车站"
+	atlas_search.placeholder_text = "搜人物、楼号、教室、篮球场或校车站"
 	atlas_search.clear_button_enabled = true
 	atlas_search.custom_minimum_size.y = 36
 	atlas_search.text_changed.connect(func(_text):
@@ -576,7 +581,7 @@ func _frame_guide() -> void:
 	if guide.points.is_empty():
 		if guide.leg.kind == "building": preview._focus_building(guide.leg.id)
 		else:
-			var at = marker_position(guide.leg)
+			var at = guide.leg.stop if guide.leg.kind=="court" else marker_position(guide.leg)
 			preview.style.overview_focus = [at.x,0,at.z]
 			preview.style.overview_size = 65.0
 			preview.set_overview(true)
@@ -715,11 +720,15 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(player) or paused or map_open or is_transit_busy(): return
 	var goal:=str(guide.leg.get("id","")) if guide.leg.get("kind","")=="building" else ""
 	neighbors.tick(delta,player,life,region.id,goal,Game.state.get("settings",{}).get("reduce_motion",false))
+	crowd.tick(delta,player,Game.state.get("settings",{}).get("reduce_motion",false))
 	var near:Dictionary=neighbors.current
-	talk_button.visible=not near.is_empty()
-	if talk_button.visible:
+	talk_button.visible=not near.is_empty() or not crowd.nearby.is_empty() or is_instance_valid(crowd.passer)
+	if not crowd.nearby.is_empty():
+		talk_button.text="F  投篮训练  ·  "+str(crowd.nearby.label)
+	elif not near.is_empty():
 		var who:String=near.host.get("name",life.short_label(near))
 		talk_button.text="F  "+who+"  ·  "+str(near.category.title)
+	elif talk_button.visible: talk_button.text="F  和路过的同学打招呼"
 	save_timer += delta
 	if save_timer >= 3:
 		save_timer = 0
@@ -747,6 +756,8 @@ func _process(delta: float) -> void:
 		status.text = str(active_marker.label)+" · 按 E 互动"
 		if guide.leg.get("id","") == active_marker.id and guide.leg.kind == "bus" and not guide.next_region.is_empty():
 			status.text = "按 E 乘校车 → "+str(regions[guide.next_region].label)+" · "+str(guide.destination.label)
+	elif not crowd.nearby.is_empty():
+		status.text="已到投篮区  ·  按 F 开始投篮"
 	elif not near.is_empty():
 		status.text=life.short_label(near)+"  ·  E 互动"
 	elif not guide.destination.is_empty():
@@ -757,9 +768,15 @@ func _process(delta: float) -> void:
 
 func _speak() -> void:
 	if paused or map_open or is_transit_busy(): return
+	var hoop:Dictionary=crowd.court_at(player.position)
+	if not hoop.is_empty():
+		visit.emit({"kind":"shoot","id":hoop.id})
+		return
 	var target:=str(guide.leg.get("id","")) if guide.leg.get("kind","")=="building" else ""
 	var place:=life.nearest(region.id,player.position,target,neighbors.actors)
-	if place.is_empty(): return
+	if place.is_empty():
+		crowd.say_hello(player.position)
+		return
 	neighbors.greet(place,player)
 	var at:Vector3=neighbors.actors[place.id].position if neighbors.actors.has(place.id) else life.vec(place.geo.wall)
 	preview.student_body.face(at-player.position)

@@ -9,6 +9,9 @@ var courses := {"physics":[],"software":[],"math":[]}
 var categories := {}
 var regions := {}
 var relief:Dictionary
+var routines:Dictionary
+var rooms:Dictionary
+var courts:Dictionary={}
 
 func _read(path: String) -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -17,6 +20,8 @@ func setup(directory) -> void:
 	rules = _read(DATA+"activities.json")
 	people = _read(DATA+"people.json")
 	relief = _read(DATA+"relief.json")
+	routines = _read(DATA+"routines.json")
+	rooms = _read(DATA+"rooms.json")
 	var locations:=_read(DATA+"locations.json")
 	var course_keys:={"physics":"physics","programming":"software","calculus":"math"}
 	for q in _read(DATA+"questions.json").questions:
@@ -42,7 +47,8 @@ func setup(directory) -> void:
 				category.text=rules.programs[b.id][1]
 			elif category.id=="sports" and rules.training.has(b.id):
 				category=category.duplicate()
-				category.title=rules.training[b.id]+"训练"
+				category.title="进馆打篮球" if b.id in rooms.gyms else rules.training[b.id]+"训练"
+				if b.id in rooms.gyms: category.text="走到场内白色脚印旁按 F 准备投篮。"
 			var host:Dictionary=people.hosts.get(b.id,{})
 			var item:={"id":b.id,"label":label,"region":region,"kind":"campus_life","type":"building",
 				"category":category,"host":host,"floors":floors[b.id],"parts":parts[b.id],
@@ -55,6 +61,26 @@ func setup(directory) -> void:
 		entry["person"]=place.host.get("name","")
 		entry["activity"]=place.category.title
 		entry.search+=" "+str(entry.person)+" "+str(place.host.get("role",""))+" "+str(entry.activity)
+		if rooms.classes.has(entry.id): entry.search+=" 教室 自习 "+str(rooms.classes[entry.id][0])
+		if entry.id in rooms.gyms: entry.search+=" 室内篮球场 打球 投篮"
+	for region in routines:
+		for row in routines[region].hoops:
+			if int(row.side)!=0: continue
+			var entry:Dictionary={"type":"court","kind":"court","region":region,"id":row.id,
+				"label":row.label,"stop":vec(row.mark),"search":row.label+" 篮球场 投篮 罚球 打球 "+directory.regions[region].label}
+			courts[row.id]=entry
+			directory.entries.append(entry)
+
+func nearest_court(place:Dictionary) -> String:
+	var distance:=INF
+	var goal:=""
+	for item in courts.values():
+		if item.region!=place.region: continue
+		var d:float=place.stop.distance_to(item.stop)
+		if d<distance:
+			goal=item.id
+			distance=d
+	return goal
 
 func classify(label: String, geo: Dictionary) -> Dictionary:
 	for category:Dictionary in rules.categories:

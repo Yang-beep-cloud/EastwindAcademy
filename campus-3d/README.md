@@ -9,6 +9,7 @@
 | 全图与步行切换 | M |
 | 行走、奔跑、互动 | WASD 或方向键、Shift、E |
 | 与人物交谈、参加楼前活动 | F 或点击交谈按钮 |
+| 在投篮区准备、调整方向、投篮 | F、A / D、按住空格后松开 |
 | 俯视与第三人称切换 | C |
 | 第三人称环顾、缩放、回正 | 按住右键拖动或 J / L、滚轮、R |
 
@@ -19,6 +20,12 @@
 在地图上选择「本区人物」或搜索陈若禾，去东区学生公寓 230 接第一件委托。六校区的 218 个楼前互动点提供 22 类活动，36 位虚构人物有各自的问答。地图中的集章册可查看委托、相识记录和活动印章。
 
 ![学生公寓楼长和对话选项](tools/qa/npc_conversation.png)
+
+沿路能遇到慢跑、背包上课、抱书赶路的同学。按 **M** 搜「教室」可找到 16 个自习入口。搜「篮球场」可导航到 18 块室外场地或 3 座体育馆。进馆后还需走到白色投篮圈附近才能开始训练。
+
+![课间路口](tools/qa/npc_daily_spawn.png)
+
+[教室自习](tools/qa/npc_daily_class.png) · [室外投篮](tools/qa/npc_daily_arc.png)
 
 [玩法和维护说明](CAMPUS_LIFE.md) · [食堂点餐](tools/qa/npc_menu.png) · [体育馆训练](tools/qa/npc_court.png) · [集章册](tools/qa/npc_journal.png)
 
@@ -38,6 +45,7 @@ godot --fixed-fps 60 res://tools/test_voxel_title.tscn
 godot --fixed-fps 60 res://tools/test_blender_campuses.tscn
 godot --fixed-fps 60 res://tools/test_blender_playable.tscn
 godot --fixed-fps 60 res://tools/test_campus_life.tscn -- --capture
+godot --fixed-fps 60 res://tools/test_campus_days.tscn -- --capture
 godot --fixed-fps 60 res://tools/test_native_student.tscn -- --capture
 godot --fixed-fps 60 res://tools/test_tree_avenues.tscn -- --capture
 godot --fixed-fps 60 res://tools/test_six_campus_views.tscn -- --capture

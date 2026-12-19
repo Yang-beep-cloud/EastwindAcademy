@@ -39,7 +39,7 @@ func find_entries(local: String, query: String, category: String) -> Array[Dicti
 	var far: Array[Dictionary] = []
 	for entry in entries:
 		if terms.is_empty():
-			if entry.region == local and (entry.type == category or (category=="person" and not str(entry.get("person","")).is_empty())): near.append(entry)
+			if entry.region == local and (entry.type == category or (category=="marker" and entry.type=="court") or (category=="person" and not str(entry.get("person","")).is_empty())): near.append(entry)
 			continue
 		var match_all = true
 		for term in terms:

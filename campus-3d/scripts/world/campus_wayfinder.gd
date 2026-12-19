@@ -36,7 +36,9 @@ func prepare(campus: Node) -> void:
 	else:
 		# The old course marker and the outdoor conversation can share a
 		# building ID. Route to exactly the entry that the player selected.
-		if destination.type == "building":
+		if destination.type == "court":
+			leg=destination
+		elif destination.type == "building":
 			leg = {"kind":"building","id":destination.id,"label":destination.label}
 		else:
 			for marker in campus.markers:
@@ -52,7 +54,9 @@ func replan(campus: Node) -> void:
 	last_plan = _flat(campus.player.position)
 	retry_in = 1.0
 	cursor = 1
-	if leg.kind == "building":
+	if leg.kind=="court":
+		points=router.route(last_plan,leg.stop)
+	elif leg.kind == "building":
 		var stop:Vector3=campus.life.places[leg.id].stop
 		points = router.route(last_plan,stop)
 	else:
@@ -93,6 +97,7 @@ func hint(campus: Node) -> String:
 	if points.is_empty(): return "暂未找到可走路线 · 移到开阔处重试"
 	var left = remaining(campus.player.position)
 	if left < 1.3:
+		if leg.kind=="court": return "已到球场 · F 投篮"
 		return ("已到楼外 · F 交谈 · " if leg.kind == "building" else "已到互动点 · ")+label
 	var index = mini(cursor,points.size()-1)
 	var offset = _flat(points[index]-campus.player.position)

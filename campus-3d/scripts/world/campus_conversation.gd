@@ -167,6 +167,11 @@ func _home() -> void:
 	_show_page(who+"    ·    "+where,hello,stamp)
 	if not delivery.is_empty(): _button("Deliver","交给对方 · "+delivery.item,_deliver.bind(delivery))
 	_button("Activity",place.category.title,_activity)
+	if life.rooms.classes.has(place.id):
+		_button("Classroom","进教室自习",func(): feature_requested.emit({"kind":"classroom","id":place.id}))
+	if place.id in life.rooms.gyms:
+		var outdoor:String=life.nearest_court(place)
+		if not outdoor.is_empty(): _button("Outdoor","导航到室外篮球场",func(): route_requested.emit(outdoor))
 	if not place.host.is_empty():
 		_button("Ask","聊聊这里",_chat)
 		if not task.is_empty(): _button("Errand","查看委托" if book.deliveries.has(place.id) else "有什么我能帮的？",_errand.bind(task))
@@ -315,8 +320,16 @@ func _activity() -> void:
 			for i in notes.size(): _button("Note"+str(i),notes[i],_note.bind(notes[i]))
 			_button("Write","自己写一句",_write_note)
 		"sports","youth":
-			streak=0
-			_train()
+			if life.rules.training.get(id,"")=="投篮":
+				if id in life.rooms.gyms:
+					feature_requested.emit({"kind":"gym","id":id})
+					return
+				var court:String=life.nearest_court(place)
+				message.text="沈星指了指球场的方向。\n「故事听完了，去篮下试试吧。到了白色脚印旁按 F，按住空格蓄力，松开出手。」"
+				_button("Outdoor","导航到"+str(life.courts[court].label),func(): route_requested.emit(court))
+			else:
+				streak=0
+				_train()
 		"stage":
 			if book.events.has(id): message.text="上次你选了「%s」，现在可以改选。"%book.events[id]
 			var acts:Array=life.rules.programs[id][2] if life.rules.programs.has(id) else ["诗歌朗诵","校园合唱","开场报幕"]

@@ -78,6 +78,9 @@ func _draw() -> void:
 		draw_polyline(outline,Color("fff0aa"),1.4,true)
 	for place in campus.life.regions[campus.region.id]:
 		if not place.host.is_empty(): _pin(project(place.stop),Color("7de2af"),false)
+	for court in campus.life.courts.values():
+		if court.region==campus.region.id:
+			_pin(project(court.stop),Color("fa8956"),campus.guide.leg.get("id","")==court.id)
 	if campus.guide.leg.get("kind","")=="building":
 		var goal=project(campus.life.places[campus.guide.leg.id].stop).round()
 		_pin(goal,Color("ffbc53"),true)

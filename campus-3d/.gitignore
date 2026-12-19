@@ -16,3 +16,6 @@ tools/qa/*
 !tools/qa/npc_court.png
 !tools/qa/npc_journal.png
 !tools/qa/npc_menu.png
+!tools/qa/npc_daily_spawn.png
+!tools/qa/npc_daily_class.png
+!tools/qa/npc_daily_arc.png
