@@ -1,6 +1,9 @@
 extends "res://scripts/world/blender_pixel_preview.gd"
 ## Use the D201 courtyard and the gameplay meshes while signing in. There is
 ## no collision world, roster selection, player input or saved state here.
+var clock:=preload("res://scripts/world/campus_clock.gd").new()
+var daylight:=preload("res://scripts/world/campus_daylight.gd").new()
+
 func _start_world() -> void:
 	set_physics_process(false)
 	set_process_input(false)
@@ -17,6 +20,10 @@ func _start_world() -> void:
 	camera.position=plaza+Vector3(-1.35,1.19,3.23)
 	camera.look_at(plaza+Vector3(1.20,1.13,.49))
 	world.get_node("WarmAfternoonSun").directional_shadow_max_distance=64.
+	daylight.sources.append(plaza+Vector3(-1.,2.9,1.8))
+	daylight.update(self,clock)
 
 func _process(delta: float) -> void:
+	clock.update()
+	daylight.update(self,clock)
 	if student_body: student_body.step(Vector3.ZERO,delta,false)

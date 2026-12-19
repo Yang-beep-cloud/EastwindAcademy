@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_lambert, specular_disabled;
 uniform vec4 tint: source_color = vec4(1.);
 uniform int finish = 0;
+uniform float lamps = 0.;
+uniform float occupancy = .6;
 varying vec3 point;
 varying vec3 face;
 
@@ -66,7 +68,11 @@ void fragment(){
         c=mix(glass,c,.19);
         c+=vec3(.093,.128,.135)*step(glint,3.)*fine;
         c=mix(c,ink(vec3(.98,.789,.443)),.79*step(.957,pane));
-        EMISSION=c*.31;
+        float room=dice(floor(wall/vec2(3.25,3.18))+floor(point.xz*.037));
+        float lit=lamps*smoothstep(1.-occupancy-.065,1.-occupancy+.065,room);
+        vec3 inside=mix(vec3(1.,.646,.296),vec3(1.,.884,.577),pane);
+        EMISSION=c*mix(.31,.14,lamps)+ink(inside)*lit*.85;
+        c*=1.-.56*lit;
     } else if(finish==6){
         vec2 ripple=floor(cell*vec2(.18,.5));
         float tick=floor(TIME*3.);
@@ -74,7 +80,7 @@ void fragment(){
         c=mix(ink(vec3(.152,.576,.718)),ink(vec3(.244,.766,.819)),.38+(patch-.5)*.3*middle);
         c+=.083*(sun-.5)*middle;
         c=mix(c,ink(vec3(.81,1.,.968)),.78*step(.93,sun)*step(mod(cell.y,2.),.1)*fine);
-        EMISSION=c*.14;
+        EMISSION=c*mix(.14,.045,lamps)+vec3(.28,.34,.6)*step(.954,sun)*fine*lamps;
     } else if(finish==7){
         vec2 shingles=uv*vec2(3.,2.);
         c=mix(c,ink(vec3(.226,.349,.449)),.16);

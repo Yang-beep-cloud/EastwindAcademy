@@ -6,6 +6,7 @@ signal covered
 signal finished
 
 var mode = "bus"
+var timetable
 var from_label = "东校区"
 var to_label = "高新校区"
 var reduce_motion = false
@@ -165,16 +166,19 @@ func _draw() -> void:
 
 func _draw_street(w: float,h: float) -> void:
 	var horizon=h*0.58
-	draw_rect(Rect2(0,h*0.34,w,h*0.24),Color("294b52"))
+	var day:float=timetable.daylight if timetable else 1.
+	var glow:float=timetable.twilight if timetable else 0.
+	draw_rect(Rect2(0,h*0.34,w,h*0.24),Color("182649").lerp(Color("294b52"),day).lerp(Color("be7365"),glow))
 	# Stylised scenery, not a reconstruction of a real campus bus route.
 	for i in range(12):
 		var bw=w/12.0
 		var bh=h*(0.10+float((i*7)%5)*0.018)
 		var x=float(i)*bw
-		draw_rect(Rect2(x,horizon-bh,bw-8,bh),Color("536568"))
+		draw_rect(Rect2(x,horizon-bh,bw-8,bh),Color("202943").lerp(Color("536568"),day))
 		for row in range(3):
 			for col in range(4):
-				draw_rect(Rect2(x+10+col*bw*0.19,horizon-bh+12+row*bh*0.23,bw*0.08,bh*0.10),Color("b9bb9f"))
+				var window:=Color("ffc676") if (i+row*3+col)%5<3 else Color("465175")
+				draw_rect(Rect2(x+10+col*bw*0.19,horizon-bh+12+row*bh*0.23,bw*0.08,bh*0.10),window.lerp(Color("b9bb9f"),day))
 	for i in range(18):
 		var x=float(i)*w/17.0
 		draw_rect(Rect2(x-3,horizon-25,6,28),Color("634e37"))

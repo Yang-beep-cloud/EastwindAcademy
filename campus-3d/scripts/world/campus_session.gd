@@ -12,6 +12,9 @@ var indoor:=false
 var classroom:=false
 var world:Node3D
 var camera:Camera3D
+var room_sun:DirectionalLight3D
+var glazing:StandardMaterial3D
+var light_time:=-1
 var original_camera:Dictionary={}
 var hero
 var basket
@@ -62,7 +65,8 @@ func _ready() -> void:
 		place=campus.life.places.get(row.credit,{})
 		basket=campus.crowd.courts[row.id]
 		camera=campus.preview.camera
-		original_camera={"transform":camera.transform,"fov":camera.fov,"near":camera.near,"projection":camera.projection,"size":camera.size}
+		original_camera={"transform":camera.transform,"fov":camera.fov,"near":camera.near,"projection":camera.projection,"size":camera.size,"environment":camera.environment}
+		if not camera.environment: campus.preview.follow.enter(camera)
 		hero=campus.preview.student_body
 		campus.route_ribbon.hide()
 	_hud()
@@ -108,6 +112,7 @@ func _room() -> void:
 	env.ambient_light_energy=.67
 	camera.environment=env
 	var sun:=DirectionalLight3D.new()
+	room_sun=sun
 	sun.light_color=Color("ffedc4")
 	sun.light_energy=.67 if classroom else .48
 	sun.rotation_degrees=Vector3(-49,-48,0)
@@ -115,6 +120,29 @@ func _room() -> void:
 	sun.directional_shadow_max_distance=45.
 	sun.shadow_bias=.036
 	world.add_child(sun)
+
+func _room_windows(building:MeshInstance3D) -> void:
+	# Change only this room's window glass. Books, court markings and
+	# ceiling panels use other materials on the very same Blender mesh.
+	for i in building.mesh.get_surface_count():
+		var mat:=building.get_active_material(i) as StandardMaterial3D
+		if mat and mat.resource_name.get_slice(".",0)=="Sky":
+			glazing=mat.duplicate()
+			glazing.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+			building.set_surface_override_material(i,glazing)
+			break
+	_indoor_light()
+
+func _indoor_light() -> void:
+	var clock=campus.timetable
+	if light_time==clock.seconds: return
+	light_time=clock.seconds
+	if glazing:
+		glazing.albedo_color=Color("202d57").lerp(Color("a2e1f2"),clock.daylight).lerp(Color("f8ac87"),clock.twilight)
+	room_sun.light_energy=lerpf(.24,.67 if classroom else .48,clock.daylight)
+	room_sun.light_color=Color("ffedc4").lerp(Color("ffb07a"),clock.twilight)
+	camera.environment.ambient_light_color=Color("fff0da").lerp(Color("e1f1ff"),clock.daylight)
+	camera.environment.ambient_light_energy=lerpf(.62,.67,clock.daylight)
 
 func _hud() -> void:
 	var top:=PanelContainer.new()
@@ -203,7 +231,7 @@ func _student(at:Vector3,i:int,face:Vector3,player:=false):
 
 func _class() -> void:
 	lesson=campus.life.rooms.classes[place.id]
-	Basket.piece(world,"Classroom")
+	_room_windows(Basket.piece(world,"Classroom"))
 	_label(world,lesson[1],Vector3(-1.62,2.48,-4.745),.0064)
 	chalk=_label(world,lesson[2],Vector3(.44,1.86,-4.744),.0055)
 	teacher=_student(Vector3(-1.8,0,-3.94),8,Vector3.BACK)
@@ -278,7 +306,9 @@ func _study(delta:float) -> void:
 
 func _gym() -> void:
 	# The roof and floor are one mesh. Let sunlight reach the players.
-	Basket.piece(world,"Gym").cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var hall:=Basket.piece(world,"Gym")
+	hall.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_room_windows(hall)
 	scoreboard=_label(world,"中 国 科 大    /    篮 球 训 练",Vector3(0,4.54,-4.25),.0046)
 	for i in 9:
 		var tier:float=[0,0,2,2,0,1,0,1,1][i]
@@ -434,6 +464,7 @@ func _up() -> void:
 
 func _process(delta:float) -> void:
 	if not processed or is_queued_for_deletion(): return
+	if indoor: _indoor_light()
 	elapsed+=delta
 	if classroom:
 		_study(delta)
@@ -474,3 +505,4 @@ func _exit_tree() -> void:
 	camera.near=original_camera.near
 	camera.size=original_camera.size
 	camera.projection=original_camera.projection
+	camera.environment=original_camera.environment

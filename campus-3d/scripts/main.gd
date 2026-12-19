@@ -34,6 +34,8 @@ func _ready() -> void:
 	Game.changed.connect(_refresh_hud)
 	Game.notification.connect(_toast)
 	_build_login()
+	if OS.get_cmdline_user_args().has("--campus-check"):
+		add_child(preload("res://scripts/core/campus_check.gd").new())
 
 # ---------------- 登录 ----------------
 func _show_courtyard(host: Control) -> void:

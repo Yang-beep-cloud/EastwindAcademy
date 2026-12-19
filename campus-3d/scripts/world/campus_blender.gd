@@ -28,6 +28,7 @@ var life := preload("res://scripts/world/campus_activities.gd").new()
 var neighbors
 var crowd
 var timetable:=preload("res://scripts/world/campus_clock.gd").new()
+var daylight
 var time_label:Label
 var people_tab:Button
 var journal_button:Button
@@ -185,6 +186,14 @@ func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
 	neighbors.name="CampusNeighbors"
 	preview.world.add_child(neighbors)
 	neighbors.setup(life,id)
+	daylight=preload("res://scripts/world/campus_daylight.gd").new()
+	for place in life.regions[id]:
+		daylight.sources.append(life.vec(place.geo.wall)+place.normal*1.15+Vector3.UP*2.85)
+	for marker in markers:
+		if marker.kind=="bus": daylight.sources.append(marker_position(marker)+Vector3(0,2.32,-1.1))
+	for hoop in life.routines[id].hoops:
+		daylight.floodlights[daylight.sources.size()]=true
+		daylight.sources.append(life.vec(hoop.rim)+life.vec(hoop.direction)*2.5+Vector3.UP*6.3)
 	crowd=preload("res://scripts/world/campus_crowd.gd").new()
 	crowd.name="CampusAfternoons"
 	neighbors.add_child(crowd)
@@ -203,6 +212,7 @@ func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
 	_refresh_atlas()
 	# Restore the new campus framing, not the previous campus close-up.
 	preview.set_overview(map_open)
+	daylight.update(preview,timetable)
 	_sync_guidance()
 	_update_lock()
 	return true
@@ -367,7 +377,7 @@ func _build_ui() -> void:
 	heading_row.add_child(AppUI.expand(title))
 	time_label=AppUI.label(timetable.text,14,Color("91ebcd"))
 	time_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-	time_label.tooltip_text="北京时间 · 下课后路人增多，上课、午休和夜间减少"
+	time_label.tooltip_text="北京时间 · 天色、窗灯和人流随时间变化"
 	heading_row.add_child(time_label)
 	status = AppUI.label("WASD / 方向键移动 · Shift 奔跑 · E 互动 · M 全图",14,Color("d4ede6"))
 	col.add_child(status)
@@ -726,6 +736,7 @@ func _in_reach(marker: Dictionary, automatic: bool) -> bool:
 
 func _process(delta: float) -> void:
 	timetable.update()
+	if is_instance_valid(preview) and daylight: daylight.update(preview,timetable)
 	if time_label.text!=timetable.text: time_label.text=timetable.text
 	if not is_instance_valid(player) or paused or map_open or is_transit_busy(): return
 	var goal:=str(guide.leg.get("id","")) if guide.leg.get("kind","")=="building" else ""
@@ -938,6 +949,7 @@ func _begin_transfer(operation: Dictionary) -> bool:
 	ui.hide()
 	_update_lock()
 	travel_control = CINEMATIC.new()
+	travel_control.timetable=timetable
 	travel_control.mode = operation.mode
 	travel_control.from_label = region.label
 	travel_control.to_label = regions[operation.to].label
