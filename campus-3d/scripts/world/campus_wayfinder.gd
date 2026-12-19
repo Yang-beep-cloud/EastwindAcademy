@@ -45,12 +45,15 @@ func prepare(campus: Node) -> void:
 				if marker.id == destination.id: leg = marker
 	if not leg.is_empty(): replan(campus)
 
-func replan(campus: Node) -> void:
-	var current: String = campus.region.id
+func network(current:String):
 	if router == null: router = load("res://scripts/world/campus_walk_routes.gd").new()
 	if current != graph_region:
 		router.configure(current)
 		graph_region = current
+	return router
+
+func replan(campus: Node) -> void:
+	network(campus.region.id)
 	last_plan = _flat(campus.player.position)
 	retry_in = 1.0
 	cursor = 1

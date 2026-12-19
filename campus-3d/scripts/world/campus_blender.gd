@@ -27,6 +27,8 @@ var directory = preload("res://scripts/world/campus_atlas_directory.gd").new()
 var life := preload("res://scripts/world/campus_activities.gd").new()
 var neighbors
 var crowd
+var timetable:=preload("res://scripts/world/campus_clock.gd").new()
+var time_label:Label
 var people_tab:Button
 var journal_button:Button
 var talk_button:Button
@@ -186,7 +188,7 @@ func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
 	crowd=preload("res://scripts/world/campus_crowd.gd").new()
 	crowd.name="CampusAfternoons"
 	neighbors.add_child(crowd)
-	crowd.setup(life,id,neighbors)
+	crowd.setup(life,id,neighbors,timetable,guide.network(id))
 	neighbors.visible=not map_open
 	talk_button.hide()
 	_frame_entry(desired,arrival_id)
@@ -360,7 +362,13 @@ func _build_ui() -> void:
 	var col = AppUI.column(5)
 	panel.add_child(col)
 	title = AppUI.label("校园",20,Color("ffd182"))
-	col.add_child(title)
+	var heading_row:=AppUI.row(10)
+	col.add_child(heading_row)
+	heading_row.add_child(AppUI.expand(title))
+	time_label=AppUI.label(timetable.text,14,Color("91ebcd"))
+	time_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	time_label.tooltip_text="北京时间 · 下课后路人增多，上课、午休和夜间减少"
+	heading_row.add_child(time_label)
 	status = AppUI.label("WASD / 方向键移动 · Shift 奔跑 · E 互动 · M 全图",14,Color("d4ede6"))
 	col.add_child(status)
 	var row = AppUI.row(8)
@@ -717,6 +725,8 @@ func _in_reach(marker: Dictionary, automatic: bool) -> bool:
 	return _distance(marker) < float(config.gate_trigger_radius if automatic else config.interaction_radius)
 
 func _process(delta: float) -> void:
+	timetable.update()
+	if time_label.text!=timetable.text: time_label.text=timetable.text
 	if not is_instance_valid(player) or paused or map_open or is_transit_busy(): return
 	var goal:=str(guide.leg.get("id","")) if guide.leg.get("kind","")=="building" else ""
 	neighbors.tick(delta,player,life,region.id,goal,Game.state.get("settings",{}).get("reduce_motion",false))

@@ -11,7 +11,16 @@
 
 ## 课间和放学后
 
-在六个校区的道路上可以遇到慢走、抱书或跑步的同学。走近后按 **F** 打招呼。楼前活动和投篮区优先响应。每个校区按照游戏道路和障碍生成路线，远处只记录行程，45 米内最多同时显示 22 名路人。楼前人物、教室里的师生和场上球员另计。
+在六个校区的道路上可以遇到慢走、抱书或跑步的同学。走近后按 **F** 打招呼。楼前活动和投篮区优先响应。左上角显示北京时间和当前作息。课外每条行人路线平均每 4.6 到 5.6 米安排一人。楼前人物、教室里的师生和场上球员另计。
+
+| 时段 | 北京时间 | 附近路人的目标上限 |
+| --- | --- | --- |
+| 上课 | 07:50–09:25、09:45–11:20、14:00–15:35、15:55–17:30 | 18 |
+| 午休 | 12:30–13:30 | 13 |
+| 夜间 | 23:00–次日 07:00 | 7 |
+| 课外 | 其余时间，含课间 | 52 |
+
+时段含起始分钟，结束时切换。游戏从周围 58 米内选择路人，保留已经走远但仍在镜头内的同学。上下课时，同学分批沿路走向不同的楼前，走出视野后才会被替换。因此附近人数会随道路和镜头变化，切换时可以暂时高于目标。时钟只影响路上人流，固定人物和任务仍可互动。
 
 在全图搜「教室」或「自习」，走到目标建筑按 **F**，选「进教室自习」。共有 16 个入口，使用相同的教室模型，板书和科目随地点变化。按 **C** 在全景和第三排座位间切换，按 **F** 和同学一起做笔记。少年班的自习笔记与投篮任务分开记录。
 
@@ -34,6 +43,7 @@
 | `art/blender/campus_life/campus_visits.blend` | 可编辑门廊、标牌、头发、衣饰和道具，导出到 `assets/campus_life/` |
 | `scripts/world/campus_neighbors.gd` | 加载 Blender 组件，控制人物停留、走动、挥手、运球和看书 |
 | `data/campus_life/rooms.json` 和 `routines.json` | 楼栋与课程、进馆名单、行人路线和篮筐坐标 |
+| `data/campus_life/traffic.json` 和 `scripts/world/campus_clock.gd` | 校园作息、各时段路人比例、跨日时间判断 |
 | `art/blender/campus_days/campus_days.blend` | 教室、课桌、笔、篮球馆、投篮标记和篮架组件，导出到 `assets/campus_days/` |
 | `scripts/world/campus_crowd.gd` 和 `campus_session.gd` | 路人和球员调度、室内场景、座位镜头与球场操作 |
 | `scripts/world/campus_basket.gd` 和 `campus_ball_audio.gd` | 骨骼动作、投篮物理、投篮判定与实时合成的球场声音 |
@@ -57,6 +67,8 @@ godot --headless --script res://tools/fit_campus_visits.gd -- --write
 godot --headless --script res://tools/fit_campus_visits.gd
 godot --fixed-fps 60 res://tools/test_campus_life.tscn -- --capture
 godot --fixed-fps 60 res://tools/test_campus_days.tscn -- --capture
+godot --disable-vsync --fixed-fps 60 res://tools/test_campus_footfall.tscn -- --capture
+godot --fixed-fps 60 res://tools/test_campus_clock.tscn -- --capture
 godot --fixed-fps 60 res://tools/test_campus_directory.tscn
 godot --fixed-fps 60 res://tools/test_blender_playable.tscn
 ```

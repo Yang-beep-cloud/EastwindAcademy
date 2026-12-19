@@ -58,6 +58,8 @@ func run() -> void:
 	add_child(main)
 	main._enter_campus()
 	c=main.campus
+	c.timetable.minute_override=9*60+35
+	c.timetable.update()
 	life=c.life
 	book=life.journal()
 	check(c.directory.find_entries("east","篮球场","marker").size()==21,"search indoor and outdoor courts")
@@ -198,7 +200,7 @@ func run() -> void:
 		var spawn=c.preview.design_position(c.preview.data.spawn)
 		stand(spawn)
 		check(traffic.active.size()>=4,"pedestrians by "+region+" spawn")
-		print("SPAWN ",region," walkers within 45m=",traffic.active.size())
+		print("SPAWN ",region," walkers within ",traffic.RANGE,"m=",traffic.active.size())
 		for id in life.rooms.classes:
 			if life.places[id].region!=region: continue
 			open(id)

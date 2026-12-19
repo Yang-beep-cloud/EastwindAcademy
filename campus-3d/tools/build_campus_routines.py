@@ -9,6 +9,18 @@ BASE = ROOT / "data/campus_life"
 NAME = {"east":"东区", "west":"西区", "south":"南区", "hightech":"高新"}
 END = {"east":.36, "west":.36, "south":.36, "hightech":.87}
 SIGN = {"east":"p10631","hightech":"p18006","south":"p10775"}
+
+
+def spacing(width):
+    # Metres per walker on each line, with room for two-way foot traffic.
+    if width >= 3.5:
+        return 4.6
+    if width >= 2.1:
+        return 5.6
+    # Narrow paths only get one line instead of two.
+    return 4.8
+
+
 def rounded(pt):
     return [round(c, 4) for c in pt]
 
@@ -50,19 +62,19 @@ def build(region):
     if model.get("tunnel_portal"): avoid.append(Point(xz(model["tunnel_portal"]["anchor"])).buffer(9.))
     area = ground.buffer(-.36).intersection(roads.buffer(-.34)).difference(unary_union(avoid)).difference(fields.buffer(.5))
     lanes=[]
-    def add(line):
+    def add(line, width):
         if line.geom_type != "LineString":
-            for part in getattr(line,"geoms",[]): add(part)
+            for part in getattr(line,"geoms",[]): add(part, width)
             return
         if line.length < 7: return
         points=[rounded(p) for p in line.simplify(.015).coords]
         if not ground.covers(LineString(points).buffer(.31)): return
-        lanes.append(dict(path=points, count=max(1,round(line.length/13.))))
+        lanes.append(dict(path=points, count=max(1,round(line.length/spacing(width)))))
     for row in paths:
         spine=LineString([xz(convert(p)) for p in row["points"]])
         width=row["width"]*scale
         for side in ([-1,1] if width>2.1 else [1]):
-            add(spine.offset_curve(min(1.22,width*.22)*side,join_style="bevel").intersection(area))
+            add(spine.offset_curve(min(1.22,width*.22)*side,join_style="bevel").intersection(area), width)
     assert lanes
     print(region,len(hoops),"hoops",len(lanes),"lanes",sum(l['count'] for l in lanes),"walkers")
     return dict(lanes=lanes,hoops=hoops)

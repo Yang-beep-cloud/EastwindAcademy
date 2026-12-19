@@ -88,12 +88,11 @@ func setup(life,region:String) -> void:
 		actor.position=life.vec(place.geo.host)+Vector3.UP*.022
 		actor.face(normal)
 		# The offset clock prevents a street of synchronised walks and blinks.
-		hosts.append({"actor":actor,"place":place,"a":actor.position,"b":life.vec(place.geo.patrol)+Vector3.UP*.022,
+		hosts.append({"actor":actor,"place":place,"a":actor.position,"b":life.vec(place.geo.patrol)+Vector3.UP*.022,"welcomed":false,
 			"ball":ball,"phase":float(str(place.id).hash()%120)*.1})
 		actors[place.id]=actor
 		var sign:=_label(self,place.host.name,actor.position+Vector3.UP*2.,.22,true)
 		signs[place.id]=sign
-		actor.hide()
 		sign.hide()
 
 func tick(delta:float, player:Node3D, life, region:String, focus:String, reduced:bool) -> void:
@@ -107,17 +106,16 @@ func tick(delta:float, player:Node3D, life, region:String, focus:String, reduced
 	for row:Dictionary in hosts:
 		var actor:Node3D=row.actor
 		var dist:=actor.position.distance_to(pos)
-		actor.visible=dist<46.
+		# Hosts stay at the building, with a single approach for a greeting.
 		var sign:Label3D=signs[row.place.id]
 		sign.visible=dist<11.
-		if not actor.visible: continue
+		if dist>=46.: continue
 		var old:=actor.position
-		var by_door:bool=pos.distance_to(row.place.stop)<8.
-		if dist<2.35 or reduced or (by_door and old.distance_to(row.a)<.05):
+		if dist<7. and not reduced and row.b.distance_to(pos)<dist: row.welcomed=true
+		var dest:Vector3=row.b if row.welcomed else row.a
+		if dist<2.35 or reduced or old.distance_to(dest)<.05:
 			actor.face(pos-old if dist<4.7 else row.place.normal)
 		else:
-			var t:=fposmod(clock+row.phase,17.)
-			var dest:Vector3=row.b if not by_door and t>4 and t<12.5 else row.a
 			var next:=old.move_toward(dest,.89*delta)
 			if next.distance_to(pos)>.78: actor.position=next
 			if old.distance_to(next)<.0001: actor.face(row.place.normal)

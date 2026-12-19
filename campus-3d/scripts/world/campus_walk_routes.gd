@@ -67,6 +67,9 @@ func _locate(p: Vector2) -> int:
 		if (b-a).cross(p-a) >= -.00002 * (b-a).length() and (c-b).cross(p-b) >= -.00002 * (c-b).length() and (a-c).cross(p-c) >= -.00002 * (a-c).length(): return i
 	return -1
 
+func contains(at:Vector3) -> bool:
+	return _locate(Vector2(at.x,at.z))>=0
+
 func route(start: Vector3, target: Vector3) -> PackedVector3Array:
 	if not start.is_finite() or not target.is_finite(): return PackedVector3Array()
 	var a := Vector2(start.x,start.z)
