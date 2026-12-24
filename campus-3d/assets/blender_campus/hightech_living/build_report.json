@@ -106,13 +106,13 @@
   "residential_copies": 3,
   "image_textures": 0,
   "generated_sources": {
-    "art/blender/hightech_living/p18007.blend": "29603529a007fe4225d025ca93a0bbae3656bb4d6481431c257df0a9aec8e921",
-    "art/blender/hightech_living/p18003.blend": "5db49ad71e2cc8f35a7996539fdc3b9567a7ec441fbd9e0e8f846aa9391801bf",
-    "art/blender/hightech_living/p18002.blend": "bd098b0837ab4da77627fa682eedcb3dcfb5e6de2c361040cef20439d8db8b61",
-    "art/blender/hightech_living/p18001.blend": "8c8386e8f18d8534a2338e1a67fe3855adcaa5faff05db0dec730b53123d85f7",
-    "art/blender/hightech_living/p18000.blend": "f936635b3518b8c39d7d4b175b23ddf9794cf842cddc153697f64b6acc7c22bf",
-    "art/blender/hightech_living/p18009.blend": "9adb8c6c78ce97af48165a96e025968a00b316cd2d0fbd603f4f84f1056c399a",
-    "art/blender/hightech_living/hightech_living_group.blend": "4b8d064a43805d792cf4dd969231d2751c51648894f183abbfddd786bb3105ea"
+    "art/blender/hightech_living/p18007.blend": "6e4891891b4f7a0338b2d6b1696ae16ecaf241b0030ee520957fbfb6bb27f431",
+    "art/blender/hightech_living/p18003.blend": "b94705ee0bd2084bc72126f0d4608954c1ec4e94aca11f74b5171a3ff485c69b",
+    "art/blender/hightech_living/p18002.blend": "c42ef80727b73bb6fa174049a7b143e9be78b50a4bc04f88fcc459fc9698429d",
+    "art/blender/hightech_living/p18001.blend": "9e929fcca1589db8e17948a57fd2d1c7d40b6afbf01ee18459550ad418208942",
+    "art/blender/hightech_living/p18000.blend": "c0691dd749e55905e9d37f0515cb75949a46b1f6953d6b5841d79994f697b09a",
+    "art/blender/hightech_living/p18009.blend": "1074ec37b84ac477959ec924af6b3342275152ebf2fc05a32c895573246c3f8f",
+    "art/blender/hightech_living/hightech_living_group.blend": "487adc5eef7b12126ba794528ecd14b3270d8eb5dd3be0c1163af0f8440b5398"
   },
   "authoring": "data\\blender_models\\hightech_living_authored.json",
   "status": "exported_pending_same_camera_godot_review"

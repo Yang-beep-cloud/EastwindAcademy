@@ -131,7 +131,11 @@ def roof_equipment(col,spec,poly,height):
 def dorm(col,spec,poly,height):
     bid,kind,floors = spec["id"],spec["kind"],spec["floors"]
     shell = Mesh(bid+"_Independent_"+kind+"_Shell",col)
-    shell.prism(poly,0,height,"glass_shadow","roof")
+    # The campus reference uses warm masonry or pale concrete as the solid
+    # mass, with glazing as a secondary layer. Using a dark glass shell makes
+    # every dorm read as the same blue tower in the game overview.
+    shell_material = spec.get("shell_material", "wall")
+    shell.prism(poly,0,height,shell_material,"roof")
     shell.finish()
     facade = Mesh(bid+"_Recessed_Windows_Balcony_Bands",col)
     columns = Mesh(bid+"_Vertical_Columns_And_Entrances",col)

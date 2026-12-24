@@ -88,8 +88,9 @@ void fragment(){
         EMISSION=c*mix(.14,.045,lamps)+vec3(.28,.34,.6)*step(.954,sun)*fine*lamps;
     } else if(finish==7){
         vec2 shingles=uv*vec2(3.,2.);
-        c=mix(c,ink(vec3(.226,.349,.449)),.16);
-        c*=1.+(dice(floor(shingles))-.5)*.11*fine-.12*mortar(shingles,.035);
+		// Keep the source roof hue. The official campus reference mixes red,
+		// terracotta, blue and pale roofs across neighbouring buildings.
+		c*=1.+(dice(floor(shingles))-.5)*.11*fine-.08*mortar(shingles,.035);
     } else if(finish==8){
         c=mix(c,ink(vec3(.956,.875,.76)),.056);
         c*=.94;

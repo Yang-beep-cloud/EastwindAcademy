@@ -103,6 +103,7 @@ func _ready() -> void:
 		world.add_child(tunnel)
 		tunnel.setup(data.tunnel_portal)
 	if data.has("buildings") or data.get("id","")=="d201":
+		spring.set_reference_colors(data)
 		spring.apply(model)
 		spring.assemble(world,data)
 	else:

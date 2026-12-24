@@ -44,6 +44,9 @@ func _run() -> void:
 			print("CAMPUS_CHECK ", region, " ", campus.timetable.text, " sky=", day, " lamps=", campus.daylight.lights_on, " walkers=", campus.crowd.active.size())
 			if region == "east" and OS.get_cmdline_user_args().has("--capture-check"):
 				var path := OS.get_executable_path().get_base_dir().path_join("campus_%s.png" % minute)
+				if DisplayServer.get_name().to_lower().contains("headless"):
+					print("CAMPUS_CHECK capture skipped, headless display server")
+					continue
 				var viewport_texture := get_viewport().get_texture()
 				if viewport_texture == null:
 					print("CAMPUS_CHECK capture skipped, headless viewport has no texture")

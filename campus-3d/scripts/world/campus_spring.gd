@@ -15,7 +15,9 @@ var planted := 0
 const PALETTE := {
 	"grass":"629b50","road":"636976","lake_avenue":"606c77","path":"bdb797","path_dark":"a7a39b",
 	"apron_stone":"adb0a6","lake_stone":"b4b4af","paver_rose":"bf917f","paver_light":"debba0",
-	"authored_b6c0bd":"969c9c","roof_light":"abb2b3","roof_white":"c9cbca","roof":"929799",
+	# Roof materials keep the authored source colour. The official USTC map has
+	# distinct red, orange, blue and pale roofs, so a global grey remap destroys
+	# the building-specific silhouette read at overview distance.
 	"track":"ce6952","court":"619f9f","court_red":"ca785e","court_teal":"4c9f98",
 	"pitch_light":"95c268","pitch_dark":"78ac60","trim":"ede6d6","water_edge":"729e85",
 	"grass_dark":"537e43","grass_light":"a4bd65","glass_shadow":"232f45",
@@ -26,6 +28,48 @@ var palette: Dictionary = {}
 var has_perimeter := false
 var buildings := 0
 var grounds := 0
+var reference_colors: Dictionary = {}
+
+func set_reference_colors(data: Dictionary) -> void:
+	# The official-map reconstruction already records the observed wall and roof
+	# colours per building. Use those colours at runtime so the pixel shader does
+	# not turn every campus block into the same cream-and-grey template.
+	reference_colors.clear()
+	var campus_id := str(data.get("id", "")).trim_suffix("_campus")
+	var path := "res://data/reconstruction/individual_rebuild/%s.json" % campus_id
+	if not FileAccess.file_exists(path): return
+	var source: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not source is Dictionary: return
+	for record in source.get("buildings", []):
+		var walls: Array[Color] = []
+		var roofs: Array[Color] = []
+		if str(record.get("wall_color", "")).begins_with("#"):
+			walls.append(Color(str(record.wall_color)))
+		if str(record.get("roof_color", "")).begins_with("#"):
+			roofs.append(Color(str(record.roof_color)))
+		for part in record.get("parts", []):
+			if str(part.get("wall_color", "")).begins_with("#"):
+				walls.append(Color(str(part.wall_color)))
+			if str(part.get("roof_color", "")).begins_with("#"):
+				roofs.append(Color(str(part.roof_color)))
+		if walls.is_empty() and roofs.is_empty(): continue
+		var wall_color := walls[0] if not walls.is_empty() else roofs[0]
+		var roof_color := roofs[0] if not roofs.is_empty() else wall_color
+		reference_colors[str(record.get("id", ""))] = {"wall": wall_color, "roof": roof_color}
+
+func _reference_id(item: MeshInstance3D) -> String:
+	var mesh_name := str(item.name)
+	for key in reference_colors:
+		if mesh_name == key or mesh_name.begins_with(str(key) + "_") or mesh_name.begins_with(str(key) + "__"):
+			return str(key)
+	return ""
+
+func _reference_material_kind(id: String) -> String:
+	if id.contains("roof") or id.begins_with("pavilion_tile") or id == "authored_b6c0bd": return "roof"
+	if id.contains("glass") or id.begins_with("window") or id in ["academic_blue", "solar", "solar_grid", "metal", "rail", "trim"]: return ""
+	if id.contains("wall") or id.contains("brick") or id in ["white", "warm_white", "ivory", "cream", "stone", "concrete", "peach", "academic_white", "academic_red", "academic_red_light", "academic_red_dark", "orange", "brown_stone", "pink"]:
+		return "wall"
+	return ""
 
 func finish(id: String, base: Color) -> int:
 	if id=="grass": return 1
@@ -45,6 +89,8 @@ func apply(root: Node3D) -> void:
 		var applied:=false
 		for item: MeshInstance3D in building.find_children("*","MeshInstance3D",true,false):
 			if item.has_meta("tree_index") or not item.mesh: continue
+			var ref_id := _reference_id(item)
+			var ref: Dictionary = reference_colors.get(ref_id, {})
 			for i in item.mesh.get_surface_count():
 				var src:=item.get_active_material(i) as StandardMaterial3D
 				if not src or src.albedo_texture: continue
@@ -52,6 +98,12 @@ func apply(root: Node3D) -> void:
 				var k:=finish(id,src.albedo_color)
 				if k==0 and not PALETTE.has(id): continue
 				var c:=Color(PALETTE[id]) if PALETTE.has(id) else src.albedo_color
+				var ref_kind := _reference_material_kind(id)
+				if not ref.is_empty() and ref_kind == "roof":
+					c = ref.roof
+					k = 7
+				elif not ref.is_empty() and ref_kind == "wall":
+					c = ref.wall
 				var key:=str(k)+c.to_html()
 				if not palette.has(key):
 					var mat:=ShaderMaterial.new()
