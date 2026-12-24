@@ -11,8 +11,6 @@ config_version=5
 [application]
 
 config/name="科大 · 星轨"
-config/use_custom_user_dir=true
-config/custom_user_dir_name="EastwindAcademy/Campus3D"
 config/version="0.1.0"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
@@ -27,6 +25,7 @@ driver/enable_input=true
 Game="*res://scripts/core/game.gd"
 Backend="*res://scripts/core/backend.gd"
 AssetDB="*res://scripts/core/asset_db.gd"
+DevShots="*res://scripts/world/diag_shots.gd"
 
 [display]
 
@@ -36,6 +35,10 @@ window/size/window_width_override=1280
 window/size/window_height_override=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
 
 [physics]
 

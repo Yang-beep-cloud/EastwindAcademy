@@ -13,11 +13,12 @@ var detail_root: Node3D
 var window_count := 0
 var planted := 0
 const PALETTE := {
-	"grass":"82b862","road":"858591","lake_avenue":"7a8192","path":"dcc3a7","path_dark":"d6b69c",
-	"apron_stone":"d7c7ae","lake_stone":"c5c4ba","paver_rose":"c99f98","paver_light":"e6cab3",
+	"grass":"629b50","road":"636976","lake_avenue":"606c77","path":"bdb797","path_dark":"a7a39b",
+	"apron_stone":"adb0a6","lake_stone":"b4b4af","paver_rose":"bf917f","paver_light":"debba0",
+	"authored_b6c0bd":"969c9c","roof_light":"abb2b3","roof_white":"c9cbca","roof":"929799",
 	"track":"ce6952","court":"619f9f","court_red":"ca785e","court_teal":"4c9f98",
 	"pitch_light":"95c268","pitch_dark":"78ac60","trim":"ede6d6","water_edge":"729e85",
-	"grass_dark":"79a85e","grass_light":"c1d97a","glass_shadow":"274057",
+	"grass_dark":"537e43","grass_light":"a4bd65","glass_shadow":"232f45",
 	"glass_light":"97c8dc","window_light":"97c8dc","metal":"8c999e",
 	"glass":"558599","window":"578ba5","brick":"c67a61","red_brick":"b75f4e"
 }
@@ -32,7 +33,7 @@ func finish(id: String, base: Color) -> int:
 	if id in ["path","path_dark","apron_stone","lake_stone","lake_coping","paver_rose","paver_light"]: return 3
 	if id.contains("glass") or id.begins_with("window") or id=="academic_blue": return 5
 	if id in ["water","lake_blue"]: return 6
-	if id.contains("roof") or id.begins_with("pavilion_tile"): return 7
+	if id.contains("roof") or id.begins_with("pavilion_tile") or id=="authored_b6c0bd": return 7
 	if id.contains("brick") or ((id.begins_with("authored_") or id.contains("_wall_")) and base.r>base.g*1.23): return 4
 	if id.contains("wall") or id.begins_with("authored_") or id in ["white","warm_white","ivory","cream","stone","grey_wall","concrete","peach","academic_white"]: return 8
 	if id.begins_with("court") or id.begins_with("pitch") or id=="track": return 9
@@ -69,6 +70,11 @@ func _stash(id: String, tr: Transform3D) -> void:
 	if not batches[key].has(id): batches[key][id]=[]
 	batches[key][id].append(tr)
 
+## The same XZ transform applies to the Blender shell and the instanced
+## casements. Height is independent of the illustrated ground projection.
+func map_transform(fit: Array) -> Transform3D:
+	return Transform3D(Vector3(fit[0],0,fit[3]), Vector3.UP, Vector3(fit[1],0,fit[4]), Vector3(fit[2],0,fit[5]))
+
 func assemble(world: Node3D, data: Dictionary) -> void:
 	if not str(data.id).ends_with("_campus"): return
 	var campus_id:=str(data.id).trim_suffix("_campus")
@@ -96,13 +102,26 @@ func assemble(world: Node3D, data: Dictionary) -> void:
 			var basis:=Basis(step/3.,Vector3.UP,step.normalized().cross(Vector3.UP))
 			for j in count:
 				_stash("FenceBay",Transform3D(basis,a+step*(j+.5)))
-	for group: Array in layout.windows.values():
+	var frames: Dictionary = layout.windows
+	var placement_by_id: Dictionary = {}
+	for building in data.get("buildings",[]):
+		var fit: Array = data.get("asset_registration",{}).get(building.glb,[])
+		if not fit.is_empty(): placement_by_id[building.id] = map_transform(fit)
+	for key in data.get("window_replacements",{}):
+		frames[key] = data.window_replacements[key]
+	for key in frames:
+		var group: Array = frames[key]
+		var placement: Transform3D = placement_by_id.get(key,Transform3D.IDENTITY)
 		for p: Array in group:
 			var normal:=Vector3(p[3],0,p[4]).normalized()
 			var basis:=Basis(Vector3.UP.cross(normal)*float(p[5]),Vector3.UP*float(p[6]),normal)
-			_stash("WindowCasement",Transform3D(basis,Vector3(p[0],p[1],p[2])))
+			_stash("WindowCasement",placement*Transform3D(basis,Vector3(p[0],p[1],p[2])))
 			window_count+=1
-	for p: Array in layout.beds:
+	var blocked: Dictionary={}
+	for idx in data.get("excluded_beds",[]): blocked[int(idx)]=true
+	for i in layout.beds.size():
+		if blocked.has(i): continue
+		var p: Array=layout.beds[i]
 		var plant:=Basis(Vector3.UP,snappedf(p[4],PI*.5)).scaled(Vector3.ONE*float(p[3]))
 		_stash("Meadow%d"%int(p[2]),Transform3D(plant,Vector3(p[0],0,p[1])))
 		planted+=1

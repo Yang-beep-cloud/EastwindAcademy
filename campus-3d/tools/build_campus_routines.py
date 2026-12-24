@@ -70,9 +70,10 @@ def build(region):
         points=[rounded(p) for p in line.simplify(.015).coords]
         if not ground.covers(LineString(points).buffer(.31)): return
         lanes.append(dict(path=points, count=max(1,round(line.length/spacing(width)))))
-    for row in paths:
-        spine=LineString([xz(convert(p)) for p in row["points"]])
-        width=row["width"]*scale
+    lanes_to_build=[([convert(p) for p in row["points"]],row["width"]*scale) for row in paths]
+    lanes_to_build.extend((row["points"],row["width"]) for row in model.get("street_paths",[]))
+    for points,width in lanes_to_build:
+        spine=LineString([xz(p) for p in points])
         for side in ([-1,1] if width>2.1 else [1]):
             add(spine.offset_curve(min(1.22,width*.22)*side,join_style="bevel").intersection(area), width)
     assert lanes

@@ -86,9 +86,16 @@ func _ready() -> void:
 	model.name = "ImportedBlenderArchitecture"
 	world.add_child(model)
 	var assets: Array = data.get("assets",[asset_path])
+	var fits: Dictionary = data.get("asset_registration",{})
 	for path in assets:
 		var resource: PackedScene = load(str(path) if str(path).begins_with("res://") else "res://"+str(path))
-		model.add_child(resource.instantiate())
+		var block: Node3D = resource.instantiate()
+		if fits.has(path):
+			block.transform = spring.map_transform(fits[path]) * block.transform
+		model.add_child(block)
+	if data.has("paving_asset"):
+		var paving: PackedScene=load("res://"+str(data.paving_asset))
+		model.get_child(0).add_child(paving.instantiate())
 	grove.plant(model,data)
 	if data.has("tunnel_portal"):
 		tunnel = preload("res://scripts/world/campus_tunnel_portal.gd").new()

@@ -19,11 +19,15 @@ func plant(root: Node3D, data: Dictionary) -> void:
 	prototypes.free()
 	painted.shader = PAINT
 	var named := {}
-	for key in ["avenue_trees","reference_trees"]:
+	for key in ["avenue_trees","reference_trees","illustrated_trees"]:
 		for record: Dictionary in data.get(key,[]):
 			named[int(record.tree_index)] = record
 	var nodes := {}
 	for node: MeshInstance3D in root.find_children("*","MeshInstance3D",true,false):
+		if data.has("illustrated_trees") and String(node.name).begins_with("CourtyardTree_"):
+			# Only the older unregistered decorative crowns are superseded.
+			node.free()
+			continue
 		nodes[String(node.name)] = node
 	var species := {}
 	for i in data.trees.size():
@@ -31,6 +35,12 @@ func plant(root: Node3D, data: Dictionary) -> void:
 		var id := str(rec.get("mesh","CourtyardTree_%02d_TrunkAndCanopy"%i))
 		var kind := str(rec.get("kind","broadleaf"))
 		var trunk: MeshInstance3D = nodes.get(id)
+		if rec.has("crown"):
+			id = "MapTree_%05d" % int(rec.source)
+			trunk = MeshInstance3D.new()
+			trunk.name = id
+			trunk.set_meta("reference_crown",rec.crown)
+			root.get_child(0).add_child(trunk)
 		if trunk == null or not layers.has(kind+"_near"):
 			push_warning("Unmatched tree, retaining original Blender mesh: "+id)
 			continue

@@ -38,7 +38,7 @@ def individual_fields(data, authored, ground):
     elif courts:
         fields["courts"]=Polygon([ground(p) for p in courts])
     return fields
-def geometry(region):
+def geometry(region,include_extensions=True):
     data=read("data/blender_models/"+region+"_campus.json")
     authored=read("data/blender_models/"+region+"_campus_landscape_authored.json")
     ground=projector(data)
@@ -46,6 +46,8 @@ def geometry(region):
     if region=="hightech":specs=read("data/blender_models/hightech_living_authored.json")["paths"]+specs
     layout_scale=data["reference_projection"]["unit"]/authored.get("reference_unit",data["reference_projection"]["unit"])
     roads=[(s["id"],LineString([ground(p) for p in s["points"]]).buffer(s["width"]*layout_scale/2+.4,cap_style=1,join_style=1)) for s in specs]
+    if include_extensions:
+        roads.extend((s["id"],LineString(s["points"]).buffer(s["width"]/2+.4)) for s in data.get("street_paths",[]))
     if "lakes" in authored:
         water=unary_union([Polygon([ground(p) for p in w["points"]]) for w in authored["lakes"]])
     else:

@@ -54,6 +54,8 @@ def mesh_source(region):
     scale = data["reference_projection"]["unit"] / authored.get("reference_unit", data["reference_projection"]["unit"])
     roads = [LineString([convert(p) for p in item["points"]]).buffer(item["width"] * scale / 2, quad_segs=4)
              for item in paths]
+    roads.extend(LineString([xz(p) for p in item["points"]]).buffer(item["width"] / 2, quad_segs=4)
+                 for item in data.get("street_paths", []))
     buildings = defaultdict(list)
     for part in data["parts"]:
         buildings[part.get("building_id", part["id"])].append(footprint(part["polygon"]))
