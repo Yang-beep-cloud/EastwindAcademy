@@ -44,7 +44,12 @@ func _run() -> void:
 			print("CAMPUS_CHECK ", region, " ", campus.timetable.text, " sky=", day, " lamps=", campus.daylight.lights_on, " walkers=", campus.crowd.active.size())
 			if region == "east" and OS.get_cmdline_user_args().has("--capture-check"):
 				var path := OS.get_executable_path().get_base_dir().path_join("campus_%s.png" % minute)
-				if get_viewport().get_texture().get_image().save_png(path) != OK:
+				var viewport_texture := get_viewport().get_texture()
+				if viewport_texture == null:
+					print("CAMPUS_CHECK capture skipped, headless viewport has no texture")
+					continue
+				var capture := viewport_texture.get_image()
+				if capture == null or capture.save_png(path) != OK:
 					_fail("capture")
 					return
 	if not Game.profile_path.is_empty():
