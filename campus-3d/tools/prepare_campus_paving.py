@@ -28,8 +28,12 @@ def build(region):
     groups={'apron_stone':(apron,.002),'path_dark':(inner.difference(road),.015),
             'road':(road,.015),'trim':(outer.difference(inner),.03)}
     marks=[]
+    # The official campus sheets show centre marks on the wider internal
+    # access roads as well as the two east-campus arterials. Keep the threshold
+    # below the 3.2 m west/high-tech lanes so those roads do not read as bare
+    # grey strips in the overview.
     for axis,width in traces:
-        if width<3.4:continue
+        if width<2.9:continue
         for k in range(2,int(axis.length)-2,5):
             dash=substring(axis,k,k+1.78).buffer(.053,cap_style=2)
             if road.covers(dash):marks.append(dash)
