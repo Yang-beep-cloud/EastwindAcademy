@@ -1397,112 +1397,122 @@
     [
       7.6521,
       9.0315,
-      7.308
+      8.31
     ],
     [
-      36.1048,
-      14.5122,
-      4.693
+      36.5164,
+      13.3687,
+      9.169
     ],
     [
-      31.5896,
-      7.8826,
-      7.308
+      31.9776,
+      9.3139,
+      9.169
     ],
     [
       -36.0882,
       -21.0662,
-      8.442
+      10.033
     ],
     [
-      -79.9601,
-      -40.3505,
-      7.308
+      -79.6279,
+      -41.2732,
+      8.879
     ],
     [
       89.6032,
       19.2504,
-      9.026
+      12.6
     ],
     [
-      -85.123,
-      -42.5613,
+      -85.4124,
+      -41.7574,
       7.736
     ],
     [
       94.4034,
       19.8568,
-      7.308
+      9.169
     ],
     [
       -41.1652,
       -29.6202,
-      7.308
+      8.31
     ],
     [
       -59.2146,
       -36.1179,
-      7.308
+      8.884
     ],
     [
       97.7682,
       17.4803,
-      7.308
+      9.169
     ],
     [
       -25.1695,
       -27.0001,
-      9.828
+      12.6
+    ],
+    [
+      -46.9351,
+      -35.3766,
+      6.592
     ],
     [
       -20.0982,
       -24.5345,
-      9.828
+      12.6
     ],
     [
       36.3088,
       -9.5774,
-      7.308
+      9.169
     ],
     [
       -89.3374,
       -56.9967,
-      7.308
+      9.169
     ],
     [
-      78.3217,
-      4.2028,
-      4.637
+      77.833,
+      4.0269,
+      9.169
     ],
     [
       91.9297,
       8.4294,
-      9.828
+      10.602
     ],
     [
       -21.3682,
       -32.3353,
-      9.828
+      12.6
     ],
     [
       -81.655,
       -57.4261,
-      7.308
+      9.169
     ],
     [
       -92.3405,
       -61.7222,
-      7.308
+      9.169
     ],
     [
       -49.6346,
       -47.9154,
-      7.308
+      8.879
     ],
     [
       84.2133,
       -0.629,
       6.592
+    ],
+    [
+      73.8995,
+      -5.9576,
+      8.305
     ],
     [
       -33.9159,
@@ -1512,47 +1522,47 @@
     [
       -103.6044,
       -71.3818,
-      8.442
+      9.453
     ],
     [
       -79.4147,
       -66.2613,
-      7.308
+      8.31
     ],
     [
-      72.7978,
-      -13.3524,
-      8.442
+      72.4656,
+      -12.4296,
+      8.879
     ],
     [
       -103.0558,
       -78.1371,
-      7.308
+      9.169
     ],
     [
       -107.4182,
       -80.8254,
-      8.442
+      10.028
     ],
     [
       -87.528,
       -77.7022,
-      9.828
+      10.028
     ],
     [
       -96.4136,
       -80.901,
-      7.308
+      8.879
     ],
     [
-      65.9804,
-      -21.4304,
+      65.7125,
+      -20.6861,
       7.161
     ],
     [
       -91.1056,
       -82.578,
-      7.308
+      8.31
     ],
     [
       63.284,
@@ -1562,17 +1572,12 @@
     [
       -81.9801,
       -82.6578,
-      7.308
+      9.169
     ],
     [
       -78.0228,
       -81.456,
-      8.442
-    ],
-    [
-      33.327,
-      -57.4827,
-      9.828
+      9.453
     ],
     [
       15.0106,
@@ -1582,17 +1587,27 @@
     [
       36.3608,
       -61.1325,
-      7.308
+      9.169
     ],
     [
       30.9599,
       -64.4213,
-      7.308
+      9.169
     ],
     [
-      23.8114,
-      -67.2214,
-      9.828
+      23.2325,
+      -65.6133,
+      12.6
+    ],
+    [
+      14.5941,
+      -76.4689,
+      9.169
+    ],
+    [
+      18.9641,
+      -79.0256,
+      7.736
     ],
     [
       86.8305,
@@ -1607,22 +1622,22 @@
     [
       40.3019,
       63.8392,
-      8.442
+      10.71
     ],
     [
-      31.2654,
-      -10.3813,
+      31.5333,
+      -11.1255,
       7.161
     ],
     [
       10.5281,
       -61.6893,
-      8.442
+      10.71
     ],
     [
       50.3275,
       -34.5776,
-      7.308
+      9.169
     ],
     [
       -77.2353,
@@ -1630,9 +1645,9 @@
       7.161
     ],
     [
-      -50.9009,
-      -39.1667,
-      5.159
+      -51.0939,
+      -38.6306,
+      5.928
     ],
     [
       -17.0878,
@@ -1652,12 +1667,12 @@
     [
       -34.1063,
       -37.8999,
-      5.443
+      5.928
     ],
     [
       -79.1241,
       -52.2549,
-      8.442
+      9.458
     ],
     [
       -1.8092,
@@ -1670,14 +1685,24 @@
       7.161
     ],
     [
-      -49.7973,
-      -58.7919,
-      3.447
+      -50.0289,
+      -58.1486,
+      5.928
     ],
     [
       34.7115,
       20.1212,
       7.736
+    ],
+    [
+      60.0084,
+      -0.4832,
+      7.161
+    ],
+    [
+      31.0287,
+      26.8661,
+      12.6
     ],
     [
       -96.199,
@@ -1687,7 +1712,7 @@
     [
       53.7518,
       85.7252,
-      8.442
+      8.884
     ],
     [
       7.9977,
@@ -1740,14 +1765,14 @@
       7.161
     ],
     [
-      12.0053,
-      -82.345,
+      11.6838,
+      -81.4519,
       7.161
     ],
     [
-      87.4895,
-      8.5693,
-      5.843
+      86.9,
+      10.2066,
+      7.161
     ]
   ],
   "water": [],
@@ -2158,6 +2183,16 @@
     },
     {
       "tree_index": 18,
+      "kind": "broadleaf",
+      "source": 26,
+      "crown": [
+        314.09,
+        419.78
+      ],
+      "score": 0.99
+    },
+    {
+      "tree_index": 19,
       "kind": "conifer",
       "source": 27,
       "crown": [
@@ -2167,7 +2202,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 19,
+      "tree_index": 20,
       "kind": "broadleaf",
       "source": 32,
       "crown": [
@@ -2177,7 +2212,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 20,
+      "tree_index": 21,
       "kind": "broadleaf",
       "source": 33,
       "crown": [
@@ -2187,7 +2222,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 21,
+      "tree_index": 22,
       "kind": "broadleaf",
       "source": 35,
       "crown": [
@@ -2197,7 +2232,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 22,
+      "tree_index": 23,
       "kind": "conifer",
       "source": 38,
       "crown": [
@@ -2207,7 +2242,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 23,
+      "tree_index": 24,
       "kind": "conifer",
       "source": 41,
       "crown": [
@@ -2217,7 +2252,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 24,
+      "tree_index": 25,
       "kind": "broadleaf",
       "source": 43,
       "crown": [
@@ -2227,7 +2262,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 25,
+      "tree_index": 26,
       "kind": "broadleaf",
       "source": 44,
       "crown": [
@@ -2237,7 +2272,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 26,
+      "tree_index": 27,
       "kind": "broadleaf",
       "source": 46,
       "crown": [
@@ -2247,7 +2282,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 27,
+      "tree_index": 28,
       "kind": "broadleaf",
       "source": 47,
       "crown": [
@@ -2257,7 +2292,17 @@
       "score": 0.99
     },
     {
-      "tree_index": 28,
+      "tree_index": 29,
+      "kind": "broadleaf",
+      "source": 48,
+      "crown": [
+        811.66,
+        445.91
+      ],
+      "score": 0.99
+    },
+    {
+      "tree_index": 30,
       "kind": "columnar",
       "source": 49,
       "crown": [
@@ -2267,7 +2312,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 29,
+      "tree_index": 31,
       "kind": "columnar",
       "source": 50,
       "crown": [
@@ -2277,7 +2322,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 30,
+      "tree_index": 32,
       "kind": "broadleaf",
       "source": 53,
       "crown": [
@@ -2287,7 +2332,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 31,
+      "tree_index": 33,
       "kind": "columnar",
       "source": 56,
       "crown": [
@@ -2297,7 +2342,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 32,
+      "tree_index": 34,
       "kind": "broadleaf",
       "source": 57,
       "crown": [
@@ -2307,7 +2352,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 33,
+      "tree_index": 35,
       "kind": "columnar",
       "source": 58,
       "crown": [
@@ -2317,7 +2362,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 34,
+      "tree_index": 36,
       "kind": "conifer",
       "source": 59,
       "crown": [
@@ -2327,7 +2372,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 35,
+      "tree_index": 37,
       "kind": "broadleaf",
       "source": 60,
       "crown": [
@@ -2337,7 +2382,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 36,
+      "tree_index": 38,
       "kind": "broadleaf",
       "source": 61,
       "crown": [
@@ -2347,7 +2392,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 37,
+      "tree_index": 39,
       "kind": "broadleaf",
       "source": 63,
       "crown": [
@@ -2357,7 +2402,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 38,
+      "tree_index": 40,
       "kind": "broadleaf",
       "source": 64,
       "crown": [
@@ -2367,7 +2412,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 39,
+      "tree_index": 41,
       "kind": "broadleaf",
       "source": 66,
       "crown": [
@@ -2377,7 +2422,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 40,
+      "tree_index": 42,
       "kind": "columnar",
       "source": 67,
       "crown": [
@@ -2387,17 +2432,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 41,
-      "kind": "conifer",
-      "source": 71,
-      "crown": [
-        583.66,
-        537.34
-      ],
-      "score": 0.99
-    },
-    {
-      "tree_index": 42,
+      "tree_index": 43,
       "kind": "columnar",
       "source": 72,
       "crown": [
@@ -2407,7 +2442,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 43,
+      "tree_index": 44,
       "kind": "broadleaf",
       "source": 73,
       "crown": [
@@ -2417,7 +2452,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 44,
+      "tree_index": 45,
       "kind": "broadleaf",
       "source": 74,
       "crown": [
@@ -2427,7 +2462,7 @@
       "score": 0.99
     },
     {
-      "tree_index": 45,
+      "tree_index": 46,
       "kind": "conifer",
       "source": 75,
       "crown": [
@@ -2437,7 +2472,27 @@
       "score": 0.99
     },
     {
-      "tree_index": 46,
+      "tree_index": 47,
+      "kind": "broadleaf",
+      "source": 76,
+      "crown": [
+        491.03,
+        583.66
+      ],
+      "score": 0.99
+    },
+    {
+      "tree_index": 48,
+      "kind": "broadleaf",
+      "source": 77,
+      "crown": [
+        504.09,
+        588.41
+      ],
+      "score": 0.99
+    },
+    {
+      "tree_index": 49,
       "kind": "broadleaf",
       "source": 45,
       "crown": [
@@ -2447,7 +2502,7 @@
       "score": 0.964
     },
     {
-      "tree_index": 47,
+      "tree_index": 50,
       "kind": "columnar",
       "source": 68,
       "crown": [
@@ -2457,7 +2512,7 @@
       "score": 0.956
     },
     {
-      "tree_index": 48,
+      "tree_index": 51,
       "kind": "columnar",
       "source": 3,
       "crown": [
@@ -2467,7 +2522,7 @@
       "score": 0.95
     },
     {
-      "tree_index": 49,
+      "tree_index": 52,
       "kind": "broadleaf",
       "source": 28,
       "crown": [
@@ -2477,7 +2532,7 @@
       "score": 0.949
     },
     {
-      "tree_index": 50,
+      "tree_index": 53,
       "kind": "columnar",
       "source": 70,
       "crown": [
@@ -2487,7 +2542,7 @@
       "score": 0.929
     },
     {
-      "tree_index": 51,
+      "tree_index": 54,
       "kind": "broadleaf",
       "source": 65,
       "crown": [
@@ -2497,7 +2552,7 @@
       "score": 0.911
     },
     {
-      "tree_index": 52,
+      "tree_index": 55,
       "kind": "columnar",
       "source": 13,
       "crown": [
@@ -2507,7 +2562,7 @@
       "score": 0.904
     },
     {
-      "tree_index": 53,
+      "tree_index": 56,
       "kind": "broadleaf",
       "source": 25,
       "crown": [
@@ -2517,7 +2572,7 @@
       "score": 0.892
     },
     {
-      "tree_index": 54,
+      "tree_index": 57,
       "kind": "broadleaf",
       "source": 52,
       "crown": [
@@ -2527,7 +2582,7 @@
       "score": 0.876
     },
     {
-      "tree_index": 55,
+      "tree_index": 58,
       "kind": "columnar",
       "source": 40,
       "crown": [
@@ -2537,7 +2592,7 @@
       "score": 0.866
     },
     {
-      "tree_index": 56,
+      "tree_index": 59,
       "kind": "columnar",
       "source": 5,
       "crown": [
@@ -2547,7 +2602,7 @@
       "score": 0.858
     },
     {
-      "tree_index": 57,
+      "tree_index": 60,
       "kind": "broadleaf",
       "source": 36,
       "crown": [
@@ -2557,7 +2612,7 @@
       "score": 0.841
     },
     {
-      "tree_index": 58,
+      "tree_index": 61,
       "kind": "columnar",
       "source": 34,
       "crown": [
@@ -2567,7 +2622,7 @@
       "score": 0.821
     },
     {
-      "tree_index": 59,
+      "tree_index": 62,
       "kind": "columnar",
       "source": 4,
       "crown": [
@@ -2577,7 +2632,7 @@
       "score": 0.817
     },
     {
-      "tree_index": 60,
+      "tree_index": 63,
       "kind": "columnar",
       "source": 24,
       "crown": [
@@ -2587,7 +2642,7 @@
       "score": 0.791
     },
     {
-      "tree_index": 61,
+      "tree_index": 64,
       "kind": "broadleaf",
       "source": 55,
       "crown": [
@@ -2597,7 +2652,7 @@
       "score": 0.788
     },
     {
-      "tree_index": 62,
+      "tree_index": 65,
       "kind": "columnar",
       "source": 9,
       "crown": [
@@ -2607,7 +2662,27 @@
       "score": 0.771
     },
     {
-      "tree_index": 63,
+      "tree_index": 66,
+      "kind": "columnar",
+      "source": 29,
+      "crown": [
+        766.53,
+        420.97
+      ],
+      "score": 0.73
+    },
+    {
+      "tree_index": 67,
+      "kind": "conifer",
+      "source": 6,
+      "crown": [
+        694.09,
+        311.72
+      ],
+      "score": 0.72
+    },
+    {
+      "tree_index": 68,
       "kind": "columnar",
       "source": 37,
       "crown": [
@@ -2617,7 +2692,7 @@
       "score": 0.68
     },
     {
-      "tree_index": 64,
+      "tree_index": 69,
       "kind": "columnar",
       "source": 1,
       "crown": [
@@ -2627,7 +2702,7 @@
       "score": 0.671
     },
     {
-      "tree_index": 65,
+      "tree_index": 70,
       "kind": "columnar",
       "source": 0,
       "crown": [
@@ -2637,7 +2712,7 @@
       "score": 0.669
     },
     {
-      "tree_index": 66,
+      "tree_index": 71,
       "kind": "columnar",
       "source": 62,
       "crown": [
@@ -2647,7 +2722,7 @@
       "score": 0.668
     },
     {
-      "tree_index": 67,
+      "tree_index": 72,
       "kind": "columnar",
       "source": 31,
       "crown": [
@@ -2657,7 +2732,7 @@
       "score": 0.665
     },
     {
-      "tree_index": 68,
+      "tree_index": 73,
       "kind": "columnar",
       "source": 16,
       "crown": [
@@ -2667,7 +2742,7 @@
       "score": 0.663
     },
     {
-      "tree_index": 69,
+      "tree_index": 74,
       "kind": "columnar",
       "source": 69,
       "crown": [
@@ -2677,7 +2752,7 @@
       "score": 0.64
     },
     {
-      "tree_index": 70,
+      "tree_index": 75,
       "kind": "columnar",
       "source": 8,
       "crown": [
@@ -2687,7 +2762,7 @@
       "score": 0.635
     },
     {
-      "tree_index": 71,
+      "tree_index": 76,
       "kind": "columnar",
       "source": 51,
       "crown": [
@@ -2697,7 +2772,7 @@
       "score": 0.622
     },
     {
-      "tree_index": 72,
+      "tree_index": 77,
       "kind": "columnar",
       "source": 39,
       "crown": [
@@ -2707,7 +2782,7 @@
       "score": 0.619
     },
     {
-      "tree_index": 73,
+      "tree_index": 78,
       "kind": "columnar",
       "source": 2,
       "crown": [
@@ -2717,7 +2792,7 @@
       "score": 0.616
     },
     {
-      "tree_index": 74,
+      "tree_index": 79,
       "kind": "columnar",
       "source": 42,
       "crown": [
@@ -2727,7 +2802,7 @@
       "score": 0.615
     },
     {
-      "tree_index": 75,
+      "tree_index": 80,
       "kind": "columnar",
       "source": 78,
       "crown": [
@@ -2737,7 +2812,7 @@
       "score": 0.588
     },
     {
-      "tree_index": 76,
+      "tree_index": 81,
       "kind": "columnar",
       "source": 30,
       "crown": [
@@ -2746,5 +2821,6 @@
       ],
       "score": 0.54
     }
-  ]
+  ],
+  "tree_height_calibrated_v2": true
 }
