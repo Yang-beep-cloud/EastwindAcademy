@@ -19,7 +19,9 @@ def build(region):
     exclude=old.union(built).union(water.buffer(.4))
     if field is not None:exclude=exclude.union(field)
     apron=s.union_all([s0.buffer(.94,quad_segs=2).difference(s0) for s0 in by_id.values()])
-    outer=s.union_all([sweep(p,w/2+.25) for p,w in traces]).difference(old)
+    # Give the curb/sidewalk strip enough width to read at the overview camera
+    # while keeping the authored road centreline and collision widths intact.
+    outer=s.union_all([sweep(p,w/2+.40) for p,w in traces]).difference(old)
     inner=s.union_all([sweep(p,w/2) for p,w in traces]).difference(old)
     road=s.union_all([sweep(p,w/2) for p,w in traces if w>=2.55]).difference(old)
     assert outer.disjoint(built) and outer.disjoint(trunk)
