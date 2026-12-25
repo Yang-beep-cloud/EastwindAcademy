@@ -84,6 +84,14 @@ def build_facade(collection,part,parts):
                     pane(glazing,a,b,u,z0+step*.54,pitch*.92,step*.66,"glass_blue")
                     wall(detail,a,b,bay/count,z0+step*.54,.13,step*.71,.24,"warm_white",.16)
                     wall(detail,a,b,u,z0+.15,pitch,.24,.55,"warm_white",.26)
+                    # The official north-centre pair has broad vertical
+                    # service/stair piers every few bays. Keep the traced
+                    # footprint and express that stepped rhythm as shallow
+                    # native projection geometry. This profile is unique to
+                    # north_center_twin, so other residential facades remain
+                    # untouched.
+                    if profile=="blue_horizontal_bands" and (bay==0 or bay==count-1 or bay%4==0):
+                        wall(detail,a,b,bay/count,z0+step*.5,.34,step*.96,.38,"warm_white",.31)
                     if profile=="white_residential_bands":
                         wall(detail,a,b,u,z0+step*.34,pitch,.09,.12,"metal",.60)
                         if bay%4==0:wall(detail,a,b,u,z0+step*.5,.55,step,.45,"warm_white",.22)

@@ -112,7 +112,7 @@ def build_facade(collection,part,parts):
                     continue
                 elif profile=="curtain_vertical":
                     pane(glass,a,b,u,z0+step*.50,pitch*.74,step*.92,"glass_light")
-                    wall(detail,a,b,bay/count,z0+step*.5,.28,step,.46,spec["wall"],.2)
+                    wall(detail,a,b,bay/count,z0+step*.5,spec.get("fin_width",.28),step,spec.get("fin_depth",.46),spec.get("fin_material",spec["wall"]),.2)
                     wall(detail,a,b,u,z0+.12,pitch,.12,.20,"metal",.20)
                 elif profile=="orange_tower":
                     pane(glass,a,b,u,z0+step*.54,pitch*.89,step*.58,"glass")
@@ -174,6 +174,16 @@ def build_facade(collection,part,parts):
             for dz in (height*.23,height*.49,height*.75): pane(glass,a,b,.5,dz,2.3,step*.65,"glass_shadow",.32)
     glass.finish(); detail.finish()
 
+    # The library tower in the official west-campus view has four strong
+    # corner piers which continue past the window grid.  They are intentionally
+    # authored as separate relief geometry so the tower keeps its independent
+    # mesh and the facade remains editable in Blender.
+    if spec.get("corner_fins"):
+        fins=Mesh(part["id"]+"_Corner_Piers",collection)
+        for corner in poly:
+            fins.box((corner.x,corner.y,body_height*.5),(.34,.34,body_height),spec.get("fin_material",spec["wall"]))
+        fins.finish()
+
 
 def smooth_loop(poly,steps=6):
     """Cyclic Catmull-Rom inner roof ring; outer trace is never replaced."""
@@ -225,23 +235,51 @@ def build_roof(collection,part,parts):
             path=[p(t/20,0) for t in range(21)] if edge==0 else [p(t/20,1) for t in range(21)] if edge==1 else [p(0,t/20) for t in range(21)] if edge==2 else [p(1,t/20) for t in range(21)]
             for a,b in zip(path,path[1:]): beam(roof,a,b,.16,"warm_white")
     elif kind=="ring_disk":
+        # The official synchrotron hall is a low annular drum.  The previous
+        # asset collapsed the roof into a solid grey cone, which hid the blue
+        # clerestory and made the building read like a generic dome.  Keep the
+        # traced ten-sided envelope, add a shallow stepped roof, and expose a
+        # continuous glazed band under the white coping.
         center=sum(poly,Vector((0,0)))/len(poly)
-        loop=[center+(p-center)*.86 for p in smooth_loop(poly)]
+        loop=[center+(p-center)*.96 for p in smooth_loop(poly)]
         top=height+spec.get("rise",.85)
-        previous=[Vector((p.x,p.y,height+.10)) for p in loop]
-        for scale,z in ((.98,height+.45),(.95,top),(.35,top+.12)):
-            current=[Vector((center.x+(p.x-center.x)*scale,center.y+(p.y-center.y)*scale,z)) for p in loop]
-            for i in range(len(loop)): face_up(roof,[previous[i],previous[(i+1)%len(loop)],current[(i+1)%len(loop)],current[i]],"roof_light")
-            previous=current
-        for i in range(len(loop)): face_up(roof,[previous[i],previous[(i+1)%len(loop)],Vector((center.x,center.y,top+.12))],"roof_light")
+        # Blue clerestory band at the outer wall. It is a visual facade layer,
+        # while the authored polygon remains the collision footprint.
+        glazing=Mesh(part["id"]+"_CurvedBlueClerestory",collection)
+        band_outer=[center+(p-center)*.975 for p in smooth_loop(poly)]
+        band_inner=[center+(p-center)*.972 for p in smooth_loop(poly)]
+        band_bottom=height+.10; band_top=height+.67
+        for i in range(len(band_outer)):
+            j=(i+1)%len(band_outer)
+            glazing.face([Vector((band_outer[i].x,band_outer[i].y,band_bottom)),
+                          Vector((band_outer[j].x,band_outer[j].y,band_bottom)),
+                          Vector((band_inner[j].x,band_inner[j].y,band_top)),
+                          Vector((band_inner[i].x,band_inner[i].y,band_top))],"blue_light")
+        glazing.finish()
+        lower=[Vector((p.x,p.y,height+.10)) for p in loop]
+        shoulder=[Vector((p.x,p.y,height+.72)) for p in loop]
+        upper=[Vector((p.x,p.y,top)) for p in loop]
         for i in range(len(loop)):
-            a=Vector((loop[i].x,loop[i].y,height+.42)); b=Vector((loop[(i+1)%len(loop)].x,loop[(i+1)%len(loop)].y,height+.42))
-            if i%2==0: beam(roof,a,b,.42,"roof_white")
+            j=(i+1)%len(loop)
+            face_up(roof,[lower[i],lower[j],shoulder[j],shoulder[i]],"roof_light")
+            face_up(roof,[shoulder[i],shoulder[j],upper[j],upper[i]],"roof_light")
+            # Alternating coping blocks make the circular edge legible from
+            # the isometric game camera without importing a texture.
+            if i%2==0:
+                beam(roof,shoulder[i],shoulder[j],.38,"warm_white")
+        # A truly flat roof plate, with subtle radial seams rather than a
+        # pointed centre. This matches the broad pale disc in the reference.
+        roof_center=Vector((center.x,center.y,top+.015))
+        for i in range(len(loop)):
+            j=(i+1)%len(loop)
+            face_up(roof,[upper[i],upper[j],roof_center],"roof_light")
+            if i%2==0:
+                beam(roof,roof_center,upper[i],.035,"roof_white")
     elif kind=="polygon_fold":
         center=sum(poly,Vector((0,0)))/len(poly)
         peak=Vector((center.x,center.y,height+spec.get("rise",.8)))
         for a,b in zip(poly,poly[1:]+poly[:1]):
-            face_up(roof,[Vector((a.x,a.y,height+.1)),Vector((b.x,b.y,height+.1)),peak],"roof")
+            face_up(roof,[Vector((a.x,a.y,height+.1)),Vector((b.x,b.y,height+.1)),peak],spec.get("roof_color","roof"))
     elif kind in ("gable","hip"):
         pitched_roof(roof,poly,height+.12,spec.get("rise",1.0),color,kind=="hip")
     elif kind=="triple_hip":
@@ -263,6 +301,46 @@ def build_roof(collection,part,parts):
             for v in (.25,.5,.75): beam(roof,roofpoint(poly,.04,v,height+.02),roofpoint(poly,.96,v,height+.02),.035,"metal")
     roof.finish()
     equipment=Mesh(part["id"]+"_AuthoredRoofEquipment",collection)
+    if kind=="polygon_fold" and spec.get("supplemental_wing"):
+        # The oblique reference shows a low attached wing beside the
+        # octagonal hall.  It is kept as explicit visible geometry while the
+        # traced main polygon remains the only collision footprint.
+        wing_spec=spec["supplemental_wing"]
+        center=sum(poly,Vector((0,0)))/len(poly)
+        edge_i=min(range(len(poly)),key=lambda i: ((poly[i]+poly[(i+1)%len(poly)])/2-center).x)
+        a=poly[edge_i]; b=poly[(edge_i+1)%len(poly)]
+        tangent=(b-a).normalized(); outward=((a+b)/2-center).normalized()
+        mid=(a+b)/2; depth=float(wing_spec.get("depth",3.6)); width_scale=float(wing_spec.get("width_scale",.8))
+        inner=mid+outward*.05; outer=mid+outward*depth
+        half=max(.55,(b-a).length*width_scale*.5)
+        wing=[inner-tangent*half,inner+tangent*half,outer+tangent*half*.82,outer-tangent*half*.82]
+        wing_height=float(wing_spec.get("height",max(1.8,height*.55)))
+        wing_wall=wing_spec.get("wall",spec.get("wall","brick_ochre"))
+        wing_roof=wing_spec.get("roof","blue_light")
+        equipment.prism(ccw([p.xy for p in wing]),0,wing_height,wing_wall,wing_roof)
+        for wa,wb in zip(wing,wing[1:]+wing[:1]):
+            pane(equipment,wa,wb,.5,wing_height*.56,(wb-wa).length*.62,wing_height*.52,"glass_shadow",.12)
+        # A shallow white entrance canopy makes the junction visible without
+        # extending the collider into the adjacent road.
+        canopy_in=inner+outward*.25; canopy_out=inner+outward*.95
+        canopy=[canopy_in-tangent*(half*.56),canopy_in+tangent*(half*.56),canopy_out+tangent*(half*.42),canopy_out-tangent*(half*.42)]
+        equipment.prism(ccw([p.xy for p in canopy]),wing_height*.55,wing_height*.70,"warm_white","roof_white")
+    if kind=="ring_disk" and spec.get("ring_canopy"):
+        # A broad shallow canopy marks the main entrance on the south edge of
+        # the synchrotron hall, as seen in the official oblique map.  It is a
+        # visual appendage only, so the collision footprint remains the traced
+        # annular polygon and cannot block the adjacent service road.
+        center=sum(poly,Vector((0,0)))/len(poly)
+        edge_i=min(range(len(poly)),key=lambda i: ((poly[i]+poly[(i+1)%len(poly)])/2-center).y)
+        a=poly[edge_i]; b=poly[(edge_i+1)%len(poly)]
+        tangent=(b-a).normalized(); outward=((a+b)/2-center).normalized()
+        mid=(a+b)/2
+        inner=mid+outward*.10; outer=mid+outward*2.0
+        half=max(.9,min(2.2,(b-a).length*.28))
+        canopy=[inner-tangent*half,inner+tangent*half,outer+tangent*half*.82,outer-tangent*half*.82]
+        equipment.prism(ccw([p.xy for p in canopy]),height+.05,height+.43,"warm_white","roof_white")
+        for u,v in zip(canopy,canopy[1:]+canopy[:1]):
+            beam(equipment,Vector((u.x,u.y,height+.43)),Vector((v.x,v.y,height+.43)),.10,"warm_white")
     plant=list(spec.get("plant",[]))
     count=spec.get("stair_boxes",0)
     for i in range(count):
@@ -283,6 +361,13 @@ def build_roof(collection,part,parts):
         equipment.prism(outline,height,height+2.6,"stone","roof_light")
         for a,b in zip(outline,outline[1:]+outline[:1]): pane(equipment,a,b,.5,height+1.5,(b-a).length*.7,1.3,"warm_white")
         center=sum(outline,Vector((0,0)))/len(outline)
+        # A small glazed lantern sits below the white faceted crown in the
+        # official p10746 view.  Keeping it as an independent prism gives the
+        # runtime material pass a stable glass surface to tint blue.
+        lantern=ccw([p.xy for p in rectpoints(poly,[.35,.35,.65,.65],height+2.6)])
+        equipment.prism(lantern,height+2.6,height+3.7,"glass_light","roof_white")
+        for a,b in zip(lantern,lantern[1:]+lantern[:1]):
+            beam(equipment,Vector((a.x,a.y,height+3.7)),Vector((b.x,b.y,height+3.7)),.12,"warm_white")
         peak=Vector((center.x,center.y,height+7.0))
         for i,(a,b) in enumerate(zip(outline,outline[1:]+outline[:1])):
             face_up(equipment,[Vector((a.x,a.y,height+2.6)),Vector((b.x,b.y,height+2.6)),peak],"roof_white" if i%2 else "glass_light")

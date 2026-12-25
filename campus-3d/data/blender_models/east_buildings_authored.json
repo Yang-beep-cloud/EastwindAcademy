@@ -70,7 +70,8 @@
       "features": [
         "分体橙色专家楼",
         "灰色坡屋顶",
-        "中部玻璃入口"
+        "中部玻璃入口",
+        "Roof service penthouses are explicit geometry placed inside the traced roof footprint."
       ],
       "parts": [
         {
@@ -85,7 +86,16 @@
             0
           ],
           "rise": 1.1,
-          "floors": 3
+          "floors": 3,
+          "plant": [
+            [
+              0.28,
+              0.3,
+              0.58,
+              0.62,
+              0.72
+            ]
+          ]
         },
         {
           "source_part": 1,
@@ -99,7 +109,16 @@
             0
           ],
           "rise": 1.1,
-          "floors": 3
+          "floors": 3,
+          "plant": [
+            [
+              0.34,
+              0.29,
+              0.64,
+              0.61,
+              0.72
+            ]
+          ]
         },
         {
           "source_part": 2,
@@ -122,7 +141,8 @@
       "features": [
         "橙灰双色高层",
         "白色顶部框带",
-        "底层门厅与侧裙房"
+        "底层门厅与侧裙房",
+        "Roof service penthouses are explicit geometry placed inside the traced roof footprint."
       ],
       "parts": [
         {
@@ -173,7 +193,16 @@
           "doors": [
             0
           ],
-          "rise": 0.85
+          "rise": 0.85,
+          "plant": [
+            [
+              0.28,
+              0.28,
+              0.66,
+              0.64,
+              0.65
+            ]
+          ]
         }
       ]
     },
@@ -181,7 +210,8 @@
       "id": "p10623",
       "features": [
         "科研双塔中的灰橙分区塔楼",
-        "顶层白色窗带"
+        "顶层白色窗带",
+        "Roof service penthouses are explicit geometry placed inside the traced roof footprint."
       ],
       "parts": [
         {
@@ -232,7 +262,16 @@
           "doors": [
             0
           ],
-          "rise": 0.85
+          "rise": 0.85,
+          "plant": [
+            [
+              0.29,
+              0.3,
+              0.64,
+              0.62,
+              0.72
+            ]
+          ]
         }
       ]
     },
@@ -303,7 +342,8 @@
       "features": [
         "灰白横带科研楼",
         "竖向玻璃楼梯",
-        "低高翼连接"
+        "低高翼连接",
+        "Roof service penthouses are explicit geometry placed inside the traced roof footprint."
       ],
       "parts": [
         {
@@ -321,6 +361,15 @@
           "vertical_stair": [
             0.19,
             0.72
+          ],
+          "plant": [
+            [
+              0.3,
+              0.28,
+              0.64,
+              0.62,
+              0.88
+            ]
           ]
         },
         {
@@ -337,6 +386,15 @@
           "rise": 0.85,
           "vertical_stair": [
             0.48
+          ],
+          "plant": [
+            [
+              0.34,
+              0.26,
+              0.66,
+              0.6,
+              0.88
+            ]
           ]
         },
         {
@@ -368,7 +426,8 @@
       "features": [
         "橙色长窗带公寓",
         "白色竖向柱",
-        "真实分段灰坡顶"
+        "真实分段灰坡顶",
+        "Roof service penthouses are explicit geometry placed inside the traced roof footprint."
       ],
       "parts": [
         {
@@ -382,7 +441,16 @@
           "doors": [
             0
           ],
-          "rise": 1.1
+          "rise": 1.1,
+          "plant": [
+            [
+              0.28,
+              0.3,
+              0.6,
+              0.62,
+              0.72
+            ]
+          ]
         },
         {
           "source_part": 1,
@@ -395,7 +463,16 @@
           "doors": [
             0
           ],
-          "rise": 1.1
+          "rise": 1.1,
+          "plant": [
+            [
+              0.3,
+              0.27,
+              0.6,
+              0.58,
+              0.72
+            ]
+          ]
         }
       ]
     },
@@ -410,7 +487,8 @@
       "features": [
         "教二白橙主立面",
         "中心白钢架屋顶亭",
-        "橙色端厅"
+        "橙色端厅",
+        "Roof service penthouses are explicit geometry placed inside the traced roof footprint."
       ],
       "parts": [
         {
@@ -456,6 +534,15 @@
           "rise": 0.85,
           "orange_end": [
             1
+          ],
+          "plant": [
+            [
+              0.28,
+              0.31,
+              0.6,
+              0.62,
+              0.8
+            ]
           ]
         },
         {
@@ -469,7 +556,16 @@
           "doors": [
             0
           ],
-          "rise": 0.85
+          "rise": 0.85,
+          "plant": [
+            [
+              0.28,
+              0.3,
+              0.58,
+              0.6,
+              0.8
+            ]
+          ]
         }
       ]
     },
@@ -527,7 +623,8 @@
       "features": [
         "水上低厅",
         "浅灰平缓屋面",
-        "真实白色钢架"
+        "真实白色钢架",
+        "Roof service penthouses are explicit geometry placed inside the traced roof footprint."
       ],
       "parts": [
         {
@@ -545,6 +642,15 @@
           "steel_lantern": [
             0.3,
             0.56
+          ],
+          "plant": [
+            [
+              0.34,
+              0.3,
+              0.64,
+              0.62,
+              0.75
+            ]
           ]
         }
       ]

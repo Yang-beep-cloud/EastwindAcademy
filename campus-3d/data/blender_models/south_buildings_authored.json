@@ -59,9 +59,9 @@
     },
     {
       "id":"south_north_slab", "family":"north_residential_bays", "facade":"residential_cream",
-      "parts":[{"source_part":0,"id":"north_residential_slab","roof":"shallow_gray","roof_rise_overview":0.9}],
+      "parts":[{"source_part":0,"id":"north_residential_slab","roof":"flat","roof_rise_overview":0.22}],
       "balcony_bays":{"count":8,"depth":0.75,"width_fraction":0.70,"stair_bays":[2,5]},
-      "roof_steps":{"part":0,"positions":[0.12,0.38,0.64,0.89],"width":0.10,"height":0.48}
+      "roof_steps":{"part":0,"positions":[0.10,0.30,0.50,0.70,0.90],"width":0.08,"height":0.42}
     },
     {"id":"south_north_slab02","clone_of":"south_north_slab","offset":[-31,31],"reuse_kind":"dormitory"},
     {"id":"south_north_slab03","clone_of":"south_north_slab","offset":[-52,65],"reuse_kind":"dormitory"},

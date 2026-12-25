@@ -139,6 +139,12 @@ def dorm(col,spec,poly,height):
     shell.finish()
     facade = Mesh(bid+"_Recessed_Windows_Balcony_Bands",col)
     columns = Mesh(bid+"_Vertical_Columns_And_Entrances",col)
+    # The official high-tech residence blocks read as pale concrete slabs with
+    # blue glazing.  Older revisions used the generic brick accent on every
+    # broad face, which made the towers look like red dormitories.  Keep that
+    # accent opt-in so an individual traced building can still declare a warm
+    # masonry band when the reference shows one.
+    band_material = spec.get("facade_band_material", "brick")
     floor_h = height/floors
     for edge,a in enumerate(poly):
         b = poly[(edge+1)%len(poly)]
@@ -153,7 +159,7 @@ def dorm(col,spec,poly,height):
         for floor in range(floors):
             base = floor*floor_h
             if (kind=="west_slab" and broad) or (kind=="tower" and broad and visible_front):
-                lib.wall_box(facade,a,b,0.5,base+floor_h*0.48,length-0.1,floor_h*0.78,0.22,"brick",0.05)
+                lib.wall_box(facade,a,b,0.5,base+floor_h*0.48,length-0.1,floor_h*0.78,0.22,band_material,0.05)
             for i in range(bays):
                 u = (i+0.5)/bays
                 width = length/bays*0.72

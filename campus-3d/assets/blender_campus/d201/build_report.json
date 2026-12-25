@@ -5,12 +5,12 @@
   "editable_blend": "art\\blender\\d201\\d201_pixel_courtyard.blend",
   "building_mesh_objects": 22,
   "all_mesh_objects": 44,
-  "vertices": 160680,
-  "faces": 41070,
+  "vertices": 160872,
+  "faces": 41118,
   "image_textures": 0,
   "accuracy": "Reference-interpreted proportions, not surveyed dimensions. Hidden facades are provisional.",
   "status": "model_exported_pending_godot_render_review",
   "generated_sources": {
-    "art/blender/d201/d201_pixel_courtyard.blend": "8d492f39f87366f8f841ed3d17de04518baf04abfdb8c54cf5436dfd9ff56e97"
+    "art/blender/d201/d201_pixel_courtyard.blend": "194b67867bb2c22ca54f7ac1e9b53e6fbb49a9c2421de8f920751d7c1dbc3a05"
   }
 }

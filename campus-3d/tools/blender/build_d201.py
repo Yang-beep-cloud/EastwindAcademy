@@ -209,6 +209,16 @@ def building(data):
     accents = Mesh("D201_Entrance_RoofAccents", col, True)
     accents.box((-0.5,0.2,9.82),(5.5,3.7,0.28),"roof_light")
     accents.box((-0.5,-3.18,3.05),(6.2,0.20,0.48),"brick_shadow")
+    # The first teaching building has shallow service/roof裙房 on the three
+    # long roof plates.  Keep these as small, independent solids so the roof
+    # silhouette remains visible from the campus overview and from the
+    # courtyard camera instead of reading as one unbroken gray plane.
+    for x in (-38.0,38.0):
+        accents.box((x,5.5,10.12),(8.2,3.0,0.42),"roof_light")
+        accents.box((x,5.5,10.37),(6.2,2.15,0.20),"roof")
+    for x in (-54.0,54.0):
+        accents.box((x,-14.0,10.08),(4.8,6.4,0.38),"roof_light")
+        accents.box((x,-14.0,10.29),(3.4,4.6,0.18),"roof_dark")
     for x in (-53,53):
         accents.box((x,-31,9.95),(3,2,0.42),"roof_dark")
     accents.finish()

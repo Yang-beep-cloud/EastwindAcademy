@@ -11,12 +11,12 @@
   "accuracy": "Official oblique-map interpretation, not survey dimensions. Existing trace wings are retained. Unobserved back facades and interiors are not asserted accurate.",
   "buildings": [
     {"id":"p10746","features":["Slender ochre library tower with white crown and faceted lantern","Two independent lower podium wings with polygonal roof accents"],"parts":[
-      {"source_part":0,"name":"LibraryTower","profile":"library_grid","pitch":1.55,"wall":"stone","roof":"flat","crown":true,"plant":[[0.20,0.27,0.80,0.74,2.2]],"doors":[3]},
+      {"source_part":0,"name":"LibraryTower","profile":"library_grid","pitch":1.55,"wall":"stone","roof":"flat","crown":true,"corner_fins":true,"fin_material":"stone","plant":[[0.20,0.27,0.80,0.74,2.2]],"doors":[3]},
       {"source_part":1,"name":"WestPodium","profile":"ochre_labs","pitch":2.4,"wall":"stone","roof":"hip","rise":1.15,"doors":[3]},
       {"source_part":2,"name":"EastPodium","profile":"ochre_labs","pitch":2.6,"wall":"stone","roof":"hip","rise":1.05,"doors":[2]}
     ]},
     {"id":"p10785","features":["Low circular disk above the polygon-traced annular hall","Segmented white coping teeth and a blue clerestory ring, not a high dome"],"parts":[
-      {"source_part":0,"name":"SynchrotronRingHall","profile":"peach_industrial","pitch":3.8,"wall":"concrete","roof":"ring_disk","rise":0.85,"doors":[2,6]}
+      {"source_part":0,"name":"SynchrotronRingHall","profile":"peach_industrial","pitch":3.8,"wall":"concrete","roof":"ring_disk","rise":0.85,"ring_canopy":true,"doors":[2,6]}
     ]},
     {"id":"p10773","features":["Three separate light-grey food-service wings","Folded blue central roof lantern and horizontal ribbon glazing"],"parts":[
       {"source_part":0,"name":"WestDiningWing","profile":"institutional_white","pitch":2.4,"wall":"warm_white","roof":"flat","plant":[[0.13,0.20,0.78,0.68,1.3]],"doors":[3]},
@@ -38,7 +38,7 @@
       {"source_part":2,"name":"WestLifeScienceWing","profile":"curtain_vertical","pitch":2.4,"wall":"brick_ochre","roof":"flat","pergola":[0.10,0.13,0.89,0.88],"plant":[[0.10,0.14,0.27,0.54,3.9]]}
     ]},
     {"id":"west_north_tower","features":["Tall orange fins divide long blue glazed strips","Low glazed entrance block and roof lattice stay distinct from the tower"],"parts":[
-      {"source_part":0,"name":"NorthwestOrangeTower","profile":"curtain_vertical","pitch":2.45,"wall":"brick_ochre","roof":"flat","pergola":[0.06,0.10,0.95,0.90],"plant":[[0.08,0.20,0.24,0.75,2.0]],"doors":[3]},
+      {"source_part":0,"name":"NorthwestOrangeTower","profile":"curtain_vertical","pitch":2.45,"wall":"brick_ochre","fin_material":"brick_red","fin_width":0.38,"fin_depth":0.58,"roof":"flat","pergola":[0.06,0.10,0.95,0.90],"plant":[[0.08,0.20,0.24,0.75,2.0]],"doors":[3]},
       {"source_part":1,"name":"NorthwestGlazedPodium","profile":"curtain_vertical","pitch":2.5,"wall":"brick_ochre","roof":"flat","plant":[[0.74,0.20,0.88,0.65,1.6]],"doors":[3]}
     ]},
     {"id":"west_north_square","features":["Orange-edged square teaching block with blue lower curtain glazing","Large pale-grey roof grid and an asymmetric rear rooftop service box"],"parts":[
@@ -112,7 +112,7 @@
     {"id":"west_dorm_b03","clone_of":"west_dorm_type_b","reuse_kind":"dormitory"},
     {"id":"west_dorm_b04","clone_of":"west_dorm_type_b","reuse_kind":"dormitory"},
     {"id":"west_octagonal_hall","features":["Orange-red polygonal hall with sparse dark windows and a shallow folded grey roof","The inherited trace omits the adjoining irregular low wing; this is recorded rather than substituted with a circular generic hall"],"parts":[
-      {"source_part":0,"name":"OrangePolygonalHall","profile":"orange_hall","pitch":4.2,"wall":"brick_ochre","roof":"polygon_fold","rise":0.8,"doors":[4]}
+      {"source_part":0,"name":"OrangePolygonalHall","profile":"orange_hall","pitch":4.2,"wall":"brick_ochre","roof":"polygon_fold","rise":0.8,"supplemental_wing":{"depth":3.8,"width_scale":0.85,"height":2.55,"wall":"brick_ochre","roof":"blue_light"},"doors":[4]}
     ]},
     {"id":"west_blue_hall","features":["Bright blue standing-seam gable roof on a low laboratory annex","A sparse grey-white industrial facade and large end service opening"],"parts":[
       {"source_part":0,"name":"BlueStandingSeamHall","profile":"grey_warehouse","pitch":3.5,"wall":"concrete","roof":"gable","roof_color":"blue_roof","rise":1.7,"doors":[3]}

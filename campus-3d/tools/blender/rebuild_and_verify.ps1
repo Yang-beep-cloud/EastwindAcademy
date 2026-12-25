@@ -36,6 +36,8 @@ foreach ($scene in @('res://tools/test_blender_pixel.tscn','res://tools/test_nat
 }
 & $godotEngine --headless --path $projectDirectory res://tools/test_follow_camera.tscn
 if ($LASTEXITCODE -ne 0) { throw 'Perspective camera/input regression.' }
+& $godotEngine --headless --fixed-fps 60 --path $projectDirectory res://tools/test_tree_avenues.tscn
+if ($LASTEXITCODE -ne 0) { throw 'Avenue geometry, directory or playable approach regression.' }
 & $godotEngine --headless --fixed-fps 60 --path $projectDirectory res://tools/test_six_campus_views.tscn
 if ($LASTEXITCODE -ne 0) { throw 'Campus entry, transit view or atlas framing regression.' }
 & $godotEngine --headless --path $projectDirectory res://tools/test_campus_walk_routes.tscn -- --trace

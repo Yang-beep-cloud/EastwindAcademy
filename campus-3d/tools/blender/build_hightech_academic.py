@@ -67,7 +67,11 @@ def facade(col,part,parts):
     spec,poly,height = part["spec"],part["polygon"],part["height"]
     pid = part["id"]
     shell = Mesh(pid+"_TracedShell",col)
-    base_color = "academic_red"
+    # Traced red-fin wings have blue glass overlays, but their mass is still
+    # the warm red masonry visible in the official high-tech academic crop.
+    # Keep the shell colour explicit per authored part so a glass-heavy wing
+    # cannot accidentally turn into a blue building shell.
+    base_color = spec.get("shell_color", "academic_red")
     if spec["facade"]=="white_grid": base_color="academic_white"
     if spec["facade"] in ("red_fins","white_red_fins"): base_color="glass_shadow"
     shell.prism(poly,0,height,base_color,"roof_light")

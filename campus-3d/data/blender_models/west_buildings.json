@@ -11,7 +11,7 @@
       "clone_of": "",
       "reuse_kind": "",
       "reuse_evidence": "",
-      "mesh_objects": 13,
+      "mesh_objects": 14,
       "parts": 3,
       "features": [
         "Slender ochre library tower with white crown and faceted lantern",
@@ -27,7 +27,7 @@
       "clone_of": "",
       "reuse_kind": "",
       "reuse_evidence": "",
-      "mesh_objects": 4,
+      "mesh_objects": 6,
       "parts": 1,
       "features": [
         "Low circular disk above the polygon-traced annular hall",
@@ -444,7 +444,7 @@
       "clone_of": "",
       "reuse_kind": "",
       "reuse_evidence": "",
-      "mesh_objects": 4,
+      "mesh_objects": 5,
       "parts": 1,
       "features": [
         "Orange-red polygonal hall with sparse dark windows and a shallow folded grey roof",

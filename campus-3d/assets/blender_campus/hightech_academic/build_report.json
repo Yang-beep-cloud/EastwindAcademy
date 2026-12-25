@@ -31,7 +31,8 @@
       "features": [
         "Three traced wings and open court",
         "Continuous red/white vertical fins instead of classroom-window grid",
-        "Exposed white triangular roof frames on southern wing and connector"
+        "Exposed white triangular roof frames on southern wing and connector",
+        "Warm red masonry shell retained beneath the blue glazing and white vertical fins."
       ],
       "reference_status": "all_wings_preserved_unique_facades_roof_details_hidden_sides_interpreted"
     },
@@ -145,15 +146,15 @@
   "faces": 168427,
   "image_textures": 0,
   "generated_sources": {
-    "art/blender/hightech_academic/p17994.blend": "55b28d82ca3dbc3497baf8593698045239c2a2cd7bf43c4272a133500f848c66",
-    "art/blender/hightech_academic/p17995.blend": "c0615c3b1e34a51ad2871d529717be0410facdb7b2b2fa74e0ff065b90015d54",
-    "art/blender/hightech_academic/p17993.blend": "52060c8ae9652d8a4e13643cd41306345a571ce4aebeda78a653ad52572eb183",
-    "art/blender/hightech_academic/p17992.blend": "68b984651243e01c3a8139ce6fb9bd56364f9dc23022cc30df789fd79bc27fc9",
-    "art/blender/hightech_academic/p17991.blend": "3895c8dbf8c40c869dc8fafca650df44513c323e05344c0b9de28936744a79fd",
-    "art/blender/hightech_academic/p17990.blend": "b1ed46ed0a931201eeae0d55b2a84a372d3fbfd4c05d3451d86198a2cdc73301",
-    "art/blender/hightech_academic/p17997.blend": "fbbdeabb1dde30a6c4fc04eb2e6334be1a046e6c1a76e9885c23d4f8e9120a7a",
-    "art/blender/hightech_academic/p17998.blend": "0109db7ef08bb8e93958913dd8f3b0817f4323cc8149058b67350b36e7074c54",
-    "art/blender/hightech_academic/hightech_academic_group.blend": "3e9ce359651f5acb07d4949633bc1b63fadfe7c0acba091caeeddf6d83abb813"
+    "art/blender/hightech_academic/p17994.blend": "c0e93cecd128a8572b7d995e2a7288e2c62b6c0d48cfa2f6b6c34461c367d023",
+    "art/blender/hightech_academic/p17995.blend": "ff307ba4d3cc5ae0e9abaa062aa09c5daf95977ceda21aaec5db20429f5e8192",
+    "art/blender/hightech_academic/p17993.blend": "d2c1ca1a436a02cc971c2f736a96e6176229318dc29c0c550fb1c5274acc9615",
+    "art/blender/hightech_academic/p17992.blend": "a6f2676ff86c7d11a6e780ed4fc5513c1e9ba5998865df8821676f1a68ae878d",
+    "art/blender/hightech_academic/p17991.blend": "68ec2c8ecb2f9acebf5f449df231b5c404b59b034605b6a3b1fb2de7b01044f9",
+    "art/blender/hightech_academic/p17990.blend": "282aab9fe84df6c693f5cfa26d15328c309c96ecd777ffad2b2f019b8b80dedd",
+    "art/blender/hightech_academic/p17997.blend": "cd51be9ec31500478f9e8bcda1bc97bcc1b655ebb1eba8c029ed1f7d1a7ca25b",
+    "art/blender/hightech_academic/p17998.blend": "d2e86e9c83ab5046da4b4e331b0ac0afde5a2ca837771a2a9237d63496aa259c",
+    "art/blender/hightech_academic/hightech_academic_group.blend": "0a716a472305f1082ba5381938dbf85f81ef7ab8fd7270ba2286b8eee225153c"
   },
   "authoring": "data/blender_models/hightech_academic_authored.json",
   "status": "actual_blender_exports_ready_for_godot_visual_review",
