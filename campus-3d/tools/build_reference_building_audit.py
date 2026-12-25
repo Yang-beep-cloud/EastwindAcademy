@@ -32,6 +32,19 @@ def main() -> None:
         rebuild_ids = {str(item.get("id")): item for item in rebuild.get("buildings", [])}
         asset_set = {str(path) for path in runtime.get("assets", [])}
         registration = runtime.get("asset_registration", {})
+        runtime_ids = {str(item.get("id", "")) for item in runtime.get("buildings", [])}
+        covered_queue: list[dict] = []
+        unresolved_queue: list[dict] = []
+        for item in queue_by_region.get(campus, []):
+            legacy_id = str(item.get("id", ""))
+            # Older review records used an infill_<region>_<poi> alias. The
+            # current runtime generally exposes the same POI as p<poi>.
+            base_id = legacy_id.removeprefix(f"infill_{campus}_")
+            candidates = {legacy_id, base_id, f"p{base_id}"}
+            if runtime_ids.intersection(candidates):
+                covered_queue.append(item)
+            else:
+                unresolved_queue.append(item)
         records = []
         region_issues = []
         for building in runtime.get("buildings", []):
@@ -74,6 +87,9 @@ def main() -> None:
             "assets": len(asset_set),
             "registered_assets": len(registration),
             "queued_for_manual_visual_review": len(queue_by_region.get(campus, [])),
+            "queue_covered_by_runtime": len(covered_queue),
+            "queue_unresolved": len(unresolved_queue),
+            "queue_unresolved_ids": [str(item.get("id", "")) for item in unresolved_queue],
             "issues": region_issues,
             "records": records,
         }
@@ -100,14 +116,15 @@ def main() -> None:
         f"The audit covers {total_buildings} runtime buildings and {total_parts} traced parts.",
         f"The source-review queue still contains {len(queue.get('items', []))} records that require a human visual decision.",
         "",
-        "| Campus | Buildings | Parts | Native assets | Registered | Queue | Issues |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Campus | Buildings | Parts | Native assets | Registered | Queue | Covered | Unresolved | Issues |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for campus in CAMPUSES:
         region = report["regions"][campus]
         lines.append(
             f"| {campus} | {region['buildings']} | {region['parts']} | {region['assets']} | "
-            f"{region['registered_assets']} | {region['queued_for_manual_visual_review']} | {len(region['issues'])} |"
+            f"{region['registered_assets']} | {region['queued_for_manual_visual_review']} | "
+            f"{region['queue_covered_by_runtime']} | {region['queue_unresolved']} | {len(region['issues'])} |"
         )
     lines += [
         "",
