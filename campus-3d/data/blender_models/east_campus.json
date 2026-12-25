@@ -7348,8 +7348,8 @@
       9.173
     ],
     [
-      -60.2998,
-      61.3173,
+      -59.1216,
+      58.0444,
       7.157
     ],
     [
@@ -8991,11 +8991,6 @@
       155.8688,
       -86.9525,
       5.928
-    ],
-    [
-      -58.7783,
-      -146.7859,
-      7.157
     ],
     [
       79.4015,
@@ -22119,16 +22114,6 @@
     },
     {
       "tree_index": 652,
-      "kind": "golden",
-      "source": 827,
-      "crown": [
-        363.92,
-        510.38
-      ],
-      "score": 0.877
-    },
-    {
-      "tree_index": 653,
       "kind": "broadleaf",
       "source": 271,
       "crown": [
@@ -22138,7 +22123,7 @@
       "score": 0.872
     },
     {
-      "tree_index": 654,
+      "tree_index": 653,
       "kind": "columnar",
       "source": 294,
       "crown": [
@@ -22148,7 +22133,7 @@
       "score": 0.872
     },
     {
-      "tree_index": 655,
+      "tree_index": 654,
       "kind": "columnar",
       "source": 95,
       "crown": [
@@ -22158,7 +22143,7 @@
       "score": 0.868
     },
     {
-      "tree_index": 656,
+      "tree_index": 655,
       "kind": "golden",
       "source": 397,
       "crown": [
@@ -22168,7 +22153,7 @@
       "score": 0.866
     },
     {
-      "tree_index": 657,
+      "tree_index": 656,
       "kind": "broadleaf",
       "source": 184,
       "crown": [
@@ -22178,7 +22163,7 @@
       "score": 0.863
     },
     {
-      "tree_index": 658,
+      "tree_index": 657,
       "kind": "columnar",
       "source": 323,
       "crown": [
@@ -22188,7 +22173,7 @@
       "score": 0.863
     },
     {
-      "tree_index": 659,
+      "tree_index": 658,
       "kind": "columnar",
       "source": 374,
       "crown": [
@@ -22198,7 +22183,7 @@
       "score": 0.863
     },
     {
-      "tree_index": 660,
+      "tree_index": 659,
       "kind": "columnar",
       "source": 553,
       "crown": [
@@ -22208,7 +22193,7 @@
       "score": 0.863
     },
     {
-      "tree_index": 661,
+      "tree_index": 660,
       "kind": "broadleaf",
       "source": 817,
       "crown": [
@@ -22218,7 +22203,7 @@
       "score": 0.863
     },
     {
-      "tree_index": 662,
+      "tree_index": 661,
       "kind": "broadleaf",
       "source": 941,
       "crown": [
@@ -22228,7 +22213,7 @@
       "score": 0.863
     },
     {
-      "tree_index": 663,
+      "tree_index": 662,
       "kind": "broadleaf",
       "source": 246,
       "crown": [
@@ -22238,7 +22223,7 @@
       "score": 0.862
     },
     {
-      "tree_index": 664,
+      "tree_index": 663,
       "kind": "golden",
       "source": 518,
       "crown": [
@@ -22248,7 +22233,7 @@
       "score": 0.861
     },
     {
-      "tree_index": 665,
+      "tree_index": 664,
       "kind": "broadleaf",
       "source": 706,
       "crown": [
@@ -22258,7 +22243,7 @@
       "score": 0.861
     },
     {
-      "tree_index": 666,
+      "tree_index": 665,
       "kind": "broadleaf",
       "source": 154,
       "crown": [
@@ -22268,7 +22253,7 @@
       "score": 0.86
     },
     {
-      "tree_index": 667,
+      "tree_index": 666,
       "kind": "conifer",
       "source": 837,
       "crown": [
@@ -22278,7 +22263,7 @@
       "score": 0.86
     },
     {
-      "tree_index": 668,
+      "tree_index": 667,
       "kind": "columnar",
       "source": 962,
       "crown": [
@@ -22288,7 +22273,7 @@
       "score": 0.858
     },
     {
-      "tree_index": 669,
+      "tree_index": 668,
       "kind": "broadleaf",
       "source": 433,
       "crown": [
@@ -22298,7 +22283,7 @@
       "score": 0.853
     },
     {
-      "tree_index": 670,
+      "tree_index": 669,
       "kind": "broadleaf",
       "source": 232,
       "crown": [
@@ -22308,7 +22293,7 @@
       "score": 0.852
     },
     {
-      "tree_index": 671,
+      "tree_index": 670,
       "kind": "conifer",
       "source": 629,
       "crown": [
@@ -22318,7 +22303,7 @@
       "score": 0.851
     },
     {
-      "tree_index": 672,
+      "tree_index": 671,
       "kind": "broadleaf",
       "source": 961,
       "crown": [
@@ -22328,7 +22313,7 @@
       "score": 0.851
     },
     {
-      "tree_index": 673,
+      "tree_index": 672,
       "kind": "broadleaf",
       "source": 727,
       "crown": [
@@ -22338,7 +22323,7 @@
       "score": 0.85
     },
     {
-      "tree_index": 674,
+      "tree_index": 673,
       "kind": "conifer",
       "source": 807,
       "crown": [
@@ -22348,7 +22333,7 @@
       "score": 0.847
     },
     {
-      "tree_index": 675,
+      "tree_index": 674,
       "kind": "broadleaf",
       "source": 30,
       "crown": [
@@ -22358,7 +22343,7 @@
       "score": 0.846
     },
     {
-      "tree_index": 676,
+      "tree_index": 675,
       "kind": "golden",
       "source": 300,
       "crown": [
@@ -22368,7 +22353,7 @@
       "score": 0.846
     },
     {
-      "tree_index": 677,
+      "tree_index": 676,
       "kind": "broadleaf",
       "source": 548,
       "crown": [
@@ -22378,7 +22363,7 @@
       "score": 0.846
     },
     {
-      "tree_index": 678,
+      "tree_index": 677,
       "kind": "broadleaf",
       "source": 420,
       "crown": [
@@ -22388,7 +22373,7 @@
       "score": 0.845
     },
     {
-      "tree_index": 679,
+      "tree_index": 678,
       "kind": "golden",
       "source": 616,
       "crown": [
@@ -22398,7 +22383,7 @@
       "score": 0.845
     },
     {
-      "tree_index": 680,
+      "tree_index": 679,
       "kind": "broadleaf",
       "source": 536,
       "crown": [
@@ -22408,7 +22393,7 @@
       "score": 0.844
     },
     {
-      "tree_index": 681,
+      "tree_index": 680,
       "kind": "broadleaf",
       "source": 200,
       "crown": [
@@ -22418,7 +22403,7 @@
       "score": 0.842
     },
     {
-      "tree_index": 682,
+      "tree_index": 681,
       "kind": "broadleaf",
       "source": 973,
       "crown": [
@@ -22428,7 +22413,7 @@
       "score": 0.842
     },
     {
-      "tree_index": 683,
+      "tree_index": 682,
       "kind": "columnar",
       "source": 664,
       "crown": [
@@ -22438,7 +22423,7 @@
       "score": 0.84
     },
     {
-      "tree_index": 684,
+      "tree_index": 683,
       "kind": "golden",
       "source": 147,
       "crown": [
@@ -22448,7 +22433,7 @@
       "score": 0.839
     },
     {
-      "tree_index": 685,
+      "tree_index": 684,
       "kind": "columnar",
       "source": 700,
       "crown": [
@@ -22458,7 +22443,7 @@
       "score": 0.839
     },
     {
-      "tree_index": 686,
+      "tree_index": 685,
       "kind": "broadleaf",
       "source": 620,
       "crown": [
@@ -22468,7 +22453,7 @@
       "score": 0.835
     },
     {
-      "tree_index": 687,
+      "tree_index": 686,
       "kind": "conifer",
       "source": 701,
       "crown": [
@@ -22478,7 +22463,7 @@
       "score": 0.835
     },
     {
-      "tree_index": 688,
+      "tree_index": 687,
       "kind": "columnar",
       "source": 198,
       "crown": [
@@ -22488,7 +22473,7 @@
       "score": 0.832
     },
     {
-      "tree_index": 689,
+      "tree_index": 688,
       "kind": "broadleaf",
       "source": 78,
       "crown": [
@@ -22498,7 +22483,7 @@
       "score": 0.831
     },
     {
-      "tree_index": 690,
+      "tree_index": 689,
       "kind": "broadleaf",
       "source": 295,
       "crown": [
@@ -22508,7 +22493,7 @@
       "score": 0.83
     },
     {
-      "tree_index": 691,
+      "tree_index": 690,
       "kind": "broadleaf",
       "source": 965,
       "crown": [
@@ -22518,7 +22503,7 @@
       "score": 0.83
     },
     {
-      "tree_index": 692,
+      "tree_index": 691,
       "kind": "columnar",
       "source": 125,
       "crown": [
@@ -22528,7 +22513,7 @@
       "score": 0.829
     },
     {
-      "tree_index": 693,
+      "tree_index": 692,
       "kind": "broadleaf",
       "source": 930,
       "crown": [
@@ -22538,7 +22523,7 @@
       "score": 0.828
     },
     {
-      "tree_index": 694,
+      "tree_index": 693,
       "kind": "broadleaf",
       "source": 254,
       "crown": [
@@ -22548,7 +22533,7 @@
       "score": 0.827
     },
     {
-      "tree_index": 695,
+      "tree_index": 694,
       "kind": "columnar",
       "source": 49,
       "crown": [
@@ -22558,7 +22543,7 @@
       "score": 0.826
     },
     {
-      "tree_index": 696,
+      "tree_index": 695,
       "kind": "broadleaf",
       "source": 643,
       "crown": [
@@ -22568,7 +22553,7 @@
       "score": 0.825
     },
     {
-      "tree_index": 697,
+      "tree_index": 696,
       "kind": "golden",
       "source": 92,
       "crown": [
@@ -22578,7 +22563,7 @@
       "score": 0.824
     },
     {
-      "tree_index": 698,
+      "tree_index": 697,
       "kind": "columnar",
       "source": 242,
       "crown": [
@@ -22588,7 +22573,7 @@
       "score": 0.824
     },
     {
-      "tree_index": 699,
+      "tree_index": 698,
       "kind": "golden",
       "source": 286,
       "crown": [
@@ -22598,7 +22583,7 @@
       "score": 0.824
     },
     {
-      "tree_index": 700,
+      "tree_index": 699,
       "kind": "golden",
       "source": 299,
       "crown": [
@@ -22608,7 +22593,7 @@
       "score": 0.824
     },
     {
-      "tree_index": 701,
+      "tree_index": 700,
       "kind": "broadleaf",
       "source": 470,
       "crown": [
@@ -22618,7 +22603,7 @@
       "score": 0.824
     },
     {
-      "tree_index": 702,
+      "tree_index": 701,
       "kind": "columnar",
       "source": 379,
       "crown": [
@@ -22628,7 +22613,7 @@
       "score": 0.823
     },
     {
-      "tree_index": 703,
+      "tree_index": 702,
       "kind": "columnar",
       "source": 82,
       "crown": [
@@ -22638,7 +22623,7 @@
       "score": 0.821
     },
     {
-      "tree_index": 704,
+      "tree_index": 703,
       "kind": "columnar",
       "source": 793,
       "crown": [
@@ -22648,7 +22633,7 @@
       "score": 0.821
     },
     {
-      "tree_index": 705,
+      "tree_index": 704,
       "kind": "broadleaf",
       "source": 750,
       "crown": [
@@ -22658,7 +22643,7 @@
       "score": 0.82
     },
     {
-      "tree_index": 706,
+      "tree_index": 705,
       "kind": "broadleaf",
       "source": 773,
       "crown": [
@@ -22668,7 +22653,7 @@
       "score": 0.82
     },
     {
-      "tree_index": 707,
+      "tree_index": 706,
       "kind": "columnar",
       "source": 318,
       "crown": [
@@ -22678,7 +22663,7 @@
       "score": 0.819
     },
     {
-      "tree_index": 708,
+      "tree_index": 707,
       "kind": "broadleaf",
       "source": 939,
       "crown": [
@@ -22688,7 +22673,7 @@
       "score": 0.816
     },
     {
-      "tree_index": 709,
+      "tree_index": 708,
       "kind": "broadleaf",
       "source": 167,
       "crown": [
@@ -22698,7 +22683,7 @@
       "score": 0.815
     },
     {
-      "tree_index": 710,
+      "tree_index": 709,
       "kind": "broadleaf",
       "source": 393,
       "crown": [
@@ -22708,7 +22693,7 @@
       "score": 0.815
     },
     {
-      "tree_index": 711,
+      "tree_index": 710,
       "kind": "golden",
       "source": 738,
       "crown": [
@@ -22718,7 +22703,7 @@
       "score": 0.814
     },
     {
-      "tree_index": 712,
+      "tree_index": 711,
       "kind": "broadleaf",
       "source": 72,
       "crown": [
@@ -22728,7 +22713,7 @@
       "score": 0.813
     },
     {
-      "tree_index": 713,
+      "tree_index": 712,
       "kind": "broadleaf",
       "source": 194,
       "crown": [
@@ -22738,7 +22723,7 @@
       "score": 0.81
     },
     {
-      "tree_index": 714,
+      "tree_index": 713,
       "kind": "broadleaf",
       "source": 228,
       "crown": [
@@ -22748,7 +22733,7 @@
       "score": 0.81
     },
     {
-      "tree_index": 715,
+      "tree_index": 714,
       "kind": "broadleaf",
       "source": 346,
       "crown": [
@@ -22758,7 +22743,7 @@
       "score": 0.806
     },
     {
-      "tree_index": 716,
+      "tree_index": 715,
       "kind": "columnar",
       "source": 308,
       "crown": [
@@ -22768,7 +22753,7 @@
       "score": 0.805
     },
     {
-      "tree_index": 717,
+      "tree_index": 716,
       "kind": "columnar",
       "source": 146,
       "crown": [
@@ -22778,7 +22763,7 @@
       "score": 0.804
     },
     {
-      "tree_index": 718,
+      "tree_index": 717,
       "kind": "conifer",
       "source": 569,
       "crown": [
@@ -22788,7 +22773,7 @@
       "score": 0.804
     },
     {
-      "tree_index": 719,
+      "tree_index": 718,
       "kind": "broadleaf",
       "source": 539,
       "crown": [
@@ -22798,7 +22783,7 @@
       "score": 0.803
     },
     {
-      "tree_index": 720,
+      "tree_index": 719,
       "kind": "columnar",
       "source": 366,
       "crown": [
@@ -22808,7 +22793,7 @@
       "score": 0.802
     },
     {
-      "tree_index": 721,
+      "tree_index": 720,
       "kind": "broadleaf",
       "source": 856,
       "crown": [
@@ -22818,7 +22803,7 @@
       "score": 0.802
     },
     {
-      "tree_index": 722,
+      "tree_index": 721,
       "kind": "columnar",
       "source": 431,
       "crown": [
@@ -22828,7 +22813,7 @@
       "score": 0.801
     },
     {
-      "tree_index": 723,
+      "tree_index": 722,
       "kind": "broadleaf",
       "source": 62,
       "crown": [
@@ -22838,7 +22823,7 @@
       "score": 0.8
     },
     {
-      "tree_index": 724,
+      "tree_index": 723,
       "kind": "broadleaf",
       "source": 322,
       "crown": [
@@ -22848,7 +22833,7 @@
       "score": 0.797
     },
     {
-      "tree_index": 725,
+      "tree_index": 724,
       "kind": "broadleaf",
       "source": 356,
       "crown": [
@@ -22858,7 +22843,7 @@
       "score": 0.797
     },
     {
-      "tree_index": 726,
+      "tree_index": 725,
       "kind": "broadleaf",
       "source": 720,
       "crown": [
@@ -22868,7 +22853,7 @@
       "score": 0.795
     },
     {
-      "tree_index": 727,
+      "tree_index": 726,
       "kind": "conifer",
       "source": 575,
       "crown": [
@@ -22878,7 +22863,7 @@
       "score": 0.794
     },
     {
-      "tree_index": 728,
+      "tree_index": 727,
       "kind": "broadleaf",
       "source": 854,
       "crown": [
@@ -22888,7 +22873,7 @@
       "score": 0.794
     },
     {
-      "tree_index": 729,
+      "tree_index": 728,
       "kind": "broadleaf",
       "source": 871,
       "crown": [
@@ -22898,7 +22883,7 @@
       "score": 0.794
     },
     {
-      "tree_index": 730,
+      "tree_index": 729,
       "kind": "golden",
       "source": 65,
       "crown": [
@@ -22908,7 +22893,7 @@
       "score": 0.79
     },
     {
-      "tree_index": 731,
+      "tree_index": 730,
       "kind": "columnar",
       "source": 225,
       "crown": [
@@ -22918,7 +22903,7 @@
       "score": 0.788
     },
     {
-      "tree_index": 732,
+      "tree_index": 731,
       "kind": "broadleaf",
       "source": 842,
       "crown": [
@@ -22928,7 +22913,7 @@
       "score": 0.787
     },
     {
-      "tree_index": 733,
+      "tree_index": 732,
       "kind": "columnar",
       "source": 132,
       "crown": [
@@ -22938,7 +22923,7 @@
       "score": 0.786
     },
     {
-      "tree_index": 734,
+      "tree_index": 733,
       "kind": "broadleaf",
       "source": 371,
       "crown": [
@@ -22948,7 +22933,7 @@
       "score": 0.786
     },
     {
-      "tree_index": 735,
+      "tree_index": 734,
       "kind": "columnar",
       "source": 735,
       "crown": [
@@ -22958,7 +22943,7 @@
       "score": 0.786
     },
     {
-      "tree_index": 736,
+      "tree_index": 735,
       "kind": "broadleaf",
       "source": 136,
       "crown": [
@@ -22968,7 +22953,7 @@
       "score": 0.785
     },
     {
-      "tree_index": 737,
+      "tree_index": 736,
       "kind": "flowering",
       "source": 593,
       "crown": [
@@ -22978,7 +22963,7 @@
       "score": 0.784
     },
     {
-      "tree_index": 738,
+      "tree_index": 737,
       "kind": "flowering",
       "source": 663,
       "crown": [
@@ -22988,7 +22973,7 @@
       "score": 0.784
     },
     {
-      "tree_index": 739,
+      "tree_index": 738,
       "kind": "broadleaf",
       "source": 235,
       "crown": [
@@ -22998,7 +22983,7 @@
       "score": 0.783
     },
     {
-      "tree_index": 740,
+      "tree_index": 739,
       "kind": "columnar",
       "source": 932,
       "crown": [
@@ -23008,7 +22993,7 @@
       "score": 0.782
     },
     {
-      "tree_index": 741,
+      "tree_index": 740,
       "kind": "conifer",
       "source": 71,
       "crown": [
@@ -23018,7 +23003,7 @@
       "score": 0.781
     },
     {
-      "tree_index": 742,
+      "tree_index": 741,
       "kind": "broadleaf",
       "source": 535,
       "crown": [
@@ -23028,7 +23013,7 @@
       "score": 0.781
     },
     {
-      "tree_index": 743,
+      "tree_index": 742,
       "kind": "columnar",
       "source": 341,
       "crown": [
@@ -23038,7 +23023,7 @@
       "score": 0.78
     },
     {
-      "tree_index": 744,
+      "tree_index": 743,
       "kind": "columnar",
       "source": 113,
       "crown": [
@@ -23048,7 +23033,7 @@
       "score": 0.779
     },
     {
-      "tree_index": 745,
+      "tree_index": 744,
       "kind": "columnar",
       "source": 449,
       "crown": [
@@ -23058,7 +23043,7 @@
       "score": 0.779
     },
     {
-      "tree_index": 746,
+      "tree_index": 745,
       "kind": "broadleaf",
       "source": 963,
       "crown": [
@@ -23068,7 +23053,7 @@
       "score": 0.778
     },
     {
-      "tree_index": 747,
+      "tree_index": 746,
       "kind": "conifer",
       "source": 725,
       "crown": [
@@ -23078,7 +23063,7 @@
       "score": 0.775
     },
     {
-      "tree_index": 748,
+      "tree_index": 747,
       "kind": "broadleaf",
       "source": 529,
       "crown": [
@@ -23088,7 +23073,7 @@
       "score": 0.773
     },
     {
-      "tree_index": 749,
+      "tree_index": 748,
       "kind": "broadleaf",
       "source": 801,
       "crown": [
@@ -23098,7 +23083,7 @@
       "score": 0.773
     },
     {
-      "tree_index": 750,
+      "tree_index": 749,
       "kind": "columnar",
       "source": 390,
       "crown": [
@@ -23108,7 +23093,7 @@
       "score": 0.772
     },
     {
-      "tree_index": 751,
+      "tree_index": 750,
       "kind": "broadleaf",
       "source": 595,
       "crown": [
@@ -23118,7 +23103,7 @@
       "score": 0.772
     },
     {
-      "tree_index": 752,
+      "tree_index": 751,
       "kind": "golden",
       "source": 877,
       "crown": [
@@ -23128,7 +23113,7 @@
       "score": 0.771
     },
     {
-      "tree_index": 753,
+      "tree_index": 752,
       "kind": "broadleaf",
       "source": 128,
       "crown": [
@@ -23138,7 +23123,7 @@
       "score": 0.77
     },
     {
-      "tree_index": 754,
+      "tree_index": 753,
       "kind": "golden",
       "source": 110,
       "crown": [
@@ -23148,7 +23133,7 @@
       "score": 0.766
     },
     {
-      "tree_index": 755,
+      "tree_index": 754,
       "kind": "columnar",
       "source": 76,
       "crown": [
@@ -23158,7 +23143,7 @@
       "score": 0.765
     },
     {
-      "tree_index": 756,
+      "tree_index": 755,
       "kind": "columnar",
       "source": 465,
       "crown": [
@@ -23168,7 +23153,7 @@
       "score": 0.764
     },
     {
-      "tree_index": 757,
+      "tree_index": 756,
       "kind": "columnar",
       "source": 994,
       "crown": [
@@ -23178,7 +23163,7 @@
       "score": 0.764
     },
     {
-      "tree_index": 758,
+      "tree_index": 757,
       "kind": "columnar",
       "source": 948,
       "crown": [
@@ -23188,7 +23173,7 @@
       "score": 0.762
     },
     {
-      "tree_index": 759,
+      "tree_index": 758,
       "kind": "columnar",
       "source": 703,
       "crown": [
@@ -23198,7 +23183,7 @@
       "score": 0.761
     },
     {
-      "tree_index": 760,
+      "tree_index": 759,
       "kind": "broadleaf",
       "source": 34,
       "crown": [
@@ -23208,7 +23193,7 @@
       "score": 0.759
     },
     {
-      "tree_index": 761,
+      "tree_index": 760,
       "kind": "broadleaf",
       "source": 919,
       "crown": [
@@ -23218,7 +23203,7 @@
       "score": 0.759
     },
     {
-      "tree_index": 762,
+      "tree_index": 761,
       "kind": "golden",
       "source": 171,
       "crown": [
@@ -23228,7 +23213,7 @@
       "score": 0.758
     },
     {
-      "tree_index": 763,
+      "tree_index": 762,
       "kind": "broadleaf",
       "source": 319,
       "crown": [
@@ -23238,7 +23223,7 @@
       "score": 0.758
     },
     {
-      "tree_index": 764,
+      "tree_index": 763,
       "kind": "columnar",
       "source": 446,
       "crown": [
@@ -23248,7 +23233,7 @@
       "score": 0.758
     },
     {
-      "tree_index": 765,
+      "tree_index": 764,
       "kind": "columnar",
       "source": 752,
       "crown": [
@@ -23258,7 +23243,7 @@
       "score": 0.758
     },
     {
-      "tree_index": 766,
+      "tree_index": 765,
       "kind": "broadleaf",
       "source": 790,
       "crown": [
@@ -23268,7 +23253,7 @@
       "score": 0.757
     },
     {
-      "tree_index": 767,
+      "tree_index": 766,
       "kind": "columnar",
       "source": 203,
       "crown": [
@@ -23278,7 +23263,7 @@
       "score": 0.756
     },
     {
-      "tree_index": 768,
+      "tree_index": 767,
       "kind": "columnar",
       "source": 897,
       "crown": [
@@ -23288,7 +23273,7 @@
       "score": 0.756
     },
     {
-      "tree_index": 769,
+      "tree_index": 768,
       "kind": "conifer",
       "source": 732,
       "crown": [
@@ -23298,7 +23283,7 @@
       "score": 0.754
     },
     {
-      "tree_index": 770,
+      "tree_index": 769,
       "kind": "columnar",
       "source": 302,
       "crown": [
@@ -23308,7 +23293,7 @@
       "score": 0.753
     },
     {
-      "tree_index": 771,
+      "tree_index": 770,
       "kind": "columnar",
       "source": 686,
       "crown": [
@@ -23318,7 +23303,7 @@
       "score": 0.753
     },
     {
-      "tree_index": 772,
+      "tree_index": 771,
       "kind": "columnar",
       "source": 140,
       "crown": [
@@ -23328,7 +23313,7 @@
       "score": 0.752
     },
     {
-      "tree_index": 773,
+      "tree_index": 772,
       "kind": "conifer",
       "source": 710,
       "crown": [
@@ -23338,7 +23323,7 @@
       "score": 0.752
     },
     {
-      "tree_index": 774,
+      "tree_index": 773,
       "kind": "columnar",
       "source": 209,
       "crown": [
@@ -23348,7 +23333,7 @@
       "score": 0.751
     },
     {
-      "tree_index": 775,
+      "tree_index": 774,
       "kind": "broadleaf",
       "source": 81,
       "crown": [
@@ -23358,7 +23343,7 @@
       "score": 0.748
     },
     {
-      "tree_index": 776,
+      "tree_index": 775,
       "kind": "columnar",
       "source": 715,
       "crown": [
@@ -23368,7 +23353,7 @@
       "score": 0.748
     },
     {
-      "tree_index": 777,
+      "tree_index": 776,
       "kind": "columnar",
       "source": 974,
       "crown": [
@@ -23378,7 +23363,7 @@
       "score": 0.748
     },
     {
-      "tree_index": 778,
+      "tree_index": 777,
       "kind": "columnar",
       "source": 251,
       "crown": [
@@ -23388,7 +23373,7 @@
       "score": 0.747
     },
     {
-      "tree_index": 779,
+      "tree_index": 778,
       "kind": "flowering",
       "source": 639,
       "crown": [
@@ -23398,7 +23383,7 @@
       "score": 0.747
     },
     {
-      "tree_index": 780,
+      "tree_index": 779,
       "kind": "conifer",
       "source": 694,
       "crown": [
@@ -23408,7 +23393,7 @@
       "score": 0.745
     },
     {
-      "tree_index": 781,
+      "tree_index": 780,
       "kind": "broadleaf",
       "source": 280,
       "crown": [
@@ -23418,7 +23403,7 @@
       "score": 0.744
     },
     {
-      "tree_index": 782,
+      "tree_index": 781,
       "kind": "columnar",
       "source": 510,
       "crown": [
@@ -23428,7 +23413,7 @@
       "score": 0.743
     },
     {
-      "tree_index": 783,
+      "tree_index": 782,
       "kind": "broadleaf",
       "source": 979,
       "crown": [
@@ -23438,7 +23423,7 @@
       "score": 0.743
     },
     {
-      "tree_index": 784,
+      "tree_index": 783,
       "kind": "columnar",
       "source": 450,
       "crown": [
@@ -23448,7 +23433,7 @@
       "score": 0.741
     },
     {
-      "tree_index": 785,
+      "tree_index": 784,
       "kind": "columnar",
       "source": 519,
       "crown": [
@@ -23458,7 +23443,7 @@
       "score": 0.74
     },
     {
-      "tree_index": 786,
+      "tree_index": 785,
       "kind": "broadleaf",
       "source": 687,
       "crown": [
@@ -23468,7 +23453,7 @@
       "score": 0.74
     },
     {
-      "tree_index": 787,
+      "tree_index": 786,
       "kind": "columnar",
       "source": 955,
       "crown": [
@@ -23478,7 +23463,7 @@
       "score": 0.74
     },
     {
-      "tree_index": 788,
+      "tree_index": 787,
       "kind": "broadleaf",
       "source": 190,
       "crown": [
@@ -23488,7 +23473,7 @@
       "score": 0.739
     },
     {
-      "tree_index": 789,
+      "tree_index": 788,
       "kind": "columnar",
       "source": 64,
       "crown": [
@@ -23498,7 +23483,7 @@
       "score": 0.738
     },
     {
-      "tree_index": 790,
+      "tree_index": 789,
       "kind": "golden",
       "source": 73,
       "crown": [
@@ -23508,7 +23493,7 @@
       "score": 0.738
     },
     {
-      "tree_index": 791,
+      "tree_index": 790,
       "kind": "columnar",
       "source": 96,
       "crown": [
@@ -23518,7 +23503,7 @@
       "score": 0.738
     },
     {
-      "tree_index": 792,
+      "tree_index": 791,
       "kind": "broadleaf",
       "source": 478,
       "crown": [
@@ -23528,7 +23513,7 @@
       "score": 0.737
     },
     {
-      "tree_index": 793,
+      "tree_index": 792,
       "kind": "broadleaf",
       "source": 761,
       "crown": [
@@ -23538,7 +23523,7 @@
       "score": 0.737
     },
     {
-      "tree_index": 794,
+      "tree_index": 793,
       "kind": "golden",
       "source": 135,
       "crown": [
@@ -23548,7 +23533,7 @@
       "score": 0.736
     },
     {
-      "tree_index": 795,
+      "tree_index": 794,
       "kind": "columnar",
       "source": 391,
       "crown": [
@@ -23558,7 +23543,7 @@
       "score": 0.736
     },
     {
-      "tree_index": 796,
+      "tree_index": 795,
       "kind": "columnar",
       "source": 159,
       "crown": [
@@ -23568,7 +23553,7 @@
       "score": 0.734
     },
     {
-      "tree_index": 797,
+      "tree_index": 796,
       "kind": "columnar",
       "source": 672,
       "crown": [
@@ -23578,7 +23563,7 @@
       "score": 0.734
     },
     {
-      "tree_index": 798,
+      "tree_index": 797,
       "kind": "broadleaf",
       "source": 835,
       "crown": [
@@ -23588,7 +23573,7 @@
       "score": 0.734
     },
     {
-      "tree_index": 799,
+      "tree_index": 798,
       "kind": "columnar",
       "source": 924,
       "crown": [
@@ -23598,7 +23583,7 @@
       "score": 0.733
     },
     {
-      "tree_index": 800,
+      "tree_index": 799,
       "kind": "broadleaf",
       "source": 270,
       "crown": [
@@ -23608,7 +23593,7 @@
       "score": 0.732
     },
     {
-      "tree_index": 801,
+      "tree_index": 800,
       "kind": "columnar",
       "source": 746,
       "crown": [
@@ -23618,7 +23603,7 @@
       "score": 0.732
     },
     {
-      "tree_index": 802,
+      "tree_index": 801,
       "kind": "broadleaf",
       "source": 144,
       "crown": [
@@ -23628,7 +23613,7 @@
       "score": 0.731
     },
     {
-      "tree_index": 803,
+      "tree_index": 802,
       "kind": "broadleaf",
       "source": 362,
       "crown": [
@@ -23638,7 +23623,7 @@
       "score": 0.73
     },
     {
-      "tree_index": 804,
+      "tree_index": 803,
       "kind": "golden",
       "source": 791,
       "crown": [
@@ -23648,7 +23633,7 @@
       "score": 0.73
     },
     {
-      "tree_index": 805,
+      "tree_index": 804,
       "kind": "golden",
       "source": 74,
       "crown": [
@@ -23658,7 +23643,7 @@
       "score": 0.728
     },
     {
-      "tree_index": 806,
+      "tree_index": 805,
       "kind": "columnar",
       "source": 589,
       "crown": [
@@ -23668,7 +23653,7 @@
       "score": 0.728
     },
     {
-      "tree_index": 807,
+      "tree_index": 806,
       "kind": "conifer",
       "source": 768,
       "crown": [
@@ -23678,7 +23663,7 @@
       "score": 0.727
     },
     {
-      "tree_index": 808,
+      "tree_index": 807,
       "kind": "broadleaf",
       "source": 843,
       "crown": [
@@ -23688,7 +23673,7 @@
       "score": 0.727
     },
     {
-      "tree_index": 809,
+      "tree_index": 808,
       "kind": "columnar",
       "source": 239,
       "crown": [
@@ -23698,7 +23683,7 @@
       "score": 0.725
     },
     {
-      "tree_index": 810,
+      "tree_index": 809,
       "kind": "columnar",
       "source": 59,
       "crown": [
@@ -23708,7 +23693,7 @@
       "score": 0.724
     },
     {
-      "tree_index": 811,
+      "tree_index": 810,
       "kind": "columnar",
       "source": 443,
       "crown": [
@@ -23718,7 +23703,7 @@
       "score": 0.723
     },
     {
-      "tree_index": 812,
+      "tree_index": 811,
       "kind": "columnar",
       "source": 417,
       "crown": [
@@ -23728,7 +23713,7 @@
       "score": 0.721
     },
     {
-      "tree_index": 813,
+      "tree_index": 812,
       "kind": "columnar",
       "source": 204,
       "crown": [
@@ -23738,7 +23723,7 @@
       "score": 0.718
     },
     {
-      "tree_index": 814,
+      "tree_index": 813,
       "kind": "columnar",
       "source": 953,
       "crown": [
@@ -23748,7 +23733,7 @@
       "score": 0.718
     },
     {
-      "tree_index": 815,
+      "tree_index": 814,
       "kind": "columnar",
       "source": 808,
       "crown": [
@@ -23758,7 +23743,7 @@
       "score": 0.717
     },
     {
-      "tree_index": 816,
+      "tree_index": 815,
       "kind": "columnar",
       "source": 284,
       "crown": [
@@ -23768,7 +23753,7 @@
       "score": 0.714
     },
     {
-      "tree_index": 817,
+      "tree_index": 816,
       "kind": "columnar",
       "source": 638,
       "crown": [
@@ -23778,7 +23763,7 @@
       "score": 0.714
     },
     {
-      "tree_index": 818,
+      "tree_index": 817,
       "kind": "broadleaf",
       "source": 459,
       "crown": [
@@ -23788,7 +23773,7 @@
       "score": 0.713
     },
     {
-      "tree_index": 819,
+      "tree_index": 818,
       "kind": "broadleaf",
       "source": 605,
       "crown": [
@@ -23798,7 +23783,7 @@
       "score": 0.713
     },
     {
-      "tree_index": 820,
+      "tree_index": 819,
       "kind": "conifer",
       "source": 658,
       "crown": [
@@ -23808,7 +23793,7 @@
       "score": 0.712
     },
     {
-      "tree_index": 821,
+      "tree_index": 820,
       "kind": "columnar",
       "source": 583,
       "crown": [
@@ -23818,7 +23803,7 @@
       "score": 0.711
     },
     {
-      "tree_index": 822,
+      "tree_index": 821,
       "kind": "columnar",
       "source": 340,
       "crown": [
@@ -23828,7 +23813,7 @@
       "score": 0.71
     },
     {
-      "tree_index": 823,
+      "tree_index": 822,
       "kind": "columnar",
       "source": 610,
       "crown": [
@@ -23838,7 +23823,7 @@
       "score": 0.709
     },
     {
-      "tree_index": 824,
+      "tree_index": 823,
       "kind": "conifer",
       "source": 676,
       "crown": [
@@ -23848,7 +23833,7 @@
       "score": 0.709
     },
     {
-      "tree_index": 825,
+      "tree_index": 824,
       "kind": "columnar",
       "source": 893,
       "crown": [
@@ -23858,7 +23843,7 @@
       "score": 0.708
     },
     {
-      "tree_index": 826,
+      "tree_index": 825,
       "kind": "broadleaf",
       "source": 935,
       "crown": [
@@ -23868,7 +23853,7 @@
       "score": 0.706
     },
     {
-      "tree_index": 827,
+      "tree_index": 826,
       "kind": "columnar",
       "source": 10,
       "crown": [
@@ -23878,7 +23863,7 @@
       "score": 0.705
     },
     {
-      "tree_index": 828,
+      "tree_index": 827,
       "kind": "broadleaf",
       "source": 142,
       "crown": [
@@ -23888,7 +23873,7 @@
       "score": 0.705
     },
     {
-      "tree_index": 829,
+      "tree_index": 828,
       "kind": "broadleaf",
       "source": 697,
       "crown": [
@@ -23898,7 +23883,7 @@
       "score": 0.705
     },
     {
-      "tree_index": 830,
+      "tree_index": 829,
       "kind": "golden",
       "source": 98,
       "crown": [
@@ -23908,7 +23893,7 @@
       "score": 0.703
     },
     {
-      "tree_index": 831,
+      "tree_index": 830,
       "kind": "columnar",
       "source": 124,
       "crown": [
@@ -23918,7 +23903,7 @@
       "score": 0.701
     },
     {
-      "tree_index": 832,
+      "tree_index": 831,
       "kind": "broadleaf",
       "source": 129,
       "crown": [
@@ -23928,7 +23913,7 @@
       "score": 0.701
     },
     {
-      "tree_index": 833,
+      "tree_index": 832,
       "kind": "golden",
       "source": 543,
       "crown": [
@@ -23938,7 +23923,7 @@
       "score": 0.7
     },
     {
-      "tree_index": 834,
+      "tree_index": 833,
       "kind": "broadleaf",
       "source": 751,
       "crown": [
@@ -23948,7 +23933,7 @@
       "score": 0.7
     },
     {
-      "tree_index": 835,
+      "tree_index": 834,
       "kind": "broadleaf",
       "source": 925,
       "crown": [
@@ -23958,7 +23943,7 @@
       "score": 0.7
     },
     {
-      "tree_index": 836,
+      "tree_index": 835,
       "kind": "broadleaf",
       "source": 991,
       "crown": [
@@ -23968,7 +23953,7 @@
       "score": 0.699
     },
     {
-      "tree_index": 837,
+      "tree_index": 836,
       "kind": "columnar",
       "source": 311,
       "crown": [
@@ -23978,7 +23963,7 @@
       "score": 0.698
     },
     {
-      "tree_index": 838,
+      "tree_index": 837,
       "kind": "broadleaf",
       "source": 547,
       "crown": [
@@ -23988,7 +23973,7 @@
       "score": 0.698
     },
     {
-      "tree_index": 839,
+      "tree_index": 838,
       "kind": "columnar",
       "source": 743,
       "crown": [
@@ -23998,7 +23983,7 @@
       "score": 0.697
     },
     {
-      "tree_index": 840,
+      "tree_index": 839,
       "kind": "columnar",
       "source": 434,
       "crown": [
@@ -24008,7 +23993,7 @@
       "score": 0.696
     },
     {
-      "tree_index": 841,
+      "tree_index": 840,
       "kind": "conifer",
       "source": 830,
       "crown": [
@@ -24018,7 +24003,7 @@
       "score": 0.696
     },
     {
-      "tree_index": 842,
+      "tree_index": 841,
       "kind": "columnar",
       "source": 369,
       "crown": [
@@ -24028,7 +24013,7 @@
       "score": 0.695
     },
     {
-      "tree_index": 843,
+      "tree_index": 842,
       "kind": "broadleaf",
       "source": 742,
       "crown": [
@@ -24038,7 +24023,7 @@
       "score": 0.695
     },
     {
-      "tree_index": 844,
+      "tree_index": 843,
       "kind": "columnar",
       "source": 236,
       "crown": [
@@ -24048,7 +24033,7 @@
       "score": 0.694
     },
     {
-      "tree_index": 845,
+      "tree_index": 844,
       "kind": "columnar",
       "source": 262,
       "crown": [
@@ -24058,7 +24043,7 @@
       "score": 0.693
     },
     {
-      "tree_index": 846,
+      "tree_index": 845,
       "kind": "columnar",
       "source": 439,
       "crown": [
@@ -24068,7 +24053,7 @@
       "score": 0.693
     },
     {
-      "tree_index": 847,
+      "tree_index": 846,
       "kind": "broadleaf",
       "source": 585,
       "crown": [
@@ -24078,7 +24063,7 @@
       "score": 0.692
     },
     {
-      "tree_index": 848,
+      "tree_index": 847,
       "kind": "columnar",
       "source": 757,
       "crown": [
@@ -24088,7 +24073,7 @@
       "score": 0.692
     },
     {
-      "tree_index": 849,
+      "tree_index": 848,
       "kind": "columnar",
       "source": 708,
       "crown": [
@@ -24098,7 +24083,7 @@
       "score": 0.691
     },
     {
-      "tree_index": 850,
+      "tree_index": 849,
       "kind": "broadleaf",
       "source": 781,
       "crown": [
@@ -24108,7 +24093,7 @@
       "score": 0.691
     },
     {
-      "tree_index": 851,
+      "tree_index": 850,
       "kind": "columnar",
       "source": 848,
       "crown": [
@@ -24118,7 +24103,7 @@
       "score": 0.691
     },
     {
-      "tree_index": 852,
+      "tree_index": 851,
       "kind": "broadleaf",
       "source": 584,
       "crown": [
@@ -24128,7 +24113,7 @@
       "score": 0.69
     },
     {
-      "tree_index": 853,
+      "tree_index": 852,
       "kind": "broadleaf",
       "source": 704,
       "crown": [
@@ -24138,7 +24123,7 @@
       "score": 0.69
     },
     {
-      "tree_index": 854,
+      "tree_index": 853,
       "kind": "columnar",
       "source": 904,
       "crown": [
@@ -24148,7 +24133,7 @@
       "score": 0.69
     },
     {
-      "tree_index": 855,
+      "tree_index": 854,
       "kind": "conifer",
       "source": 601,
       "crown": [
@@ -24158,7 +24143,7 @@
       "score": 0.687
     },
     {
-      "tree_index": 856,
+      "tree_index": 855,
       "kind": "broadleaf",
       "source": 36,
       "crown": [
@@ -24168,7 +24153,7 @@
       "score": 0.683
     },
     {
-      "tree_index": 857,
+      "tree_index": 856,
       "kind": "broadleaf",
       "source": 572,
       "crown": [
@@ -24178,7 +24163,7 @@
       "score": 0.682
     },
     {
-      "tree_index": 858,
+      "tree_index": 857,
       "kind": "columnar",
       "source": 646,
       "crown": [
@@ -24188,7 +24173,7 @@
       "score": 0.682
     },
     {
-      "tree_index": 859,
+      "tree_index": 858,
       "kind": "broadleaf",
       "source": 656,
       "crown": [
@@ -24198,7 +24183,7 @@
       "score": 0.682
     },
     {
-      "tree_index": 860,
+      "tree_index": 859,
       "kind": "broadleaf",
       "source": 277,
       "crown": [
@@ -24208,7 +24193,7 @@
       "score": 0.68
     },
     {
-      "tree_index": 861,
+      "tree_index": 860,
       "kind": "columnar",
       "source": 976,
       "crown": [
@@ -24218,7 +24203,7 @@
       "score": 0.679
     },
     {
-      "tree_index": 862,
+      "tree_index": 861,
       "kind": "columnar",
       "source": 648,
       "crown": [
@@ -24228,7 +24213,7 @@
       "score": 0.678
     },
     {
-      "tree_index": 863,
+      "tree_index": 862,
       "kind": "golden",
       "source": 105,
       "crown": [
@@ -24238,7 +24223,7 @@
       "score": 0.677
     },
     {
-      "tree_index": 864,
+      "tree_index": 863,
       "kind": "columnar",
       "source": 966,
       "crown": [
@@ -24248,7 +24233,7 @@
       "score": 0.677
     },
     {
-      "tree_index": 865,
+      "tree_index": 864,
       "kind": "golden",
       "source": 838,
       "crown": [
@@ -24258,7 +24243,7 @@
       "score": 0.674
     },
     {
-      "tree_index": 866,
+      "tree_index": 865,
       "kind": "columnar",
       "source": 912,
       "crown": [
@@ -24268,7 +24253,7 @@
       "score": 0.674
     },
     {
-      "tree_index": 867,
+      "tree_index": 866,
       "kind": "broadleaf",
       "source": 63,
       "crown": [
@@ -24278,7 +24263,7 @@
       "score": 0.672
     },
     {
-      "tree_index": 868,
+      "tree_index": 867,
       "kind": "broadleaf",
       "source": 68,
       "crown": [
@@ -24288,7 +24273,7 @@
       "score": 0.672
     },
     {
-      "tree_index": 869,
+      "tree_index": 868,
       "kind": "columnar",
       "source": 263,
       "crown": [
@@ -24298,7 +24283,7 @@
       "score": 0.672
     },
     {
-      "tree_index": 870,
+      "tree_index": 869,
       "kind": "columnar",
       "source": 894,
       "crown": [
@@ -24308,7 +24293,7 @@
       "score": 0.672
     },
     {
-      "tree_index": 871,
+      "tree_index": 870,
       "kind": "broadleaf",
       "source": 482,
       "crown": [
@@ -24318,7 +24303,7 @@
       "score": 0.67
     },
     {
-      "tree_index": 872,
+      "tree_index": 871,
       "kind": "columnar",
       "source": 625,
       "crown": [
@@ -24328,7 +24313,7 @@
       "score": 0.67
     },
     {
-      "tree_index": 873,
+      "tree_index": 872,
       "kind": "columnar",
       "source": 685,
       "crown": [
@@ -24338,7 +24323,7 @@
       "score": 0.67
     },
     {
-      "tree_index": 874,
+      "tree_index": 873,
       "kind": "broadleaf",
       "source": 79,
       "crown": [
@@ -24348,7 +24333,7 @@
       "score": 0.669
     },
     {
-      "tree_index": 875,
+      "tree_index": 874,
       "kind": "columnar",
       "source": 424,
       "crown": [
@@ -24358,7 +24343,7 @@
       "score": 0.668
     },
     {
-      "tree_index": 876,
+      "tree_index": 875,
       "kind": "golden",
       "source": 826,
       "crown": [
@@ -24368,7 +24353,7 @@
       "score": 0.668
     },
     {
-      "tree_index": 877,
+      "tree_index": 876,
       "kind": "columnar",
       "source": 257,
       "crown": [
@@ -24378,7 +24363,7 @@
       "score": 0.667
     },
     {
-      "tree_index": 878,
+      "tree_index": 877,
       "kind": "broadleaf",
       "source": 148,
       "crown": [
@@ -24388,7 +24373,7 @@
       "score": 0.666
     },
     {
-      "tree_index": 879,
+      "tree_index": 878,
       "kind": "columnar",
       "source": 927,
       "crown": [
@@ -24398,7 +24383,7 @@
       "score": 0.665
     },
     {
-      "tree_index": 880,
+      "tree_index": 879,
       "kind": "broadleaf",
       "source": 922,
       "crown": [
@@ -24408,7 +24393,7 @@
       "score": 0.663
     },
     {
-      "tree_index": 881,
+      "tree_index": 880,
       "kind": "columnar",
       "source": 33,
       "crown": [
@@ -24418,7 +24403,7 @@
       "score": 0.661
     },
     {
-      "tree_index": 882,
+      "tree_index": 881,
       "kind": "broadleaf",
       "source": 220,
       "crown": [
@@ -24428,7 +24413,7 @@
       "score": 0.661
     },
     {
-      "tree_index": 883,
+      "tree_index": 882,
       "kind": "broadleaf",
       "source": 794,
       "crown": [
@@ -24438,7 +24423,7 @@
       "score": 0.661
     },
     {
-      "tree_index": 884,
+      "tree_index": 883,
       "kind": "columnar",
       "source": 88,
       "crown": [
@@ -24448,7 +24433,7 @@
       "score": 0.66
     },
     {
-      "tree_index": 885,
+      "tree_index": 884,
       "kind": "broadleaf",
       "source": 189,
       "crown": [
@@ -24458,7 +24443,7 @@
       "score": 0.66
     },
     {
-      "tree_index": 886,
+      "tree_index": 885,
       "kind": "columnar",
       "source": 327,
       "crown": [
@@ -24468,7 +24453,7 @@
       "score": 0.66
     },
     {
-      "tree_index": 887,
+      "tree_index": 886,
       "kind": "golden",
       "source": 405,
       "crown": [
@@ -24478,7 +24463,7 @@
       "score": 0.66
     },
     {
-      "tree_index": 888,
+      "tree_index": 887,
       "kind": "columnar",
       "source": 180,
       "crown": [
@@ -24488,7 +24473,7 @@
       "score": 0.657
     },
     {
-      "tree_index": 889,
+      "tree_index": 888,
       "kind": "golden",
       "source": 847,
       "crown": [
@@ -24498,7 +24483,7 @@
       "score": 0.657
     },
     {
-      "tree_index": 890,
+      "tree_index": 889,
       "kind": "broadleaf",
       "source": 921,
       "crown": [
@@ -24508,7 +24493,7 @@
       "score": 0.657
     },
     {
-      "tree_index": 891,
+      "tree_index": 890,
       "kind": "columnar",
       "source": 898,
       "crown": [
@@ -24518,7 +24503,7 @@
       "score": 0.654
     },
     {
-      "tree_index": 892,
+      "tree_index": 891,
       "kind": "columnar",
       "source": 46,
       "crown": [
@@ -24528,7 +24513,7 @@
       "score": 0.652
     },
     {
-      "tree_index": 893,
+      "tree_index": 892,
       "kind": "columnar",
       "source": 929,
       "crown": [
@@ -24538,7 +24523,7 @@
       "score": 0.651
     },
     {
-      "tree_index": 894,
+      "tree_index": 893,
       "kind": "columnar",
       "source": 303,
       "crown": [
@@ -24548,7 +24533,7 @@
       "score": 0.65
     },
     {
-      "tree_index": 895,
+      "tree_index": 894,
       "kind": "columnar",
       "source": 432,
       "crown": [
@@ -24558,7 +24543,7 @@
       "score": 0.649
     },
     {
-      "tree_index": 896,
+      "tree_index": 895,
       "kind": "columnar",
       "source": 718,
       "crown": [
@@ -24568,7 +24553,7 @@
       "score": 0.649
     },
     {
-      "tree_index": 897,
+      "tree_index": 896,
       "kind": "columnar",
       "source": 654,
       "crown": [
@@ -24578,7 +24563,7 @@
       "score": 0.647
     },
     {
-      "tree_index": 898,
+      "tree_index": 897,
       "kind": "broadleaf",
       "source": 191,
       "crown": [
@@ -24588,7 +24573,7 @@
       "score": 0.646
     },
     {
-      "tree_index": 899,
+      "tree_index": 898,
       "kind": "broadleaf",
       "source": 590,
       "crown": [
@@ -24598,7 +24583,7 @@
       "score": 0.645
     },
     {
-      "tree_index": 900,
+      "tree_index": 899,
       "kind": "columnar",
       "source": 53,
       "crown": [
@@ -24608,7 +24593,7 @@
       "score": 0.644
     },
     {
-      "tree_index": 901,
+      "tree_index": 900,
       "kind": "columnar",
       "source": 395,
       "crown": [
@@ -24618,7 +24603,7 @@
       "score": 0.644
     },
     {
-      "tree_index": 902,
+      "tree_index": 901,
       "kind": "columnar",
       "source": 677,
       "crown": [
@@ -24628,7 +24613,7 @@
       "score": 0.644
     },
     {
-      "tree_index": 903,
+      "tree_index": 902,
       "kind": "columnar",
       "source": 234,
       "crown": [
@@ -24638,7 +24623,7 @@
       "score": 0.643
     },
     {
-      "tree_index": 904,
+      "tree_index": 903,
       "kind": "columnar",
       "source": 398,
       "crown": [
@@ -24648,7 +24633,7 @@
       "score": 0.643
     },
     {
-      "tree_index": 905,
+      "tree_index": 904,
       "kind": "broadleaf",
       "source": 967,
       "crown": [
@@ -24658,7 +24643,7 @@
       "score": 0.641
     },
     {
-      "tree_index": 906,
+      "tree_index": 905,
       "kind": "columnar",
       "source": 372,
       "crown": [
@@ -24668,7 +24653,7 @@
       "score": 0.638
     },
     {
-      "tree_index": 907,
+      "tree_index": 906,
       "kind": "broadleaf",
       "source": 343,
       "crown": [
@@ -24678,7 +24663,7 @@
       "score": 0.637
     },
     {
-      "tree_index": 908,
+      "tree_index": 907,
       "kind": "broadleaf",
       "source": 32,
       "crown": [
@@ -24688,7 +24673,7 @@
       "score": 0.636
     },
     {
-      "tree_index": 909,
+      "tree_index": 908,
       "kind": "columnar",
       "source": 509,
       "crown": [
@@ -24698,7 +24683,7 @@
       "score": 0.636
     },
     {
-      "tree_index": 910,
+      "tree_index": 909,
       "kind": "columnar",
       "source": 674,
       "crown": [
@@ -24708,7 +24693,7 @@
       "score": 0.636
     },
     {
-      "tree_index": 911,
+      "tree_index": 910,
       "kind": "columnar",
       "source": 87,
       "crown": [
@@ -24718,7 +24703,7 @@
       "score": 0.635
     },
     {
-      "tree_index": 912,
+      "tree_index": 911,
       "kind": "columnar",
       "source": 401,
       "crown": [
@@ -24728,7 +24713,7 @@
       "score": 0.635
     },
     {
-      "tree_index": 913,
+      "tree_index": 912,
       "kind": "columnar",
       "source": 448,
       "crown": [
@@ -24738,7 +24723,7 @@
       "score": 0.634
     },
     {
-      "tree_index": 914,
+      "tree_index": 913,
       "kind": "columnar",
       "source": 415,
       "crown": [
@@ -24748,7 +24733,7 @@
       "score": 0.633
     },
     {
-      "tree_index": 915,
+      "tree_index": 914,
       "kind": "golden",
       "source": 789,
       "crown": [
@@ -24758,7 +24743,7 @@
       "score": 0.631
     },
     {
-      "tree_index": 916,
+      "tree_index": 915,
       "kind": "columnar",
       "source": 444,
       "crown": [
@@ -24768,7 +24753,7 @@
       "score": 0.63
     },
     {
-      "tree_index": 917,
+      "tree_index": 916,
       "kind": "columnar",
       "source": 342,
       "crown": [
@@ -24778,7 +24763,7 @@
       "score": 0.629
     },
     {
-      "tree_index": 918,
+      "tree_index": 917,
       "kind": "columnar",
       "source": 599,
       "crown": [
@@ -24788,7 +24773,7 @@
       "score": 0.628
     },
     {
-      "tree_index": 919,
+      "tree_index": 918,
       "kind": "columnar",
       "source": 333,
       "crown": [
@@ -24798,7 +24783,7 @@
       "score": 0.627
     },
     {
-      "tree_index": 920,
+      "tree_index": 919,
       "kind": "golden",
       "source": 633,
       "crown": [
@@ -24808,7 +24793,7 @@
       "score": 0.627
     },
     {
-      "tree_index": 921,
+      "tree_index": 920,
       "kind": "columnar",
       "source": 892,
       "crown": [
@@ -24818,7 +24803,7 @@
       "score": 0.625
     },
     {
-      "tree_index": 922,
+      "tree_index": 921,
       "kind": "columnar",
       "source": 153,
       "crown": [
@@ -24828,7 +24813,7 @@
       "score": 0.624
     },
     {
-      "tree_index": 923,
+      "tree_index": 922,
       "kind": "columnar",
       "source": 276,
       "crown": [
@@ -24838,7 +24823,7 @@
       "score": 0.624
     },
     {
-      "tree_index": 924,
+      "tree_index": 923,
       "kind": "broadleaf",
       "source": 820,
       "crown": [
@@ -24848,7 +24833,7 @@
       "score": 0.624
     },
     {
-      "tree_index": 925,
+      "tree_index": 924,
       "kind": "broadleaf",
       "source": 162,
       "crown": [
@@ -24858,7 +24843,7 @@
       "score": 0.622
     },
     {
-      "tree_index": 926,
+      "tree_index": 925,
       "kind": "columnar",
       "source": 265,
       "crown": [
@@ -24868,7 +24853,7 @@
       "score": 0.621
     },
     {
-      "tree_index": 927,
+      "tree_index": 926,
       "kind": "broadleaf",
       "source": 863,
       "crown": [
@@ -24878,7 +24863,7 @@
       "score": 0.621
     },
     {
-      "tree_index": 928,
+      "tree_index": 927,
       "kind": "broadleaf",
       "source": 874,
       "crown": [
@@ -24888,7 +24873,7 @@
       "score": 0.621
     },
     {
-      "tree_index": 929,
+      "tree_index": 928,
       "kind": "columnar",
       "source": 174,
       "crown": [
@@ -24898,7 +24883,7 @@
       "score": 0.618
     },
     {
-      "tree_index": 930,
+      "tree_index": 929,
       "kind": "columnar",
       "source": 210,
       "crown": [
@@ -24908,7 +24893,7 @@
       "score": 0.618
     },
     {
-      "tree_index": 931,
+      "tree_index": 930,
       "kind": "columnar",
       "source": 484,
       "crown": [
@@ -24918,7 +24903,7 @@
       "score": 0.618
     },
     {
-      "tree_index": 932,
+      "tree_index": 931,
       "kind": "broadleaf",
       "source": 570,
       "crown": [
@@ -24928,7 +24913,7 @@
       "score": 0.618
     },
     {
-      "tree_index": 933,
+      "tree_index": 932,
       "kind": "columnar",
       "source": 726,
       "crown": [
@@ -24938,7 +24923,7 @@
       "score": 0.618
     },
     {
-      "tree_index": 934,
+      "tree_index": 933,
       "kind": "broadleaf",
       "source": 905,
       "crown": [
@@ -24948,7 +24933,7 @@
       "score": 0.617
     },
     {
-      "tree_index": 935,
+      "tree_index": 934,
       "kind": "columnar",
       "source": 992,
       "crown": [
@@ -24958,7 +24943,7 @@
       "score": 0.617
     },
     {
-      "tree_index": 936,
+      "tree_index": 935,
       "kind": "columnar",
       "source": 554,
       "crown": [
@@ -24968,7 +24953,7 @@
       "score": 0.616
     },
     {
-      "tree_index": 937,
+      "tree_index": 936,
       "kind": "golden",
       "source": 627,
       "crown": [
@@ -24978,7 +24963,7 @@
       "score": 0.616
     },
     {
-      "tree_index": 938,
+      "tree_index": 937,
       "kind": "golden",
       "source": 779,
       "crown": [
@@ -24988,7 +24973,7 @@
       "score": 0.616
     },
     {
-      "tree_index": 939,
+      "tree_index": 938,
       "kind": "golden",
       "source": 451,
       "crown": [
@@ -24998,7 +24983,7 @@
       "score": 0.615
     },
     {
-      "tree_index": 940,
+      "tree_index": 939,
       "kind": "columnar",
       "source": 895,
       "crown": [
@@ -25008,7 +24993,7 @@
       "score": 0.614
     },
     {
-      "tree_index": 941,
+      "tree_index": 940,
       "kind": "columnar",
       "source": 118,
       "crown": [
@@ -25018,7 +25003,7 @@
       "score": 0.613
     },
     {
-      "tree_index": 942,
+      "tree_index": 941,
       "kind": "columnar",
       "source": 290,
       "crown": [
@@ -25028,7 +25013,7 @@
       "score": 0.613
     },
     {
-      "tree_index": 943,
+      "tree_index": 942,
       "kind": "golden",
       "source": 824,
       "crown": [
@@ -25038,7 +25023,7 @@
       "score": 0.612
     },
     {
-      "tree_index": 944,
+      "tree_index": 943,
       "kind": "columnar",
       "source": 376,
       "crown": [
@@ -25048,7 +25033,7 @@
       "score": 0.611
     },
     {
-      "tree_index": 945,
+      "tree_index": 944,
       "kind": "columnar",
       "source": 423,
       "crown": [
@@ -25058,7 +25043,7 @@
       "score": 0.611
     },
     {
-      "tree_index": 946,
+      "tree_index": 945,
       "kind": "columnar",
       "source": 888,
       "crown": [
@@ -25068,7 +25053,7 @@
       "score": 0.608
     },
     {
-      "tree_index": 947,
+      "tree_index": 946,
       "kind": "golden",
       "source": 729,
       "crown": [
@@ -25078,7 +25063,7 @@
       "score": 0.604
     },
     {
-      "tree_index": 948,
+      "tree_index": 947,
       "kind": "columnar",
       "source": 959,
       "crown": [
@@ -25088,7 +25073,7 @@
       "score": 0.604
     },
     {
-      "tree_index": 949,
+      "tree_index": 948,
       "kind": "columnar",
       "source": 48,
       "crown": [
@@ -25098,7 +25083,7 @@
       "score": 0.603
     },
     {
-      "tree_index": 950,
+      "tree_index": 949,
       "kind": "columnar",
       "source": 178,
       "crown": [
@@ -25108,7 +25093,7 @@
       "score": 0.602
     },
     {
-      "tree_index": 951,
+      "tree_index": 950,
       "kind": "golden",
       "source": 296,
       "crown": [
@@ -25118,7 +25103,7 @@
       "score": 0.602
     },
     {
-      "tree_index": 952,
+      "tree_index": 951,
       "kind": "broadleaf",
       "source": 325,
       "crown": [
@@ -25128,7 +25113,7 @@
       "score": 0.602
     },
     {
-      "tree_index": 953,
+      "tree_index": 952,
       "kind": "columnar",
       "source": 1001,
       "crown": [
@@ -25138,7 +25123,7 @@
       "score": 0.602
     },
     {
-      "tree_index": 954,
+      "tree_index": 953,
       "kind": "broadleaf",
       "source": 907,
       "crown": [
@@ -25148,7 +25133,7 @@
       "score": 0.6
     },
     {
-      "tree_index": 955,
+      "tree_index": 954,
       "kind": "columnar",
       "source": 304,
       "crown": [
@@ -25158,7 +25143,7 @@
       "score": 0.599
     },
     {
-      "tree_index": 956,
+      "tree_index": 955,
       "kind": "columnar",
       "source": 577,
       "crown": [
@@ -25168,7 +25153,7 @@
       "score": 0.597
     },
     {
-      "tree_index": 957,
+      "tree_index": 956,
       "kind": "golden",
       "source": 521,
       "crown": [
@@ -25178,7 +25163,7 @@
       "score": 0.591
     },
     {
-      "tree_index": 958,
+      "tree_index": 957,
       "kind": "columnar",
       "source": 885,
       "crown": [
@@ -25188,7 +25173,7 @@
       "score": 0.591
     },
     {
-      "tree_index": 959,
+      "tree_index": 958,
       "kind": "golden",
       "source": 780,
       "crown": [
@@ -25198,7 +25183,7 @@
       "score": 0.588
     },
     {
-      "tree_index": 960,
+      "tree_index": 959,
       "kind": "columnar",
       "source": 412,
       "crown": [
@@ -25208,7 +25193,7 @@
       "score": 0.587
     },
     {
-      "tree_index": 961,
+      "tree_index": 960,
       "kind": "columnar",
       "source": 24,
       "crown": [
@@ -25218,7 +25203,7 @@
       "score": 0.586
     },
     {
-      "tree_index": 962,
+      "tree_index": 961,
       "kind": "columnar",
       "source": 219,
       "crown": [
@@ -25228,7 +25213,7 @@
       "score": 0.586
     },
     {
-      "tree_index": 963,
+      "tree_index": 962,
       "kind": "broadleaf",
       "source": 755,
       "crown": [
@@ -25238,7 +25223,7 @@
       "score": 0.582
     },
     {
-      "tree_index": 964,
+      "tree_index": 963,
       "kind": "broadleaf",
       "source": 753,
       "crown": [
@@ -25248,7 +25233,7 @@
       "score": 0.58
     },
     {
-      "tree_index": 965,
+      "tree_index": 964,
       "kind": "broadleaf",
       "source": 691,
       "crown": [
@@ -25258,7 +25243,7 @@
       "score": 0.579
     },
     {
-      "tree_index": 966,
+      "tree_index": 965,
       "kind": "columnar",
       "source": 312,
       "crown": [
@@ -25268,7 +25253,7 @@
       "score": 0.578
     },
     {
-      "tree_index": 967,
+      "tree_index": 966,
       "kind": "columnar",
       "source": 829,
       "crown": [
@@ -25278,7 +25263,7 @@
       "score": 0.578
     },
     {
-      "tree_index": 968,
+      "tree_index": 967,
       "kind": "columnar",
       "source": 114,
       "crown": [
@@ -25288,7 +25273,7 @@
       "score": 0.576
     },
     {
-      "tree_index": 969,
+      "tree_index": 968,
       "kind": "columnar",
       "source": 227,
       "crown": [
@@ -25298,7 +25283,7 @@
       "score": 0.575
     },
     {
-      "tree_index": 970,
+      "tree_index": 969,
       "kind": "columnar",
       "source": 669,
       "crown": [
@@ -25308,7 +25293,7 @@
       "score": 0.575
     },
     {
-      "tree_index": 971,
+      "tree_index": 970,
       "kind": "columnar",
       "source": 880,
       "crown": [
@@ -25318,7 +25303,7 @@
       "score": 0.575
     },
     {
-      "tree_index": 972,
+      "tree_index": 971,
       "kind": "columnar",
       "source": 266,
       "crown": [
@@ -25328,7 +25313,7 @@
       "score": 0.572
     },
     {
-      "tree_index": 973,
+      "tree_index": 972,
       "kind": "columnar",
       "source": 373,
       "crown": [
@@ -25338,7 +25323,7 @@
       "score": 0.572
     },
     {
-      "tree_index": 974,
+      "tree_index": 973,
       "kind": "columnar",
       "source": 983,
       "crown": [
@@ -25348,7 +25333,7 @@
       "score": 0.572
     },
     {
-      "tree_index": 975,
+      "tree_index": 974,
       "kind": "broadleaf",
       "source": 693,
       "crown": [
@@ -25358,7 +25343,7 @@
       "score": 0.571
     },
     {
-      "tree_index": 976,
+      "tree_index": 975,
       "kind": "broadleaf",
       "source": 776,
       "crown": [
@@ -25368,7 +25353,7 @@
       "score": 0.571
     },
     {
-      "tree_index": 977,
+      "tree_index": 976,
       "kind": "columnar",
       "source": 957,
       "crown": [
@@ -25378,7 +25363,7 @@
       "score": 0.57
     },
     {
-      "tree_index": 978,
+      "tree_index": 977,
       "kind": "columnar",
       "source": 22,
       "crown": [
@@ -25388,7 +25373,7 @@
       "score": 0.569
     },
     {
-      "tree_index": 979,
+      "tree_index": 978,
       "kind": "columnar",
       "source": 492,
       "crown": [
@@ -25398,7 +25383,7 @@
       "score": 0.566
     },
     {
-      "tree_index": 980,
+      "tree_index": 979,
       "kind": "columnar",
       "source": 882,
       "crown": [
@@ -25408,7 +25393,7 @@
       "score": 0.566
     },
     {
-      "tree_index": 981,
+      "tree_index": 980,
       "kind": "broadleaf",
       "source": 849,
       "crown": [
@@ -25418,7 +25403,7 @@
       "score": 0.564
     },
     {
-      "tree_index": 982,
+      "tree_index": 981,
       "kind": "columnar",
       "source": 630,
       "crown": [
@@ -25428,7 +25413,7 @@
       "score": 0.563
     },
     {
-      "tree_index": 983,
+      "tree_index": 982,
       "kind": "broadleaf",
       "source": 908,
       "crown": [
@@ -25438,7 +25423,7 @@
       "score": 0.563
     },
     {
-      "tree_index": 984,
+      "tree_index": 983,
       "kind": "columnar",
       "source": 532,
       "crown": [
@@ -25448,7 +25433,7 @@
       "score": 0.562
     },
     {
-      "tree_index": 985,
+      "tree_index": 984,
       "kind": "columnar",
       "source": 291,
       "crown": [
@@ -25458,7 +25443,7 @@
       "score": 0.561
     },
     {
-      "tree_index": 986,
+      "tree_index": 985,
       "kind": "golden",
       "source": 711,
       "crown": [
@@ -25468,7 +25453,7 @@
       "score": 0.557
     },
     {
-      "tree_index": 987,
+      "tree_index": 986,
       "kind": "columnar",
       "source": 31,
       "crown": [
@@ -25478,7 +25463,7 @@
       "score": 0.556
     },
     {
-      "tree_index": 988,
+      "tree_index": 987,
       "kind": "columnar",
       "source": 97,
       "crown": [
@@ -25488,7 +25473,7 @@
       "score": 0.556
     },
     {
-      "tree_index": 989,
+      "tree_index": 988,
       "kind": "columnar",
       "source": 335,
       "crown": [
@@ -25498,7 +25483,7 @@
       "score": 0.556
     },
     {
-      "tree_index": 990,
+      "tree_index": 989,
       "kind": "columnar",
       "source": 243,
       "crown": [
@@ -25508,7 +25493,7 @@
       "score": 0.552
     },
     {
-      "tree_index": 991,
+      "tree_index": 990,
       "kind": "columnar",
       "source": 476,
       "crown": [
@@ -25518,7 +25503,7 @@
       "score": 0.552
     },
     {
-      "tree_index": 992,
+      "tree_index": 991,
       "kind": "broadleaf",
       "source": 657,
       "crown": [
@@ -25528,7 +25513,7 @@
       "score": 0.552
     },
     {
-      "tree_index": 993,
+      "tree_index": 992,
       "kind": "columnar",
       "source": 578,
       "crown": [
@@ -25538,7 +25523,7 @@
       "score": 0.551
     },
     {
-      "tree_index": 994,
+      "tree_index": 993,
       "kind": "broadleaf",
       "source": 969,
       "crown": [
@@ -25548,7 +25533,7 @@
       "score": 0.55
     },
     {
-      "tree_index": 995,
+      "tree_index": 994,
       "kind": "columnar",
       "source": 514,
       "crown": [
@@ -25558,7 +25543,7 @@
       "score": 0.546
     },
     {
-      "tree_index": 996,
+      "tree_index": 995,
       "kind": "columnar",
       "source": 860,
       "crown": [
@@ -25568,7 +25553,7 @@
       "score": 0.546
     },
     {
-      "tree_index": 997,
+      "tree_index": 996,
       "kind": "columnar",
       "source": 240,
       "crown": [
@@ -25578,7 +25563,7 @@
       "score": 0.545
     },
     {
-      "tree_index": 998,
+      "tree_index": 997,
       "kind": "columnar",
       "source": 737,
       "crown": [
@@ -25588,7 +25573,7 @@
       "score": 0.544
     },
     {
-      "tree_index": 999,
+      "tree_index": 998,
       "kind": "columnar",
       "source": 772,
       "crown": [
@@ -25598,7 +25583,7 @@
       "score": 0.543
     },
     {
-      "tree_index": 1000,
+      "tree_index": 999,
       "kind": "columnar",
       "source": 604,
       "crown": [
@@ -25608,7 +25593,7 @@
       "score": 0.54
     },
     {
-      "tree_index": 1001,
+      "tree_index": 1000,
       "kind": "columnar",
       "source": 637,
       "crown": [
@@ -25618,7 +25603,7 @@
       "score": 0.539
     },
     {
-      "tree_index": 1002,
+      "tree_index": 1001,
       "kind": "broadleaf",
       "source": 931,
       "crown": [
@@ -25628,7 +25613,7 @@
       "score": 0.537
     },
     {
-      "tree_index": 1003,
+      "tree_index": 1002,
       "kind": "broadleaf",
       "source": 168,
       "crown": [
@@ -25638,7 +25623,7 @@
       "score": 0.534
     },
     {
-      "tree_index": 1004,
+      "tree_index": 1003,
       "kind": "columnar",
       "source": 186,
       "crown": [
@@ -25648,7 +25633,7 @@
       "score": 0.533
     },
     {
-      "tree_index": 1005,
+      "tree_index": 1004,
       "kind": "columnar",
       "source": 305,
       "crown": [
@@ -25658,7 +25643,7 @@
       "score": 0.533
     },
     {
-      "tree_index": 1006,
+      "tree_index": 1005,
       "kind": "columnar",
       "source": 56,
       "crown": [
@@ -25668,7 +25653,7 @@
       "score": 0.531
     },
     {
-      "tree_index": 1007,
+      "tree_index": 1006,
       "kind": "columnar",
       "source": 602,
       "crown": [
@@ -25678,7 +25663,7 @@
       "score": 0.531
     },
     {
-      "tree_index": 1008,
+      "tree_index": 1007,
       "kind": "columnar",
       "source": 872,
       "crown": [
@@ -25688,7 +25673,7 @@
       "score": 0.531
     },
     {
-      "tree_index": 1009,
+      "tree_index": 1008,
       "kind": "columnar",
       "source": 27,
       "crown": [
@@ -25698,7 +25683,7 @@
       "score": 0.529
     },
     {
-      "tree_index": 1010,
+      "tree_index": 1009,
       "kind": "columnar",
       "source": 512,
       "crown": [
@@ -25708,7 +25693,7 @@
       "score": 0.525
     },
     {
-      "tree_index": 1011,
+      "tree_index": 1010,
       "kind": "broadleaf",
       "source": 698,
       "crown": [
@@ -25718,7 +25703,7 @@
       "score": 0.502
     },
     {
-      "tree_index": 1012,
+      "tree_index": 1011,
       "kind": "broadleaf",
       "source": 1002,
       "crown": [
@@ -25728,7 +25713,7 @@
       "score": 0.495
     },
     {
-      "tree_index": 1013,
+      "tree_index": 1012,
       "kind": "broadleaf",
       "source": 537,
       "crown": [
@@ -25738,7 +25723,7 @@
       "score": 0.491
     },
     {
-      "tree_index": 1014,
+      "tree_index": 1013,
       "kind": "broadleaf",
       "source": 160,
       "crown": [
@@ -25748,7 +25733,7 @@
       "score": 0.48
     },
     {
-      "tree_index": 1015,
+      "tree_index": 1014,
       "kind": "broadleaf",
       "source": 866,
       "crown": [
@@ -25758,7 +25743,7 @@
       "score": 0.475
     },
     {
-      "tree_index": 1016,
+      "tree_index": 1015,
       "kind": "broadleaf",
       "source": 573,
       "crown": [
@@ -25768,7 +25753,7 @@
       "score": 0.471
     },
     {
-      "tree_index": 1017,
+      "tree_index": 1016,
       "kind": "broadleaf",
       "source": 883,
       "crown": [
@@ -25778,7 +25763,7 @@
       "score": 0.47
     },
     {
-      "tree_index": 1018,
+      "tree_index": 1017,
       "kind": "broadleaf",
       "source": 906,
       "crown": [

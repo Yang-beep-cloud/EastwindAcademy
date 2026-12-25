@@ -97,6 +97,10 @@ def populate(c,doc,auth,g,boundary,terrain,shells):
             # map position. Elsewhere keep the usual road, water and building
             # clearance rules.
             exact=exact_area.contains(pt)
+            # Census plots have an independently verified hand inventory.
+            # Keep their exact tree set intact and do not add image-inferred
+            # duplicates into those polygons.
+            if exact:continue
             if not symbol_allowed.contains(pt):continue
             wall=walls.geometries[walls.nearest(pt)]
             gap=wall.distance(pt)
