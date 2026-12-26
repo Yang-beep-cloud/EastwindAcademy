@@ -913,6 +913,49 @@
         "sports_facilities"
       ],
       "use": "较长的校园连续走拍，补充梧桐树、石榴树、隧道、教学楼、游泳馆和篮球场等线索。所有树种与建筑位置仍以官方地图和实测资料为准。"
+    },
+    {
+      "id": "douyin_ustc_advanced_institute_walk",
+      "url": "https://www.douyin.com/shipin/7310138606218381331",
+      "type": "third_party_douyin_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "hightech"
+      ],
+      "landmarks": [
+        "先进技术研究院",
+        "高新区湿地水面",
+        "高新区主入口"
+      ],
+      "views": [
+        "walking",
+        "front",
+        "lake_context",
+        "tree_species_clues",
+        "boundary_context"
+      ],
+      "use": "高新区先进技术研究院连续参观视频，补充水面、湿地式绿化、桥和主入口正面关系。树种和几何位置以官方地图与项目测量数据为准。"
+    },
+    {
+      "id": "douyin_ustc_official_science_week",
+      "url": "https://www.douyin.com/video/7507587392343461177",
+      "type": "official_douyin_video",
+      "trust_level": "official_school_account",
+      "account": "中国科学技术大学",
+      "campuses": [
+        "hightech",
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "street_interview",
+        "event_flow",
+        "science_week",
+        "entrance_context"
+      ],
+      "use": "官方抖音科技周采访，补充校园活动、人流组织、志愿者站位和可交互科研场景线索。",
+      "rights_note": "官方账号视频仅作参考链接，发行版不复制视频画面。"
     }
   ]
 }
