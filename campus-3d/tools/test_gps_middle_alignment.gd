@@ -41,7 +41,8 @@ func run() -> void:
 		if float(road.get("width", 0.0)) > 40.0:
 			roads_with_gps_width += 1
 	check(aligned == 8, "not all GPS building targets were applied")
-	check(data.get("roads", []).size() >= 40, "GPS roads were not appended")
+	check(data.get("roads", []).size() >= 30, "GPS roads were not appended after boundary clipping")
 	check(roads_with_gps_width > 0, "GPS road widths were not applied")
+	check(data.get("explicit_trees", []).size() == 163, "official middle tree symbols were not loaded")
 	print("GPS_MIDDLE_ALIGNMENT_TEST checks=%d failures=%d aligned=%d roads=%d" % [checks, failures, aligned, data.get("roads", []).size()])
 	quit(1 if failures else 0)

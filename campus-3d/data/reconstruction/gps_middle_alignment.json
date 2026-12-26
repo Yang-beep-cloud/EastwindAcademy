@@ -17,7 +17,22 @@
       4608.0
     ],
     "authoring_factor": 6.063157894736842,
-    "axis": "x=east, y=south"
+    "axis": "x=east, y=south",
+    "overview_to_gps_affine": [
+      [
+        0.968464869,
+        -0.336076789
+      ],
+      [
+        0.687410803,
+        0.810681405
+      ],
+      [
+        -226.8432432,
+        383.199680657
+      ]
+    ],
+    "overview_to_gps_note": "Approximate affine fit from eight existing authored building centers to GPS-backed centers. Used for explicit tree symbols and legacy authored paths so all middle-campus layers share the GPS frame."
   },
   "roads": [
     {

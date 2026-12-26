@@ -48,8 +48,20 @@
 - 中校区道路校正新增了 OpenStreetMap 的 GPS 图层，来源为 [中国科大中校区 OSM 要素](https://www.openstreetmap.org/way/298734692)。该图层包含 47 段道路、服务路、人行道和楼间通路，并转换到项目现有的原生 1280×760 建模坐标空间。
 - [中国科大招生办食堂资料](https://zsb.ustc.edu.cn/sjms/list.htm) 说明桃李苑餐厅位于中区宿舍楼群西侧。这个关系被用作桃李苑建筑和西侧进出道路的语义锚点。
 - 物理实验中心、学生公寓 1 至 4 号楼、5/6 号楼参考体以及桃李苑餐厅共 8 个独立建筑实例已经加入 GPS 中心点校准。每个建筑仍保留独立的本地几何和可编辑轮廓，校准只改变实例平移位置。
-- 路网保留原有跨校区通行连接，并追加 GPS 本地道路网络。道路宽度按照 OSM 道路类型换算到游戏比例。
+- 本轮进一步把中校区所有已建楼体、旧道路、边界、站点和入口转换到同一个 GPS 俯视坐标框架。8 个有 OSM 语义锚点的楼体在转换后再次吸附到 GPS 中心，其他楼体保持独立模型并使用同一仿射变换。
+- 中校区树木不再使用旧的规则树列和随机绿地散布。运行时载入 `data/blender_models/tree_symbols/middle.json` 中的 163 个官方地图树木符号，按 `broadleaf`、`columnar` 和 `conifer` 选择树冠变体和高度，位置经过同一 GPS 仿射变换。
+- OSM 道路先按中校区边界外扩 80 个场景单位裁切，再与转换后的跨校区连接合并。这样会保留校内道路、楼间服务路和必要出入口，同时避免把校园外的长距离道路完整绘进校区内部。
 - 相关文件为 `data/reconstruction/gps_middle_alignment.json` 和 `tools/qa/build_gps_middle_alignment.py`。
+
+### 本轮验证
+
+- `BAKE middle error=0 buildings=14 parts=21 trees=163`
+- `CAMPUS_WALK_ROUTES checks=591 errors=0 traced=242`
+- `CAMPUS_TRANSIT_TEST checks=586 failed=0 bus_routes=18`
+- `SIX_CAMPUS_VIEWS maps=6 checks=229 failures=0`
+- `BLENDER_CAMPUSES_TEST checks=5089 failures=0`
+- `BLENDER_PLAYABLE_TEST checks=91 failures=0`
+- `CINEMATIC SUMMARY checks=37 failures=0`
 
 ## 权利与使用边界
 

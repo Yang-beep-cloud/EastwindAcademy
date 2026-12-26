@@ -39,6 +39,7 @@ var destination: Dictionary = {}
 var route = PackedVector2Array()
 var native_world: Node2D
 var native_manifest: Dictionary
+var gps_middle_alignment: Dictionary = {}
 var ui: Control
 var map_layers: Node2D
 var labels: Node2D
@@ -67,6 +68,8 @@ func _ready() -> void:
 	pixel_art = _read("res://data/reconstruction/pixel_campuses.json")
 	transit = _read("res://data/reconstruction/campus_transit.json")
 	native_manifest = _read("res://data/reconstruction/native_manifest.json")
+	if FileAccess.file_exists("res://data/reconstruction/gps_middle_alignment.json"):
+		gps_middle_alignment = _read("res://data/reconstruction/gps_middle_alignment.json")
 	y_sort_enabled=true
 	layout = Game.config.get("campus_layout",{})
 	for r in inventory.regions:
@@ -118,7 +121,49 @@ func _register_place(place: Dictionary, r: Dictionary) -> void:
 func _overview_point(p: Array, id: String) -> Vector2:
 	var r: Dictionary = regions[id]
 	var factor = float(r.units_per_pixel)/minf(1280.0/r.width,760.0/r.height)
-	return Vector2(p[0],p[1])*factor
+	var point:=Vector2(float(p[0]),float(p[1]))
+	if id=="middle" and not gps_middle_alignment.is_empty():
+		point=_gps_affine_overview(point)
+	return point*factor
+
+func _gps_affine_overview(point: Vector2) -> Vector2:
+	var matrix: Array=gps_middle_alignment.get("projection",{}).get("overview_to_gps_affine",[])
+	if matrix.size()<3 or matrix[0].size()<2 or matrix[1].size()<2 or matrix[2].size()<2:
+		return point
+	return Vector2(
+		point.x*float(matrix[0][0])+point.y*float(matrix[1][0])+float(matrix[2][0]),
+		point.x*float(matrix[0][1])+point.y*float(matrix[1][1])+float(matrix[2][1]))
+
+func _transformed_route_config(id: String) -> Dictionary:
+	var config: Dictionary = routes_config.regions[id].duplicate(true)
+	config.paths=config.paths.duplicate(true)
+	config.paths.append_array(transit.regions[id].extra_paths)
+	if id=="middle" and not gps_middle_alignment.is_empty():
+		for path_index in range(config.paths.size()):
+			var transformed: Array=[]
+			for raw in config.paths[path_index]:
+				var q:=_gps_affine_overview(Vector2(float(raw[0]),float(raw[1])))
+				transformed.append([q.x,q.y])
+			config.paths[path_index]=transformed
+	return config
+
+func _transformed_boundary_config(id: String) -> Dictionary:
+	var config: Dictionary=transit.regions[id].duplicate(true)
+	if id=="middle" and not gps_middle_alignment.is_empty():
+		var boundary: Array=[]
+		for raw in config.get("boundary",[]):
+			var q:=_gps_affine_overview(Vector2(float(raw[0]),float(raw[1])))
+			boundary.append([q.x,q.y])
+		config["boundary"]=boundary
+		var passages: Array=[]
+		for path in config.get("passages",[]):
+			var line: Array=[]
+			for raw in path:
+				var q:=_gps_affine_overview(Vector2(float(raw[0]),float(raw[1])))
+				line.append([q.x,q.y])
+			passages.append(line)
+		config["passages"]=passages
+	return config
 
 func _register_transport(marker: Dictionary, id: String) -> void:
 	var source = _overview_point(marker.position,id)+Vector2(regions[id].origin[0],regions[id].origin[1])
@@ -129,9 +174,7 @@ func _register_transport(marker: Dictionary, id: String) -> void:
 	_register_place(marker,regions[id])
 
 func _route_config(id: String) -> Dictionary:
-	var config: Dictionary = routes_config.regions[id].duplicate(true)
-	config.paths.append_array(transit.regions[id].extra_paths)
-	return config
+	return _transformed_route_config(id)
 
 func switch_region(id: String, save_current = true, arrival = Vector2.INF) -> bool:
 	if not regions.has(id) or paused: return false
@@ -152,7 +195,7 @@ func switch_region(id: String, save_current = true, arrival = Vector2.INF) -> bo
 	route.clear()
 	player.cancel_path()
 	roads.configure(region,_route_config(id),float(routes_config.scale.corridor_width_source))
-	roads.configure_boundary(transit.regions[id])
+	roads.configure_boundary(_transformed_boundary_config(id))
 	if is_instance_valid(native_world):
 		remove_child(native_world)
 		native_world.queue_free()
@@ -172,7 +215,7 @@ func switch_region(id: String, save_current = true, arrival = Vector2.INF) -> bo
 	player.camera.limit_bottom = int(dimensions.y)
 	player.camera.zoom = Vector2.ONE*float(routes_config.scale.zoom)
 	var spawn_raw: Array = routes_config.regions[id].spawn
-	var spawn = Vector2(spawn_raw[0],spawn_raw[1])*roads.preview_to_world
+	var spawn = _overview_point(spawn_raw,id)
 	var saved = Game.state.get("full_campus_positions",{}).get(id,[spawn.x,spawn.y])
 	# Reject corrupt/very old positions instead of trusting another coordinate space.
 	var desired = spawn

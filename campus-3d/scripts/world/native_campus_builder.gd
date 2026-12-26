@@ -147,7 +147,10 @@ static func region_data(id: String) -> Dictionary:
 	for r in inventory.regions:
 		if r.id==id: region=r; break
 	var factor=float(region.units_per_pixel)/minf(1280.0/region.width,760.0/region.height)
-	var result={"id":id,"size":[region.width*2,region.height*2],"buildings":[],"lakes":[],"roads":[],"tree_rows":[],"groves":[],"lawns":[],"patches":[]}
+	var result={"id":id,"size":[region.width*2,region.height*2],"buildings":[],"lakes":[],"roads":[],"tree_rows":[],"groves":[],"lawns":[],"patches":[],"explicit_trees":[]}
+	var gps_alignment: Dictionary={}
+	if id=="middle" and FileAccess.file_exists("res://data/reconstruction/gps_middle_alignment.json"):
+		gps_alignment=read("res://data/reconstruction/gps_middle_alignment.json")
 	var source: Dictionary=authored_region(id)
 	for item in resolved_buildings(source.buildings):
 		if item.get("chunk","")=="d201":
@@ -186,11 +189,15 @@ static func region_data(id: String) -> Dictionary:
 		spec.points=arrays(points(spec.points,factor))
 		result.lakes.append(spec)
 	for row in source.get("tree_rows",[]):
+		if not gps_alignment.is_empty():
+			continue
 		var spec: Dictionary=row.duplicate(true)
 		spec.points=arrays(points(spec.points,factor))
 		result.tree_rows.append(spec)
 	# 绿地/草坪/场地：来自 native_campuses.json 的可编辑配置
 	for grove in source.get("groves", []):
+		if not gps_alignment.is_empty():
+			continue
 		var gspec: Dictionary=grove.duplicate(true)
 		gspec.boundary=arrays(points(gspec.get("boundary",[]),factor))
 		# 间距与净距同样从 overview 换算到场景单位，否则会密到爆节点
@@ -207,6 +214,39 @@ static func region_data(id: String) -> Dictionary:
 				pspec.track[key]=[pspec.track[key][0]*factor,pspec.track[key][1]*factor]
 			pspec.points=arrays(Props.track_ring(pspec.track,1.0))
 		result.patches.append(pspec)
+	if not gps_alignment.is_empty():
+		# The official reference, the GPS road layer and the tree symbols were
+		# authored in different overview frames. Bring every middle-campus
+		# layer into the GPS frame before baking the scene.
+		_apply_gps_frame_to_buildings(result.buildings,gps_alignment,factor)
+		_apply_gps_building_alignment(result.buildings,gps_alignment,factor)
+		var tree_symbols_path="res://data/blender_models/tree_symbols/middle.json"
+		if FileAccess.file_exists(tree_symbols_path):
+			var tree_symbols=JSON.parse_string(FileAccess.get_file_as_string(tree_symbols_path))
+			for i in range(tree_symbols.size()):
+				var symbol: Dictionary=tree_symbols[i]
+				var raw: Array=symbol.get("at",[])
+				if raw.size()<2:
+					continue
+				var at:=_gps_world_point(Vector2(float(raw[0]),float(raw[1]))*factor,gps_alignment,factor)
+				var kind:=str(symbol.get("kind","broadleaf"))
+				var height:=82.0
+				var variant:=0
+				if kind=="columnar":
+					height=94.0
+					variant=1
+				elif kind=="conifer":
+					height=98.0
+					variant=2
+				result.explicit_trees.append({
+					"id":"tree_symbol_%04d"%i,
+					"position":[at.x,at.y],
+					"height":height,
+					"palette":"green",
+					"variant":variant,
+					"source_kind":kind,
+					"confidence":float(symbol.get("score",1.0)),
+				})
 	# 保底：整校范围必须有一片绿地，否则校区会秃（数据里缺了也能兜住）
 	var boundary_ov: Array=read("res://data/reconstruction/campus_transit.json").regions[id].boundary
 	var covered := false
@@ -227,21 +267,43 @@ static func region_data(id: String) -> Dictionary:
 	var routes=read("res://data/reconstruction/full_campus_routes.json").regions[id]
 	var paths: Array=routes.paths.duplicate(true)
 	paths.append_array(transit.extra_paths)
-	var gps_alignment: Dictionary={}
 	var gps_appended: Array=[]
+	var gps_clip_polygon:=PackedVector2Array()
+	if not gps_alignment.is_empty():
+		var clip_boundary:=_gps_world_points(points(transit.boundary,factor),gps_alignment,factor)
+		if clip_boundary.size()>=3:
+			var expanded_boundary:=Geometry2D.offset_polygon(clip_boundary,80.0,Geometry2D.JOIN_MITER)
+			if not expanded_boundary.is_empty():
+				gps_clip_polygon=expanded_boundary[0]
 	if id=="middle" and FileAccess.file_exists("res://data/reconstruction/gps_middle_alignment.json"):
-		gps_alignment=read("res://data/reconstruction/gps_middle_alignment.json")
-		_apply_gps_building_alignment(result.buildings,gps_alignment,factor)
+		for path_index in range(paths.size()):
+			var transformed_path: Array=[]
+			for p in paths[path_index]:
+				var transformed_point:=_gps_world_point(Vector2(float(p[0]),float(p[1]))*factor,gps_alignment,factor)
+				transformed_path.append([transformed_point.x,transformed_point.y])
+			paths[path_index]=transformed_path
 		# The GPS layer is the road authority for Middle Campus. Keep the authored
-		# route graph for cross-campus links, then append OSM paths for local
-		# service roads, pedestrian lanes and the Taoli Yuan access loop.
+		# route graph for cross-campus links after transforming it into the same
+		# frame, then append OSM paths for local service roads, pedestrian lanes
+		# and the Taoli Yuan access loop.
 		for gps_road in gps_alignment.get("roads",[]):
 			var highway:=str(gps_road.get("highway",""))
 			if highway in ["trunk","trunk_link","primary","secondary"]:
 				continue
-			var road_points: Array=[]
-			for p in gps_road.get("points",[]): road_points.append([float(p[0]),float(p[1])])
-			if road_points.size()>=2:
+			var road_line:=PackedVector2Array()
+			for p in gps_road.get("points",[]):
+				road_line.append(_gps_world_point(Vector2(float(p[0]),float(p[1]))*factor,gps_alignment,factor))
+			var clipped_lines: Array=[]
+			if gps_clip_polygon.size()>=3:
+				clipped_lines=Geometry2D.intersect_polyline_with_polygon(road_line,gps_clip_polygon)
+			else:
+				clipped_lines=[road_line]
+			for clipped in clipped_lines:
+				if clipped.size()<2:
+					continue
+				var road_points: Array=[]
+				for point in clipped:
+					road_points.append([point.x/factor,point.y/factor])
 				paths.append(road_points)
 				gps_appended.append(gps_road)
 	for i in range(paths.size()):
@@ -251,13 +313,22 @@ static func region_data(id: String) -> Dictionary:
 			if gps_index>=0 and gps_index<gps_appended.size():
 				road_spec.width=float(gps_appended[gps_index].get("width",6.0))*factor
 		result.roads.append(road_spec)
-	result["boundary"]=arrays(points(transit.boundary,factor))
+	var boundary_points:=points(transit.boundary,factor)
+	if not gps_alignment.is_empty():
+		boundary_points=_gps_world_points(boundary_points,gps_alignment,factor)
+	result["boundary"]=arrays(boundary_points)
 	result["station"]=transit.station.duplicate(true)
-	result.station.position=arrays(points([transit.station.position],factor))[0]
+	var station_point:=points([transit.station.position],factor)
+	if not gps_alignment.is_empty():
+		station_point=_gps_world_points(station_point,gps_alignment,factor)
+	result.station.position=arrays(station_point)[0]
 	result["gates"]=[]
 	for gate in transit.gates:
 		var spec: Dictionary=gate.duplicate(true)
-		spec.position=arrays(points([gate.position],factor))[0]
+		var gate_point:=points([gate.position],factor)
+		if not gps_alignment.is_empty():
+			gate_point=_gps_world_points(gate_point,gps_alignment,factor)
+		spec.position=arrays(gate_point)[0]
 		spec["rotation"]=gate_rotation(spec.position,result.boundary)
 		# 站牌文字按"本校区的门"来写，比数据里的"→ 目标校区"更好认
 		if str(spec.get("mode",""))=="walk":
@@ -318,6 +389,76 @@ static func _apply_gps_building_alignment(buildings: Array, alignment: Dictionar
 			"delta_world": [delta.x,delta.y],
 			"source": "gps_middle_alignment.json",
 		}
+
+
+## Convert the complete authored middle-campus layer into the top-down GPS
+## overview frame. The matrix is stored in the NumPy lstsq layout
+## [[a,d],[b,e],[tx,ty]]. This keeps old traced geometry, roads and explicit
+## tree symbols in one coordinate space before the normal world-unit scale.
+static func _gps_affine_point(point: Vector2, alignment: Dictionary) -> Vector2:
+	var matrix: Array=alignment.get("projection",{}).get("overview_to_gps_affine",[])
+	if matrix.size()<3 or matrix[0].size()<2 or matrix[1].size()<2 or matrix[2].size()<2:
+		return point
+	return Vector2(
+		point.x*float(matrix[0][0])+point.y*float(matrix[1][0])+float(matrix[2][0]),
+		point.x*float(matrix[0][1])+point.y*float(matrix[1][1])+float(matrix[2][1]))
+
+
+static func _gps_affine_vector(vector: Vector2, alignment: Dictionary) -> Vector2:
+	var matrix: Array=alignment.get("projection",{}).get("overview_to_gps_affine",[])
+	if matrix.size()<2 or matrix[0].size()<2 or matrix[1].size()<2:
+		return vector
+	return Vector2(
+		vector.x*float(matrix[0][0])+vector.y*float(matrix[1][0]),
+		vector.x*float(matrix[0][1])+vector.y*float(matrix[1][1]))
+
+
+static func _gps_world_point(point: Vector2, alignment: Dictionary, factor: float) -> Vector2:
+	if alignment.is_empty():
+		return point
+	return _gps_affine_point(point/factor,alignment)*factor
+
+
+static func _gps_world_points(points_raw: PackedVector2Array, alignment: Dictionary, factor: float) -> PackedVector2Array:
+	var result:=PackedVector2Array()
+	for point in points_raw:
+		result.append(_gps_world_point(point,alignment,factor).snapped(Vector2.ONE*2))
+	return result
+
+
+static func _apply_gps_frame_to_buildings(buildings: Array, alignment: Dictionary, factor: float) -> void:
+	var sx:=_gps_affine_vector(Vector2.RIGHT,alignment).length()
+	var sy:=_gps_affine_vector(Vector2.DOWN,alignment).length()
+	var scale_radius:float=(sx+sy)*0.5
+	for building in buildings:
+		var offset_variant=building.get("model_offset",Vector2.ZERO)
+		var offset:=Vector2.ZERO
+		if offset_variant is Vector2:
+			offset=offset_variant
+		elif offset_variant is Array and offset_variant.size()>=2:
+			offset=Vector2(float(offset_variant[0]),float(offset_variant[1]))
+		building["model_offset"]=_gps_affine_vector(offset/factor,alignment)*factor
+		for part in building.get("parts",[]):
+			for p in part.get("footprint",[]):
+				var q:=_gps_world_point(Vector2(float(p[0]),float(p[1])),alignment,factor).snapped(Vector2.ONE*2)
+				p[0]=q.x
+				p[1]=q.y
+			for door in part.get("doors",[]):
+				if door.has("ground"):
+					var ground:=_gps_world_point(Vector2(float(door.ground[0]),float(door.ground[1])),alignment,factor).snapped(Vector2.ONE*2)
+					door.ground[0]=ground.x
+					door.ground[1]=ground.y
+			if part.has("feature_center"):
+				var feature:=_gps_world_point(Vector2(float(part.feature_center[0]),float(part.feature_center[1])),alignment,factor).snapped(Vector2.ONE*2)
+				part.feature_center[0]=feature.x
+				part.feature_center[1]=feature.y
+			if part.has("feature_radius"):
+				part.feature_radius[0]=float(part.feature_radius[0])*scale_radius
+				part.feature_radius[1]=float(part.feature_radius[1])*scale_radius
+			for p in part.get("roof_path",[]):
+				var roof:=_gps_world_point(Vector2(float(p[0]),float(p[1])),alignment,factor).snapped(Vector2.ONE*2)
+				p[0]=roof.x
+				p[1]=roof.y
 
 
 ## 入口自动生成：没有手工门数据的楼，取"朝向最近道路"的那条边中点开门。
@@ -586,34 +727,42 @@ static func build(data: Dictionary, host: Node, library_dir = "") -> Node2D:
 	for road in data.roads: world.add_child(Props.make_road(road))
 	var tree_count=0
 	var grove_probe=0
-	for row in data.tree_rows:
-		var line=points(row.points)
-		for i in range(line.size()-1):
-			var length=line[i].distance_to(line[i+1])
-			for step in range(0,int(length),int(row.spacing)):
-				var at=line[i].lerp(line[i+1],float(step)/maxf(length,1))
-				if _tree_clear(at,data,obstacles):
-					_add_tree_model(world,{"id":"tree_%04d"%tree_count,"position":[at.x,at.y],"height":row.height,"palette":row.get("palette","green"),"variant":tree_count%3},tree_models,library_dir)
-					tree_count+=1
-	for grove in data.groves:
-		var poly=points(grove.boundary)
-		var bounds=Rect2(poly[0],Vector2.ZERO)
-		for p in poly: bounds=bounds.expand(p)
-		var row=0
-		for y in range(int(bounds.position.y),int(bounds.end.y),int(grove.spacing)):
-			if tree_count>=MAX_TREES: break
-			row+=1
-			for x in range(int(bounds.position.x)+(row%2)*int(grove.spacing)/2,int(bounds.end.x),int(grove.spacing)):
+	if data.get("explicit_trees",[]).size()>0:
+		# Official-map symbols are already reviewed positions. Preserve them
+		# exactly instead of letting collision filtering delete avenue trees.
+		for tree in data.explicit_trees:
+			_add_tree_model(world,tree,tree_models,library_dir)
+			tree_count+=1
+	else:
+		for row in data.tree_rows:
+			var line=points(row.points)
+			for i in range(line.size()-1):
+				var length=line[i].distance_to(line[i+1])
+				for step in range(0,int(length),int(row.spacing)):
+					var at=line[i].lerp(line[i+1],float(step)/maxf(length,1))
+
+					if _tree_clear(at,data,obstacles):
+						_add_tree_model(world,{"id":"tree_%04d"%tree_count,"position":[at.x,at.y],"height":row.height,"palette":row.get("palette","green"),"variant":tree_count%3},tree_models,library_dir)
+						tree_count+=1
+		for grove in data.groves:
+			var poly=points(grove.boundary)
+			var bounds=Rect2(poly[0],Vector2.ZERO)
+			for p in poly: bounds=bounds.expand(p)
+			var row=0
+			for y in range(int(bounds.position.y),int(bounds.end.y),int(grove.spacing)):
 				if tree_count>=MAX_TREES: break
-				# 抖动打散网格感（稳定哈希，不随帧变化）
-				var jitter := float((x * 73856093) ^ (y * 19349663))
-				var jx := fmod(absf(jitter), 1000.0) / 1000.0 - 0.5
-				var jy := fmod(absf(jitter * 0.618), 1000.0) / 1000.0 - 0.5
-				var at=Vector2(x + jx*float(grove.spacing)*0.85, y + jy*float(grove.spacing)*0.85)
-				grove_probe+=1
-				if Geometry2D.is_point_in_polygon(at,poly) and _tree_clear(at,data,obstacles,float(grove.get("clearance",12.0))):
-					_add_tree_model(world,{"id":"tree_%04d"%tree_count,"position":[at.x,at.y],"height":grove.height,"variant":tree_count%3},tree_models,library_dir)
-					tree_count+=1
+				row+=1
+				for x in range(int(bounds.position.x)+(row%2)*int(grove.spacing)/2,int(bounds.end.x),int(grove.spacing)):
+					if tree_count>=MAX_TREES: break
+					# 抖动打散网格感（稳定哈希，不随帧变化）
+					var jitter := float((x * 73856093) ^ (y * 19349663))
+					var jx := fmod(absf(jitter), 1000.0) / 1000.0 - 0.5
+					var jy := fmod(absf(jitter * 0.618), 1000.0) / 1000.0 - 0.5
+					var at=Vector2(x + jx*float(grove.spacing)*0.85, y + jy*float(grove.spacing)*0.85)
+					grove_probe+=1
+					if Geometry2D.is_point_in_polygon(at,poly) and _tree_clear(at,data,obstacles,float(grove.get("clearance",12.0))):
+						_add_tree_model(world,{"id":"tree_%04d"%tree_count,"position":[at.x,at.y],"height":grove.height,"variant":tree_count%3},tree_models,library_dir)
+						tree_count+=1
 	if data.has("station"): world.add_child(Props.make_stop(data.station))
 	# 校区边界（围栏/绿篱），闸口处自动留门洞
 	if data.get("boundary", []).size() >= 3:
