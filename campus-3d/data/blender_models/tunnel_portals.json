@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Two separate, editable portals for the East–Middle campus road and pedestrian underpass. Placement and travel use the existing mapped gameplay gate anchors. Entrance materials, lane allocation, dimensions and unseen facades are an illustrative game interpretation, not a survey.",
+  "description": "East–Middle campus pedestrian/road underpass, rebuilt as a three-box-culvert historical corridor with sculpture niches. The actual entrance and route are controlled by the mapped gate anchors. Dimensions remain an authored game-scale reconstruction because no public survey drawing was found.",
   "frame": "Godot: X across the mouth; +Z towards the approach pavement and -Z into the underpass; Y up. Blender: +Y into the underpass, Z up. Lengths in world metres.",
   "geometry": {
     "half_width": 3.0,
@@ -13,7 +13,14 @@
     "wall_front_z": 0.2,
     "wall_back_z": -5.6,
     "roof_front_z": -4.0,
-    "roof_underside_y": 1.65
+    "roof_underside_y": 1.65,
+    "box_segments": 3,
+    "segment_length": 1.833,
+    "sculpture_niches": 2,
+    "gallery_light_spacing": 1.8,
+    "gallery_plinth_height": 0.18,
+    "gallery_plinth_width": 0.55,
+    "gallery_plinth_depth": 0.42
   },
   "assets": {
     "east": "res://assets/blender_campus/tunnel_portals/east_tunnel.glb",
@@ -30,5 +37,43 @@
       "source": "art/blender/tunnel_portals/middle_tunnel.blend",
       "label": "中区 · 金寨路地下通道"
     }
+  },
+  "evidence": [
+    {
+      "url": "https://www.sohu.com/a/419744006_120066303",
+      "note": "Campus walk report describes East–Middle underpass, sculptures and historical corridor."
+    },
+    {
+      "url": "https://www.iecwww.com/cases/article/2640",
+      "note": "Architecture case describes three box culvert units and open ground continuity above the underpass."
+    },
+    {
+      "url": "https://faculty.ustc.edu.cn/yqliang/files/otherfiles/NTAG-1stProgram.pdf#page=9",
+      "note": "Institutional PDF map labels the East–Middle tunnel entrance and route toward West Campus."
+    },
+    {
+      "url": "https://map.ustc.edu.cn/",
+      "note": "Official map remains the footprint and gate-position authority."
+    }
+  ],
+  "cinematic": {
+    "mode": "tunnel",
+    "duration_seconds": 5.8,
+    "phases": [
+      "approach_sign",
+      "descent",
+      "historical_gallery",
+      "sculpture_niches",
+      "middle_campus_emergence"
+    ],
+    "school_song": "res://assets/audio/yongheng_de_dongfeng.ogg",
+    "school_song_fallback": "dialogue_card",
+    "subtitle_sequence": [
+      "东区金寨路入口",
+      "下降进入东中区地下通道",
+      "历史长廊 · 雕塑展陈",
+      "《永恒的东风》",
+      "中区学习中心与校园地面"
+    ]
   }
 }

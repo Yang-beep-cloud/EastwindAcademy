@@ -25,6 +25,8 @@ PALETTE = {
     "course": "d5bd96", "line": "efdaa1", "fixture": "536468",
     "light": "ffe2a1", "dark": "34454a", "recess": "253136",
     "blue": "4e7079", "drain": "686961", "reflector": "dfa464",
+    "gallery": "7e8f88", "sculpture": "c39a72", "plinth": "d7c8a4",
+    "inscription": "e7d8ad", "gallery_dark": "26353a",
 }
 
 
@@ -171,6 +173,49 @@ def deep_shell(col,g,east):
     shell.finish()
 
 
+def historical_gallery(col, g, east):
+    """Model the documented three-box-culvert history corridor.
+
+    The public architecture case describes three box culvert units, while the
+    campus walk report describes sculptures inside the underpass. These are
+    authored low-poly meshes so the tunnel reads as a real space during the
+    transition rather than as a flat overlay.
+    """
+    hw = float(g["half_width"])
+    depth = float(g["end_depth"])
+    high = float(g["roof_underside_y"])
+    segments = int(g.get("box_segments", 3))
+    segment = depth / max(segments, 1)
+    details = lib.Mesh("HistoricalGallery_ThreeBoxCulvertDetails", col)
+    fixtures = lib.Mesh("HistoricalGallery_SculptureNichesAndLights", col)
+    # Three transverse joints and a low ceiling beam at every box-culvert seam.
+    for i in range(1, segments):
+        y = segment * i
+        details.box((0, y, high - .02), (2 * hw + .05, .12, .16), "gallery")
+        details.box((0, y + .015, high - .11), (2 * hw - .24, .035, .035), "gallery_dark")
+    # A restrained line of warm gallery lights follows the central axis.
+    spacing = float(g.get("gallery_light_spacing", 1.8))
+    count = max(2, int(depth / spacing) + 1)
+    for i in range(count):
+        y = min(depth - .35, .55 + i * spacing)
+        fixtures.box((0, y, high - .22), (.24, .18, .045), "inscription")
+        fixtures.box((0, y, high - .27), (.12, .06, .035), "light")
+    # Two small side niches hold abstract, human-scale historical sculptures.
+    # They intentionally stay well below the roof and never read as giant NPCs.
+    for index, y in enumerate((1.35, 3.75)):
+        side = -1 if (index + (0 if east else 1)) % 2 == 0 else 1
+        x = side * (hw - .12)
+        fixtures.box((x, y, .16), (1.05, .55, .18), "plinth")
+        fixtures.box((x, y, .43), (.16, .16, .36), "sculpture")
+        fixtures.box((x, y, .67), (.30, .18, .12), "sculpture")
+        fixtures.box((x - side * .06, y, .84), (.12, .12, .18), "sculpture")
+        # The niche is a shallow inset rather than a pasted billboard.
+        fixtures.box((side * (hw - .035), y, .62), (.07, .82, .98), "gallery_dark")
+        fixtures.box((side * (hw - .075), y, .62), (.035, .62, .78), "gallery")
+    details.finish()
+    fixtures.finish()
+
+
 def east_portal(col,g):
     """Low, warm stone crown with square piers and a slightly pitched coping."""
     half, front, high = g["half_width"]+g["wall_width"], -g["roof_front_z"], g["roof_underside_y"]
@@ -214,6 +259,7 @@ def run():
         pavement(col,g,id_=="east")
         cheeks(col,g,id_=="east")
         deep_shell(col,g,id_=="east")
+        historical_gallery(col,g,id_=="east")
         (east_portal if id_=="east" else middle_portal)(col,g)
         source = ROOT / entry["source"]
         dest = ROOT / specs["assets"][id_].removeprefix("res://")

@@ -994,6 +994,96 @@
       ],
       "use": "中国科大新闻网2014年官方微博回顾中列出的《我在科大的日子》优酷链接，用于校园生活、人尺度和道路景观氛围交叉核对。来源页为 https://news.ustc.edu.cn/info/1055/56780.htm 。",
       "rights_note": "仅保留官方新闻页提供的外部视频链接，不下载或嵌入视频。"
+    },
+    {
+      "id": "ustc_middle_tunnel_walk_measurement",
+      "url": "https://www.sohu.com/a/419744006_120066303",
+      "type": "third_party_campus_walk_report",
+      "trust_level": "user_generated_walk_report",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "landmarks": [
+        "东中区地下通道"
+      ],
+      "views": [
+        "tunnel_entrance",
+        "tunnel_interior",
+        "campus_boundary",
+        "walking_route"
+      ],
+      "geometry_notes": [
+        "报告描述中区与东区通过地下通道连接，隧道内部有雕塑，空间具有历史长廊属性。",
+        "报告同时确认西区与中区通过肥西路连接。"
+      ],
+      "use": "作为隧道内部雕塑、历史长廊和东中西步行关系的补充线索。入口位置和尺寸仍由官方地图、GIS和项目坐标控制。"
+    },
+    {
+      "id": "ustc_middle_learning_center_tunnel_architecture",
+      "url": "https://www.iecwww.com/cases/article/2640",
+      "type": "architecture_project_case",
+      "trust_level": "architecture_case_report",
+      "campuses": [
+        "middle"
+      ],
+      "landmarks": [
+        "中区学习中心",
+        "东中区地下通道"
+      ],
+      "views": [
+        "tunnel_section",
+        "elevated_building",
+        "public_ground",
+        "road_connection"
+      ],
+      "geometry_notes": [
+        "资料说明既有下穿通道包含三段箱涵单元。",
+        "学习中心体量架空，保持东侧城市道路到校园的连续地面关系。",
+        "架空底层和隧道有顶部分形成连续的开放通行空间。"
+      ],
+      "use": "用于隧道段落数量、顶部架空空间和东侧城市道路连续性建模。"
+    },
+    {
+      "id": "ustc_middle_tunnel_walk_route_map",
+      "url": "https://faculty.ustc.edu.cn/yqliang/files/otherfiles/NTAG-1stProgram.pdf#page=9",
+      "type": "campus_route_map_pdf",
+      "trust_level": "institutional_pdf",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "landmarks": [
+        "东中区隧道入口",
+        "金寨路大门"
+      ],
+      "views": [
+        "route_plan",
+        "tunnel_position",
+        "road_alignment"
+      ],
+      "use": "补充东区隧道入口、金寨路和穿过中区前往西区的路线关系。官方地图和 GIS 仍是建筑脚印的主依据。"
+    },
+    {
+      "id": "ustc_official_cherry_aerial_2025",
+      "url": "https://news.ustc.edu.cn/info/1056/91122.htm",
+      "type": "official_news_photo",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "east"
+      ],
+      "landmarks": [
+        "樱花大道"
+      ],
+      "views": [
+        "aerial",
+        "avenue_entry",
+        "tree_canopy",
+        "pedestrian_scale"
+      ],
+      "use": "新华社报道转载的东区樱花大道无人机和入口照片，用于树冠密度、入口宽度和行人尺度复核。"
     }
   ]
 }

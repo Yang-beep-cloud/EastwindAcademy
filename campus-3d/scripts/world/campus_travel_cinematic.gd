@@ -19,6 +19,7 @@ var _fade_start = 3.5
 var _cover_time = 3.85
 var _reveal_time = 4.10
 var _end_time = 4.60
+const TUNNEL_DURATION := 5.80
 var _bus: Texture2D
 var _black: ColorRect
 var _title: Label
@@ -62,7 +63,13 @@ func start() -> void:
 	elif mode=="bus":
 		_fade_start=3.50; _cover_time=3.85; _reveal_time=4.10; _end_time=4.60
 	else:
-		_fade_start=1.05; _cover_time=1.40; _reveal_time=1.65; _end_time=2.10
+		# The East–Middle route gets a complete descent, gallery and emergence
+		# sequence. The destination switches only after the tunnel has reached
+		# black, so the cut remains physically ordered.
+		if mode=="tunnel":
+			_fade_start=4.65; _cover_time=4.95; _reveal_time=5.25; _end_time=TUNNEL_DURATION
+		else:
+			_fade_start=1.05; _cover_time=1.40; _reveal_time=1.65; _end_time=2.10
 	_title.text = from_label+"  →  "+to_label
 	_subtitle.text = "校车即将到站" if mode=="bus" else ("穿过东中区连接隧道" if mode=="tunnel" else "步行穿过肥西路")
 	visible=true
@@ -103,6 +110,7 @@ func _process(delta: float) -> void:
 		_black.color.a=1.0-clampf((_clock-_reveal_time)/maxf(0.01,_end_time-_reveal_time),0.0,1.0)
 	if not _covered_sent:
 		if mode=="bus" and _clock>2.35: _subtitle.text="已上车 · 正在前往"+to_label
+		elif mode=="tunnel": _tunnel_subtitle()
 	elif _clock<_reveal_time:
 		_subtitle.text="抵达 "+to_label
 	queue_redraw()
@@ -215,14 +223,88 @@ func _draw_walk(w: float,h: float) -> void:
 		draw_rect(Rect2(x,h*0.70+(i%2)*12,15,7),Color(0.85,0.80,0.60,alpha))
 
 func _draw_tunnel(w: float,h: float) -> void:
-	draw_rect(Rect2(0,h*0.28,w,h*0.61),Color("1c2931"))
-	var centre=Vector2(w*0.5,h*0.58)
-	for i in range(8,0,-1):
-		var scale_value=float(i)/8.0
-		var half=Vector2(w*0.48*scale_value,h*0.32*scale_value)
-		var color=Color("556268") if i%2==0 else Color("39484f")
-		draw_rect(Rect2(centre-half,half*2),color,false,8)
-	draw_rect(Rect2(centre-Vector2(35,50),Vector2(70,90)),Color("a3c3ae"))
-	for i in range(6):
-		var x=w*(0.12+i*0.15)
-		draw_rect(Rect2(x,h*0.31,28,6),Color("e0d49a"))
+	# This cutscene follows the mapped East–Middle underpass as a sequence of
+	# approach, descent, three box-culvert gallery segments and emergence.
+	var t: float = _clock
+	var daylight: float = float(timetable.daylight) if timetable else 1.0
+	var warm:=Color("ffe2a1")
+	var wall:=Color("3b4c50")
+	var wall_dark:=Color("202e34")
+	var floor:=Color("5b625c")
+	if t<1.05:
+		# East-side approach and the real underpass entrance sign.
+		draw_rect(Rect2(0,0,w,h),Color("1d2b3c").lerp(Color("5b6e6e"),daylight))
+		draw_rect(Rect2(0,h*.60,w,h*.30),Color("4a5655"))
+		draw_line(Vector2(0,h*.72),Vector2(w,h*.72),Color("ead8a3"),4)
+		var entrance:=Rect2(w*.34,h*.30,w*.32,h*.34)
+		draw_rect(entrance,wall_dark)
+		draw_rect(Rect2(entrance.position+Vector2(12,10),entrance.size-Vector2(24,16)),wall)
+		draw_rect(Rect2(w*.39,h*.25,w*.22,22),Color("b89563"))
+		draw_rect(Rect2(w*.405,h*.258,w*.19,6),Color("e9d7a2"))
+		draw_circle(Vector2(w*.16,h*.54),17,Color("315d43"))
+		draw_circle(Vector2(w*.84,h*.54),22,Color("3b6646"))
+	else:
+		# Tunnel camera. The aperture expands while the player descends.
+		var phase:=clampf((t-1.05)/3.60,0.0,1.0)
+		var exit_glow:=clampf((t-3.75)/1.20,0.0,1.0)
+		draw_rect(Rect2(0,0,w,h),wall_dark)
+		var centre:=Vector2(w*.5,h*.56)
+		var aperture:=lerpf(.22,.86,phase)
+		var half:=Vector2(w*.46*aperture,h*.34*aperture)
+		# Actual road and pedestrian surface remain visible as one continuous floor.
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(0,h*.90),Vector2(w,h*.90),centre+Vector2(half.x,half.y),centre+Vector2(-half.x,half.y)
+		]),floor)
+		# Three transverse seams represent the documented three box-culvert units.
+		for i in range(3):
+			var seam_t:=clampf((float(i)+.5)/3.0,0.0,1.0)
+			var seam_y:=lerpf(h*.86,centre.y-half.y*.82,seam_t*phase)
+			var seam_half:=lerpf(w*.45,w*.15,seam_t*phase)
+			draw_line(Vector2(w*.5-seam_half,seam_y),Vector2(w*.5+seam_half,seam_y),Color("86908b"),5)
+		# Side walls and ceiling ribs make the corridor read as native geometry.
+		for i in range(7):
+			var rib_t:=float(i)/6.0
+			var rib_y:=lerpf(h*.88,centre.y-half.y*.76,rib_t*phase)
+			var rib_half:=lerpf(w*.47,w*.18,rib_t*phase)
+			draw_line(Vector2(w*.5-rib_half,rib_y-half.y*.08),Vector2(w*.5+rib_half,rib_y-half.y*.08),Color("a29f8a"),3)
+		# Two sculpture niches are placed on alternating sides of the gallery.
+		for i in range(2):
+			var niche_t:=.30+float(i)*.38
+			var nx:=lerpf(w*.12,w*.36,niche_t*phase)
+			var ny:=lerpf(h*.70,centre.y+half.y*.14,niche_t*phase)
+			var side:=1.0 if i%2==0 else -1.0
+			draw_rect(Rect2(nx+(0 if side>0 else -46),ny-30,46,60),Color("26363a"))
+			draw_rect(Rect2(nx+(0 if side>0 else -34),ny+18,34,7),Color("d7c8a4"))
+			draw_rect(Rect2(nx+(10 if side>0 else -24),ny-5,14,24),Color("c39a72"))
+			draw_circle(Vector2(nx+(17 if side>0 else -17),ny-12),7,Color("c39a72"))
+			draw_circle(Vector2(w*.5,centre.y-half.y*.30),10,warm.lerp(Color("8f9a85"),exit_glow))
+		# The middle-campus opening grows at the end of the corridor.
+		if exit_glow>0.0:
+			var exit_rect:=Rect2(centre-Vector2(half.x*.22,half.y*.30),Vector2(half.x*.44,half.y*.60))
+			draw_rect(exit_rect,Color("c7d6bf",exit_glow))
+			draw_line(exit_rect.position+Vector2(0,exit_rect.size.y),exit_rect.position+Vector2(exit_rect.size.x,exit_rect.size.y),Color("e6d8a4",exit_glow),4)
+		# Gallery caption panel keeps the actual story legible during the motion.
+		if t>=2.0 and t<4.35:
+			draw_rect(Rect2(w*.07,h*.78,w*.28,30),Color(0.05,0.10,0.12,.85))
+			draw_rect(Rect2(w*.085,h*.795,w*.12,4),warm)
+	# Route strip is consistent with the real order East → tunnel → Middle.
+	var route_y:=h*.84
+	var east_x:=w*.18
+	var tunnel_x:=w*.50
+	var middle_x:=w*.82
+	draw_line(Vector2(east_x,route_y),Vector2(middle_x,route_y),Color("8fa49a"),3)
+	for x in [east_x,tunnel_x,middle_x]: draw_circle(Vector2(x,route_y),6,Color("e6d8a4"))
+	draw_line(Vector2(east_x,route_y),Vector2(lerpf(east_x,tunnel_x,clampf(t/1.2,0.0,1.0)),route_y),Color("f4c976"),5)
+	draw_line(Vector2(tunnel_x,route_y),Vector2(lerpf(tunnel_x,middle_x,clampf((t-3.8)/1.1,0.0,1.0)),route_y),Color("f4c976"),5)
+
+func _tunnel_subtitle() -> void:
+	if _clock<1.05:
+		_subtitle.text="东区金寨路入口 · 进入东中区地下通道"
+	elif _clock<2.0:
+		_subtitle.text="下降坡道 · 三段箱涵入口"
+	elif _clock<3.65:
+		_subtitle.text="历史长廊 · 雕塑展陈"
+	elif _clock<4.55:
+		_subtitle.text="《永恒的东风》"
+	else:
+		_subtitle.text="中区学习中心与校园地面"
