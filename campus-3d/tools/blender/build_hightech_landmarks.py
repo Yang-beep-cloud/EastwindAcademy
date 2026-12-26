@@ -38,6 +38,7 @@ def gym(col, parts):
     podium, main = parts
     shell = Mesh("p18006_RedPodium_And_SilverClerestory", col)
     facade = Mesh("p18006_GlazedPilasters_And_Entry", col)
+    branchwork = Mesh("p18006_TreeBranchColumns_And_EastRoundArcade", col)
     for part in parts:
         p, h = part["polygon"], part["height"]
         lower = 9.2 if part is main else h
@@ -56,6 +57,23 @@ def gym(col, parts):
                     lib.wall_box(facade,a,b,u,h-.25,.25,h-lower,.5,"trim",.28)
                 else:
                     lib.wall_box(facade,a,b,u,lower*.5,.22,lower,.42,"brick_dark",.32)
+                # The official description calls out a tree-branch structural
+                # system. Keep it as real relief geometry on every visible
+                # long edge so the front and back silhouettes read as the
+                # same building instead of a plain box.
+                if part is main and i % 3 == 1:
+                    base_2d = a.lerp(b,u)
+                    base = Vector((base_2d.x,base_2d.y,0))
+                    roof_z = h + .05
+                    trunk = base + Vector((0,0,.25))
+                    crown = base + Vector((0,0,roof_z-.35))
+                    beam(branchwork,trunk,crown,.24,"brick_dark")
+                    edge_2d = (b-a).normalized()
+                    edge = Vector((edge_2d.x,edge_2d.y,0))
+                    outward = Vector((edge.y,-edge.x,0)).normalized()
+                    for spread in (-1,1):
+                        branch_end = crown + edge*(spread*1.15) + outward*.24 + Vector((0,0,.75))
+                        beam(branchwork,crown,branch_end,.15,"trim")
             if part is podium:
                 lib.wall_box(facade,a,b,.5,h+.14,(b-a).length+.15,.26,.35,"trim")
                 # Actual standing-seam metal roof, rather than a flat orange slab.
@@ -90,6 +108,7 @@ def gym(col, parts):
         for v in (0,1): beam(roof,pos(i/n,v),pos((i+1)/n,v),.28,"trim")
         for u in (0,1): beam(roof,pos(u,i/n),pos(u,(i+1)/n),.28,"trim")
     roof.finish()
+    branchwork.finish()
 
 
 def library(col, parts):
@@ -97,6 +116,7 @@ def library(col, parts):
     louvers = Mesh("p17996_HorizontalLouvers_And_RedCourtyard",col)
     truss = Mesh("p17996_WhiteRoof_PerimeterTrusses_OpenCourtyard",col)
     garden = Mesh("p17996_PlantedPodium_Parapets_And_SolarCells",col)
+    screens = Mesh("p17996_CurvedBrickRedPerforatedScreens",col)
     courtyard_center=ground((491,355))
     for part in parts:
         p,h = part["polygon"],part["height"]
@@ -125,6 +145,24 @@ def library(col, parts):
                     lib.wall_box(louvers,a,b,u,30,.10,h-9.2,.35,"rail",.29)
                     v=a.lerp(b,u)
                     beam(truss,(v.x,v.y,h),(v.x,v.y,h+2.6),.18,"trim")
+                    # Curved brick-red perforated aluminium is represented by
+                    # a dense independent fin screen on the outward facade.
+                    # The short offset keeps the screen readable in all
+                    # camera directions while preserving the traced footprint.
+                    edge = (b-a).normalized()
+                    outward = Vector((edge.y,-edge.x,0)).normalized()
+                    edge_mid = a.lerp(b,u)
+                    center_vec = Vector((edge_mid.x-courtyard_center.x,edge_mid.y-courtyard_center.y,0))
+                    if outward.dot(center_vec) < 0: outward = -outward
+                    if floor == 2 and i % 2 == 0:
+                        screen_base = edge_mid + outward*.34 + Vector((0,0,.2))
+                        screen_top = screen_base + Vector((0,0,h-.4))
+                        beam(screens,screen_base,screen_top,.12,"brick_dark")
+                        # A small alternating return gives the screen a
+                        # shallow curved rhythm without changing the footprint.
+                        if i % 4 == 0:
+                            return_end = screen_base + outward*.22 + edge*.16
+                            beam(screens,screen_base + Vector((0,0,h*.56)),return_end + Vector((0,0,h*.56)),.07,"brick")
                 lib.wall_box(garden,a,b,u,h+.22,length/bays,.44,.30,"trim")
             if tower:
                 # White frame on every exposed perimeter; courtyard stays hollow.
@@ -166,7 +204,7 @@ def library(col, parts):
                     now=Vector((v.x,v.y,h+2.6))
                     if previous is not None:beam(truss,previous,now,.20,"trim")
                     previous=now
-    shell.finish();louvers.finish();truss.finish();garden.finish()
+    shell.finish();louvers.finish();truss.finish();garden.finish();screens.finish()
 
 
 def stand(col,parts):

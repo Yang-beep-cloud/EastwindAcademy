@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "project": "EastwindAcademy USTC campus reconstruction",
+  "purpose": "External photo/video/map references used for independent native 3D reconstruction. Links are retained for review. Copyrighted media is not copied into runtime assets.",
+  "sources": [
+    {
+      "id": "ustc_virtual_map",
+      "url": "https://map.ustc.edu.cn/",
+      "type": "official_map",
+      "campuses": ["east", "middle", "west", "north", "south", "hightech"],
+      "views": ["site_plan", "building_footprints", "roads", "water", "vegetation_symbols"],
+      "use": "Primary footprint, road, lake and tree-symbol reference. Geometry is traced into editable mesh authoring data.",
+      "rights_note": "Official map link used as a reference. No raster map is used as a runtime texture."
+    },
+    {
+      "id": "ustc_gis_virtual_campus",
+      "url": "https://gis.ustc.edu.cn/",
+      "type": "official_map",
+      "campuses": ["east", "middle", "west", "north", "south", "hightech"],
+      "views": ["site_plan", "landmark_labels"],
+      "use": "Cross-check campus names and landmark labels against the reconstructed directory."
+    },
+    {
+      "id": "ustc_teaching_building_plans",
+      "url": "https://www.teach.ustc.edu.cn/service/svc-resource/12388.html",
+      "type": "official_floor_plan_page",
+      "campuses": ["east", "west", "middle", "hightech"],
+      "buildings": ["第一教学楼", "第二教学楼", "第五教学楼", "第三教学楼", "综合体育馆", "艺术教学中心", "图书教育中心", "师生活动中心", "2号学科楼", "3号学科楼", "信智大楼"],
+      "views": ["floor_plan", "entrance_context", "building_program"],
+      "use": "Building-specific level count and function check for independent entrances and interaction labels."
+    },
+    {
+      "id": "ustc_hightech_architecture",
+      "url": "https://news.ustc.edu.cn/info/1056/50001.htm",
+      "type": "official_news_architecture",
+      "campuses": ["hightech"],
+      "buildings": ["图书教育中心", "高新体育馆"],
+      "views": ["front", "back", "side", "roof", "site_context"],
+      "geometry_notes": [
+        "图书教育中心 uses a 塔、院、庭 composition, 13 above-ground storeys and 71.8 m documented height.",
+        "Library exterior combines brick-red perforated aluminium panels with glass curtain walls.",
+        "体育馆 is beside the east landscape lake and west sports field, with Xiyou Road to the north.",
+        "体育馆 roof uses branching columns and a tension-grid long-span roof, with a brown-red facade.",
+        "Gym west facade uses rhythmic wedge-shaped columns and east facade uses round-column arcades."
+      ],
+      "use": "Highest-value facade and roof silhouette reference for the native high-tech library and gym meshes."
+    },
+    {
+      "id": "ustc_hightech_library",
+      "url": "https://xcb.ustc.edu.cn/info/1011/22500.htm",
+      "type": "official_news_photo",
+      "campuses": ["hightech"],
+      "buildings": ["高新校区图书馆", "图书教育中心"],
+      "views": ["front", "side", "roof", "pond_context"],
+      "geometry_notes": [
+        "Facade is described as curved brick-red perforated aluminium plus ultra-clear coloured-glass curtain wall.",
+        "Building sits beside a landscaped water system and student living area.",
+        "Top skylight and courtyard are visible design cues."
+      ],
+      "use": "Curved panel rhythm, glass-band proportion and lake-side relationship."
+      ,"image_urls": [
+        "https://xcb.ustc.edu.cn/__local/4/DC/A6/EE58A787DB9F6B1CC3F83AFA976_1669CE63_87324.png",
+        "https://xcb.ustc.edu.cn/__local/0/11/AB/7907E6DC65BA1D153B587D5CBBE_5CA11859_743FA.png"
+      ]
+    },
+    {
+      "id": "ustc_hightech_library_profile",
+      "url": "https://lib.ustc.edu.cn/%E6%9C%AC%E9%A6%86%E6%A6%82%E5%86%B5/%E9%AB%98%E6%96%B0%E5%8C%BA%E5%9B%BE%E4%B9%A6%E9%A6%86/",
+      "type": "official_library_page",
+      "campuses": ["hightech"],
+      "buildings": ["高新校区图书馆"],
+      "views": ["interior_program", "floor_count", "capacity"],
+      "use": "Cross-check the 13-floor, 39,000 sqm and courtyard/library program assumptions."
+    },
+    {
+      "id": "ustc_art_center",
+      "url": "https://news.ustc.edu.cn/info/1047/80374.htm",
+      "type": "official_news_photo",
+      "campuses": ["middle"],
+      "buildings": ["艺术教学中心", "中校区学生生活服务中心"],
+      "views": ["front", "interior_program"],
+      "geometry_notes": [
+        "艺术教学中心 occupies the third and fourth floors of the student life service centre.",
+        "Third floor has exhibition, art classrooms, reading and offices. Fourth floor has dance, music, piano and multi-purpose rooms."
+      ],
+      "use": "Interaction labels and facade scale for the middle-campus arts building."
+    },
+    {
+      "id": "ustc_west_academic_exchange",
+      "url": "https://ef.ustc.edu.cn/info/1111/2086.htm",
+      "type": "official_foundation_photo",
+      "campuses": ["west"],
+      "buildings": ["西区学术交流空间"],
+      "views": ["front", "back", "lake_context", "terrace"],
+      "geometry_notes": [
+        "Two-level, approximately 449 sqm lake-edge exchange space with curved glass and roof, terrace and stepped paths."
+      ],
+      "use": "Independent low-rise curved pavilion model and west-campus lakeside interaction marker."
+      ,"image_urls": [
+        "https://ef.ustc.edu.cn/__local/1/E0/DF/D91A59ABA4A8CCD5F2D625AFCB5_F62C17DA_1A13DD.png",
+        "https://ef.ustc.edu.cn/__local/0/3F/F9/F7CD2CC37C3B027C20BBAFFAB5F_BFDD1854_2347CD.png",
+        "https://ef.ustc.edu.cn/__local/0/A3/99/C104C205754A6476AC63060B3A0_E256FC06_1A0AAB.png"
+      ]
+    },
+    {
+      "id": "ustc_youth_class_photo",
+      "url": "https://news.ustc.edu.cn/info/1056/63320.htm",
+      "type": "official_news_story",
+      "campuses": ["east"],
+      "buildings": ["少年班学院"],
+      "views": ["front", "street_context", "tree_context"],
+      "geometry_notes": [
+        "Story describes Tian Shi Road, tall trees and a five-storey small building with the 少年班学院 sign."
+      ],
+      "use": "Entrance sign scale and tree-lined street context for the east-campus NPC event."
+    },
+    {
+      "id": "ustc_old_north_gate_wikimedia",
+      "url": "https://commons.wikimedia.org/wiki/File%3AGate_of_USTC.JPG",
+      "type": "licensed_photo",
+      "license": "Wikimedia Commons page license",
+      "campuses": ["east"],
+      "buildings": ["东区老北门"],
+      "views": ["front", "gate_detail"],
+      "use": "Free-license visual reference for the old north gate proportions and sign placement."
+    },
+    {
+      "id": "ustc_east_aerial_video",
+      "url": "https://www.bilibili.com/video/BV1YA411z7e8/",
+      "type": "official_video_or_official_account_video",
+      "campuses": ["east"],
+      "views": ["aerial", "campus_context", "road_alignment"],
+      "use": "Motion reference for front/back/side context and tree-lined road density."
+    },
+    {
+      "id": "ustc_hightech_flyover_video",
+      "url": "https://www.bilibili.com/video/BV1WX4y1x7c8/",
+      "type": "official_video_or_official_account_video",
+      "campuses": ["hightech"],
+      "views": ["aerial", "front", "back", "campus_context", "lake_context"],
+      "use": "High-tech campus flyover for silhouette and adjacency review."
+    },
+    {
+      "id": "ustc_campus_panorama",
+      "url": "https://news.ustc.edu.cn/info/1055/51921.htm",
+      "type": "official_panorama_story",
+      "campuses": ["east", "middle", "west", "hightech"],
+      "views": ["aerial", "360_panorama", "landmark_context"],
+      "use": "Cross-campus context including Old North Gate, West Lake and Cherry Blossom Avenue."
+    }
+  ]
+}

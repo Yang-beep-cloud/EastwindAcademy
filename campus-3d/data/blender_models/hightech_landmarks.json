@@ -299,7 +299,7 @@
       "label": "高新体育馆",
       "blend": "art/blender/hightech_landmarks/p18006.blend",
       "glb": "assets/blender_campus/hightech_landmarks/p18006.glb",
-      "mesh_objects": 3,
+      "mesh_objects": 4,
       "clone_of": "",
       "reference_status": "Orange curved diamond-lattice roof, blue skylight cells, silver clerestory and red podium interpreted from official map; interior and hidden walls unverified."
     },

@@ -6,7 +6,7 @@
       "label": "高新体育馆",
       "blend": "art/blender/hightech_landmarks/p18006.blend",
       "glb": "assets/blender_campus/hightech_landmarks/p18006.glb",
-      "mesh_objects": 3,
+      "mesh_objects": 4,
       "clone_of": "",
       "reference_status": "Orange curved diamond-lattice roof, blue skylight cells, silver clerestory and red podium interpreted from official map; interior and hidden walls unverified."
     },
@@ -30,13 +30,13 @@
     }
   ],
   "unique_buildings": 3,
-  "all_mesh_objects": 9,
+  "all_mesh_objects": 10,
   "image_textures": 0,
   "generated_sources": {
-    "art/blender/hightech_landmarks/p18006.blend": "e2412e159c75549daab30d2a76ea041693773efb60d99a932892283778fb988a",
-    "art/blender/hightech_landmarks/p17996.blend": "02681d974b7b441a0ac3d31e1f86400ad47bbe4ac873d6b49b17dc43ace845cf",
-    "art/blender/hightech_landmarks/hightech_stadium_stand.blend": "bf7844349198cd21ff5608a335dd613ccb02f8cb58d440643206ca53cf194b87",
-    "art/blender/hightech_landmarks/hightech_landmarks_group.blend": "8905a4bc67676fbe621b16250a0e85e5d4bf5ace4d9dc6f9ba3526b6b6742ab9"
+    "art/blender/hightech_landmarks/p18006.blend": "026523e1691b2f5931d42a51c611985312e8f79df4cbdec9625cb46a75e79d51",
+    "art/blender/hightech_landmarks/p17996.blend": "a0b0d6f4050917c457887c06105625471f3472501ad4c599a4c6b53bdb6de575",
+    "art/blender/hightech_landmarks/hightech_stadium_stand.blend": "1b9c7e53b9e1e477d74a9fae2842f9decaccf609746527ffd30bfcb9ed13d277",
+    "art/blender/hightech_landmarks/hightech_landmarks_group.blend": "1484bfda189d281211756211dd4d4163d88ef18326355302810845838a8d764f"
   },
   "authoring": "data\\blender_models\\hightech_landmarks_authored.json",
   "status": "pending_same_camera_review"
