@@ -7,8 +7,21 @@
       "id": "ustc_virtual_map",
       "url": "https://map.ustc.edu.cn/",
       "type": "official_map",
-      "campuses": ["east", "middle", "west", "north", "south", "hightech"],
-      "views": ["site_plan", "building_footprints", "roads", "water", "vegetation_symbols"],
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "north",
+        "south",
+        "hightech"
+      ],
+      "views": [
+        "site_plan",
+        "building_footprints",
+        "roads",
+        "water",
+        "vegetation_symbols"
+      ],
       "use": "Primary footprint, road, lake and tree-symbol reference. Geometry is traced into editable mesh authoring data.",
       "rights_note": "Official map link used as a reference. No raster map is used as a runtime texture."
     },
@@ -16,26 +29,68 @@
       "id": "ustc_gis_virtual_campus",
       "url": "https://gis.ustc.edu.cn/",
       "type": "official_map",
-      "campuses": ["east", "middle", "west", "north", "south", "hightech"],
-      "views": ["site_plan", "landmark_labels"],
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "north",
+        "south",
+        "hightech"
+      ],
+      "views": [
+        "site_plan",
+        "landmark_labels"
+      ],
       "use": "Cross-check campus names and landmark labels against the reconstructed directory."
     },
     {
       "id": "ustc_teaching_building_plans",
       "url": "https://www.teach.ustc.edu.cn/service/svc-resource/12388.html",
       "type": "official_floor_plan_page",
-      "campuses": ["east", "west", "middle", "hightech"],
-      "buildings": ["第一教学楼", "第二教学楼", "第五教学楼", "第三教学楼", "综合体育馆", "艺术教学中心", "图书教育中心", "师生活动中心", "2号学科楼", "3号学科楼", "信智大楼"],
-      "views": ["floor_plan", "entrance_context", "building_program"],
+      "campuses": [
+        "east",
+        "west",
+        "middle",
+        "hightech"
+      ],
+      "buildings": [
+        "第一教学楼",
+        "第二教学楼",
+        "第五教学楼",
+        "第三教学楼",
+        "综合体育馆",
+        "艺术教学中心",
+        "图书教育中心",
+        "师生活动中心",
+        "2号学科楼",
+        "3号学科楼",
+        "信智大楼"
+      ],
+      "views": [
+        "floor_plan",
+        "entrance_context",
+        "building_program"
+      ],
       "use": "Building-specific level count and function check for independent entrances and interaction labels."
     },
     {
       "id": "ustc_hightech_architecture",
       "url": "https://news.ustc.edu.cn/info/1056/50001.htm",
       "type": "official_news_architecture",
-      "campuses": ["hightech"],
-      "buildings": ["图书教育中心", "高新体育馆"],
-      "views": ["front", "back", "side", "roof", "site_context"],
+      "campuses": [
+        "hightech"
+      ],
+      "buildings": [
+        "图书教育中心",
+        "高新体育馆"
+      ],
+      "views": [
+        "front",
+        "back",
+        "side",
+        "roof",
+        "site_context"
+      ],
       "geometry_notes": [
         "图书教育中心 uses a 塔、院、庭 composition, 13 above-ground storeys and 71.8 m documented height.",
         "Library exterior combines brick-red perforated aluminium panels with glass curtain walls.",
@@ -49,16 +104,26 @@
       "id": "ustc_hightech_library",
       "url": "https://xcb.ustc.edu.cn/info/1011/22500.htm",
       "type": "official_news_photo",
-      "campuses": ["hightech"],
-      "buildings": ["高新校区图书馆", "图书教育中心"],
-      "views": ["front", "side", "roof", "pond_context"],
+      "campuses": [
+        "hightech"
+      ],
+      "buildings": [
+        "高新校区图书馆",
+        "图书教育中心"
+      ],
+      "views": [
+        "front",
+        "side",
+        "roof",
+        "pond_context"
+      ],
       "geometry_notes": [
         "Facade is described as curved brick-red perforated aluminium plus ultra-clear coloured-glass curtain wall.",
         "Building sits beside a landscaped water system and student living area.",
         "Top skylight and courtyard are visible design cues."
       ],
-      "use": "Curved panel rhythm, glass-band proportion and lake-side relationship."
-      ,"image_urls": [
+      "use": "Curved panel rhythm, glass-band proportion and lake-side relationship.",
+      "image_urls": [
         "https://xcb.ustc.edu.cn/__local/4/DC/A6/EE58A787DB9F6B1CC3F83AFA976_1669CE63_87324.png",
         "https://xcb.ustc.edu.cn/__local/0/11/AB/7907E6DC65BA1D153B587D5CBBE_5CA11859_743FA.png"
       ]
@@ -67,18 +132,34 @@
       "id": "ustc_hightech_library_profile",
       "url": "https://lib.ustc.edu.cn/%E6%9C%AC%E9%A6%86%E6%A6%82%E5%86%B5/%E9%AB%98%E6%96%B0%E5%8C%BA%E5%9B%BE%E4%B9%A6%E9%A6%86/",
       "type": "official_library_page",
-      "campuses": ["hightech"],
-      "buildings": ["高新校区图书馆"],
-      "views": ["interior_program", "floor_count", "capacity"],
+      "campuses": [
+        "hightech"
+      ],
+      "buildings": [
+        "高新校区图书馆"
+      ],
+      "views": [
+        "interior_program",
+        "floor_count",
+        "capacity"
+      ],
       "use": "Cross-check the 13-floor, 39,000 sqm and courtyard/library program assumptions."
     },
     {
       "id": "ustc_art_center",
       "url": "https://news.ustc.edu.cn/info/1047/80374.htm",
       "type": "official_news_photo",
-      "campuses": ["middle"],
-      "buildings": ["艺术教学中心", "中校区学生生活服务中心"],
-      "views": ["front", "interior_program"],
+      "campuses": [
+        "middle"
+      ],
+      "buildings": [
+        "艺术教学中心",
+        "中校区学生生活服务中心"
+      ],
+      "views": [
+        "front",
+        "interior_program"
+      ],
       "geometry_notes": [
         "艺术教学中心 occupies the third and fourth floors of the student life service centre.",
         "Third floor has exhibition, art classrooms, reading and offices. Fourth floor has dance, music, piano and multi-purpose rooms."
@@ -89,14 +170,23 @@
       "id": "ustc_west_academic_exchange",
       "url": "https://ef.ustc.edu.cn/info/1111/2086.htm",
       "type": "official_foundation_photo",
-      "campuses": ["west"],
-      "buildings": ["西区学术交流空间"],
-      "views": ["front", "back", "lake_context", "terrace"],
+      "campuses": [
+        "west"
+      ],
+      "buildings": [
+        "西区学术交流空间"
+      ],
+      "views": [
+        "front",
+        "back",
+        "lake_context",
+        "terrace"
+      ],
       "geometry_notes": [
         "Two-level, approximately 449 sqm lake-edge exchange space with curved glass and roof, terrace and stepped paths."
       ],
-      "use": "Independent low-rise curved pavilion model and west-campus lakeside interaction marker."
-      ,"image_urls": [
+      "use": "Independent low-rise curved pavilion model and west-campus lakeside interaction marker.",
+      "image_urls": [
         "https://ef.ustc.edu.cn/__local/1/E0/DF/D91A59ABA4A8CCD5F2D625AFCB5_F62C17DA_1A13DD.png",
         "https://ef.ustc.edu.cn/__local/0/3F/F9/F7CD2CC37C3B027C20BBAFFAB5F_BFDD1854_2347CD.png",
         "https://ef.ustc.edu.cn/__local/0/A3/99/C104C205754A6476AC63060B3A0_E256FC06_1A0AAB.png"
@@ -106,9 +196,17 @@
       "id": "ustc_youth_class_photo",
       "url": "https://news.ustc.edu.cn/info/1056/63320.htm",
       "type": "official_news_story",
-      "campuses": ["east"],
-      "buildings": ["少年班学院"],
-      "views": ["front", "street_context", "tree_context"],
+      "campuses": [
+        "east"
+      ],
+      "buildings": [
+        "少年班学院"
+      ],
+      "views": [
+        "front",
+        "street_context",
+        "tree_context"
+      ],
       "geometry_notes": [
         "Story describes Tian Shi Road, tall trees and a five-storey small building with the 少年班学院 sign."
       ],
@@ -119,34 +217,641 @@
       "url": "https://commons.wikimedia.org/wiki/File%3AGate_of_USTC.JPG",
       "type": "licensed_photo",
       "license": "Wikimedia Commons page license",
-      "campuses": ["east"],
-      "buildings": ["东区老北门"],
-      "views": ["front", "gate_detail"],
+      "campuses": [
+        "east"
+      ],
+      "buildings": [
+        "东区老北门"
+      ],
+      "views": [
+        "front",
+        "gate_detail"
+      ],
       "use": "Free-license visual reference for the old north gate proportions and sign placement."
     },
     {
       "id": "ustc_east_aerial_video",
       "url": "https://www.bilibili.com/video/BV1YA411z7e8/",
       "type": "official_video_or_official_account_video",
-      "campuses": ["east"],
-      "views": ["aerial", "campus_context", "road_alignment"],
+      "campuses": [
+        "east"
+      ],
+      "views": [
+        "aerial",
+        "campus_context",
+        "road_alignment"
+      ],
       "use": "Motion reference for front/back/side context and tree-lined road density."
     },
     {
       "id": "ustc_hightech_flyover_video",
       "url": "https://www.bilibili.com/video/BV1WX4y1x7c8/",
       "type": "official_video_or_official_account_video",
-      "campuses": ["hightech"],
-      "views": ["aerial", "front", "back", "campus_context", "lake_context"],
+      "campuses": [
+        "hightech"
+      ],
+      "views": [
+        "aerial",
+        "front",
+        "back",
+        "campus_context",
+        "lake_context"
+      ],
       "use": "High-tech campus flyover for silhouette and adjacency review."
     },
     {
       "id": "ustc_campus_panorama",
       "url": "https://news.ustc.edu.cn/info/1055/51921.htm",
       "type": "official_panorama_story",
-      "campuses": ["east", "middle", "west", "hightech"],
-      "views": ["aerial", "360_panorama", "landmark_context"],
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "aerial",
+        "360_panorama",
+        "landmark_context"
+      ],
       "use": "Cross-campus context including Old North Gate, West Lake and Cherry Blossom Avenue."
+    },
+    {
+      "id": "douyin_ustc_official_street_interview",
+      "url": "https://jingxuan.douyin.com/m/video/7699104827799817499",
+      "type": "official_douyin_video",
+      "trust_level": "official_account",
+      "account": "中国科学技术大学",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "walking",
+        "entrance_context",
+        "student_scale",
+        "street_level"
+      ],
+      "use": "Official short-video account reference for pedestrian eye height, door scale and street-level campus atmosphere.",
+      "rights_note": "Reference link only. Do not copy or redistribute the video without authorization."
+    },
+    {
+      "id": "douyin_ustc_wutong_avenue",
+      "url": "https://www.douyin.com/video/7706328625348655571",
+      "type": "third_party_douyin_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east"
+      ],
+      "landmarks": [
+        "梧桐大道",
+        "天使路"
+      ],
+      "views": [
+        "street_level",
+        "tree_canopy",
+        "walking",
+        "road_edge"
+      ],
+      "use": "Reference for plane-tree canopy, road-edge planting and pedestrian-height proportions. Verify against the official map before geometry changes."
+    },
+    {
+      "id": "douyin_ustc_winter_campus",
+      "url": "https://www.douyin.com/video/7708954162227372361",
+      "type": "third_party_douyin_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "street_level",
+        "winter_trees",
+        "building_context",
+        "road_surface"
+      ],
+      "use": "Seasonal reference for bare-tree silhouettes, road material and building contrast."
+    },
+    {
+      "id": "douyin_ustc_gate",
+      "url": "https://www.douyin.com/video/7712978939774551222",
+      "type": "third_party_douyin_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east"
+      ],
+      "landmarks": [
+        "东区老北门"
+      ],
+      "views": [
+        "front",
+        "gate_detail",
+        "street_level"
+      ],
+      "use": "Front-gate and sign-placement reference. Use with the Wikimedia gate image and official map."
+    },
+    {
+      "id": "douyin_ustc_campus_walk",
+      "url": "https://www.douyin.com/video/7573382258171040434",
+      "type": "third_party_douyin_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "walking",
+        "tree_species_clues",
+        "tunnel_context",
+        "building_context"
+      ],
+      "use": "Long-form campus visit notes with clues for plane trees, pomegranate trees, campus tunnel and teaching-building context."
+    },
+    {
+      "id": "douyin_ustc_ground_capture",
+      "url": "https://www.douyin.com/video/7695660884844099314",
+      "type": "third_party_douyin_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "street_level",
+        "building_context",
+        "campus_walk"
+      ],
+      "use": "Additional ground-level reference for façade visibility and human scale."
+    },
+    {
+      "id": "bilibili_ustc_full_campus_aerial",
+      "url": "https://www.bilibili.com/video/BV1Bx411X72c/",
+      "type": "third_party_bilibili_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "aerial",
+        "campus_context",
+        "road_alignment"
+      ],
+      "use": "Older aerial reference for historical building massing and road relationships."
+    },
+    {
+      "id": "ustc_hightech_aerial_stock",
+      "url": "https://www.vjshi.com/watch/25201920.html",
+      "type": "paid_stock_video_listing",
+      "trust_level": "commercial_listing",
+      "campuses": [
+        "hightech"
+      ],
+      "views": [
+        "aerial",
+        "front",
+        "back",
+        "roof",
+        "site_context"
+      ],
+      "use": "Potential high-resolution review source for the high-tech campus. Purchase and obtain a license before using any footage or frames in a release build."
+    },
+    {
+      "id": "ustc_4k_aerial_stock_index",
+      "url": "https://www.vjshi.com/watch/6444308.html",
+      "type": "paid_stock_video_index",
+      "trust_level": "commercial_listing",
+      "campuses": [
+        "east",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "aerial",
+        "campus_context",
+        "building_silhouette"
+      ],
+      "use": "Index page that links to separate East Campus and High-Tech aerial listings. License required for any reuse."
+    },
+    {
+      "id": "ustc_official_platform_notice",
+      "url": "https://finance.sina.cn/2026-09-26/detail-initcusx7070778.d.html",
+      "type": "official_platform_notice_reprint",
+      "trust_level": "official_notice_reprint",
+      "views": [
+        "source_verification"
+      ],
+      "use": "Used to distinguish official USTC accounts from third-party Douyin uploads. The school lists its official Douyin, Bilibili, WeChat Channels and Xiaohongshu accounts."
+    },
+    {
+      "id": "ustc_first_teaching_building_page",
+      "url": "https://business.ustc.edu.cn/2010/1214/c28419a526438/page.htm",
+      "type": "official_building_page",
+      "trust_level": "official_school_unit",
+      "campuses": [
+        "east"
+      ],
+      "buildings": [
+        "第一教学楼"
+      ],
+      "views": [
+        "front",
+        "side",
+        "entrance_detail"
+      ],
+      "image_urls": [
+        "https://business.ustc.edu.cn/_upload/article/images/f7/88/d0834a044065b93377375f471c0c/W020101214619880537453.jpg",
+        "https://business.ustc.edu.cn/_upload/article/images/f7/88/d0834a044065b93377375f471c0c/W020101214619880726362.jpg",
+        "https://business.ustc.edu.cn/_upload/article/images/f7/88/d0834a044065b93377375f471c0c/W020101214619880950823.jpg",
+        "https://business.ustc.edu.cn/_upload/article/images/f7/88/d0834a044065b93377375f471c0c/W020101214619881194967.jpg",
+        "https://business.ustc.edu.cn/_upload/article/images/f7/88/d0834a044065b93377375f471c0c/W020101214619884251360.jpg"
+      ],
+      "use": "Direct image references for the First Teaching Building facade, entrance and surrounding scale."
+    },
+    {
+      "id": "bilibili_east_library_second_teaching",
+      "url": "https://www.bilibili.com/video/BV12Q4y1d7QB/",
+      "type": "third_party_bilibili_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east"
+      ],
+      "buildings": [
+        "东区图书馆",
+        "第二教学楼"
+      ],
+      "views": [
+        "walking",
+        "front",
+        "side",
+        "entrance_context",
+        "tree_context"
+      ],
+      "use": "Ground-level 360 camera walk for the East Library and Second Teaching Building. Useful for checking facade scale and hidden-side continuity."
+    },
+    {
+      "id": "middle_comprehensive_gym_repost",
+      "url": "https://www.sohu.com/a/433666504_183286",
+      "type": "official_student_association_repost",
+      "trust_level": "official_student_association_source_reposted",
+      "campuses": [
+        "middle"
+      ],
+      "buildings": [
+        "中校区综合体育中心"
+      ],
+      "views": [
+        "front",
+        "side",
+        "roof",
+        "facade_detail",
+        "interior_program"
+      ],
+      "geometry_notes": [
+        "The report describes a combined swimming, training and comprehensive hall complex.",
+        "The comprehensive hall uses a red ceramic-metal roof, skylights and 188 red tapered aluminium decorative columns.",
+        "The training hall has a grey metal roof with aluminium grilles."
+      ],
+      "image_urls": [
+        "https://p0.itc.cn/q_70/images03/20201123/34342c493c1f4e648e7b76f2c4328ebd.jpeg",
+        "https://p7.itc.cn/q_70/images03/20201123/c0e6d5ca71db4735a313b89b374424dd.jpeg",
+        "https://p0.itc.cn/q_70/images03/20201123/232fe39a31f44892844d8aa19f138ef6.jpeg",
+        "https://p3.itc.cn/q_70/images03/20201123/187598baec1d458d86864e3b3b6e475c.jpeg",
+        "https://p9.itc.cn/q_70/images03/20201123/57a2b2bb1406417f88a5b8e9dcc97d33.jpeg"
+      ],
+      "use": "Reference for a future middle-campus sports model pass. The source is used for geometry clues and material separation, while the official map remains the footprint authority."
+    },
+    {
+      "id": "ustc_middle_gym_official_events",
+      "url": "https://news.ustc.edu.cn/info/1055/96262.htm",
+      "type": "official_news_event_photo",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "middle"
+      ],
+      "buildings": [
+        "中校区综合体育馆"
+      ],
+      "views": [
+        "event_context",
+        "entrance_context",
+        "crowd_scale"
+      ],
+      "use": "Current event use and crowd-scale reference for the middle-campus sports hall."
+    },
+    {
+      "id": "ustc_middle_gym_effect_drawing",
+      "url": "https://zgkdb.ustc.edu.cn/download/926#page=1",
+      "type": "official_newspaper_effect_drawing",
+      "trust_level": "official_school_newspaper",
+      "campuses": [
+        "middle"
+      ],
+      "buildings": [
+        "中校区综合体育中心"
+      ],
+      "views": [
+        "front",
+        "site_context",
+        "road_context",
+        "landscape_context"
+      ],
+      "use": "Official newspaper page with the comprehensive sports centre effect drawing. Use it for massing and landscape adjacency, while completed-building photos take priority for material and facade details."
+    },
+    {
+      "id": "ustc_middle_gym_swim_event",
+      "url": "https://news.ustc.edu.cn/info/1055/83733.htm",
+      "type": "official_news_event_photo",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "middle"
+      ],
+      "buildings": [
+        "中校区综合体育中心游泳馆"
+      ],
+      "views": [
+        "entrance_context",
+        "sports_program",
+        "crowd_scale"
+      ],
+      "use": "Confirms the swimming-hall function and active-use context for the middle-campus sports centre."
+    },
+    {
+      "id": "ustc_official_best_campus_timelapse",
+      "url": "https://news.ustc.edu.cn/info/1014/70694.htm",
+      "type": "official_video_page",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "timelapse",
+        "campus_context",
+        "seasonal_light",
+        "road_alignment"
+      ],
+      "use": "官方延时摄影页面，用于核对道路轴线、楼群轮廓、树冠季节变化和校园整体空间层次。页面只保留链接，不把视频拷贝进运行时资源。",
+      "rights_note": "官方页面参考链接，仅用于研究和建模核对。"
+    },
+    {
+      "id": "ustc_official_cloud_cherry_blossom",
+      "url": "https://news.ustc.edu.cn/info/1014/78768.htm",
+      "type": "official_video_page",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "east",
+        "middle"
+      ],
+      "landmarks": [
+        "樱花大道"
+      ],
+      "views": [
+        "walking",
+        "cherry_canopy",
+        "spring_light",
+        "road_edge"
+      ],
+      "use": "官方云赏樱视频页，用于核对樱花大道的树冠连续性、道路宽度感和春季色彩。",
+      "rights_note": "官方页面参考链接，仅用于研究和建模核对。"
+    },
+    {
+      "id": "ustc_official_summer_photo_set",
+      "url": "https://news.ustc.edu.cn/info/1013/26010.htm",
+      "type": "official_photo_set",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "front",
+        "side",
+        "tree_canopy",
+        "summer_materials"
+      ],
+      "image_urls": [
+        "https://news.ustc.edu.cn/__local/7/D9/C5/1DFB34D08C3A3F4D85CE20262F1_42EE3BEA_33524.jpg",
+        "https://news.ustc.edu.cn/__local/F/EA/C7/B48A3C37D1BE3E12DBD298650C7_26DBF520_3BD25.jpg",
+        "https://news.ustc.edu.cn/__local/0/F8/0C/646550CA4F197468C3776F0E949_AA313D26_31E81.jpg"
+      ],
+      "use": "官方夏季图集，用于正面、侧面、树冠遮荫和材质明度核对。"
+    },
+    {
+      "id": "ustc_official_autumn_photo_set",
+      "url": "https://news.ustc.edu.cn/info/1013/26012.htm",
+      "type": "official_photo_set",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "front",
+        "side",
+        "tree_canopy",
+        "autumn_materials"
+      ],
+      "image_urls": [
+        "https://news.ustc.edu.cn/__local/5/71/DE/DDB0046A73A8A612142997ABB41_5E907317_D331C.jpg"
+      ],
+      "use": "官方秋季图集，用于梧桐树冠、道路落叶层和建筑冷暖色对照。"
+    },
+    {
+      "id": "ustc_official_winter_photo_set",
+      "url": "https://news.ustc.edu.cn/info/1013/26013.htm",
+      "type": "official_photo_set",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "front",
+        "side",
+        "bare_tree_silhouette",
+        "winter_light"
+      ],
+      "image_urls": [
+        "https://news.ustc.edu.cn/__local/3/52/0F/AC260EA387B3BEA2512DBB0E254_ACC412D4_17A80.jpg",
+        "https://news.ustc.edu.cn/__local/A/83/51/D326145F58613D553983344AFEC_71B9A38E_F826F.jpg"
+      ],
+      "use": "官方冬季图集，用于落叶树轮廓、建筑边缘、道路反差和灯光环境核对。"
+    },
+    {
+      "id": "ustc_official_landmark_photo_set",
+      "url": "https://news.ustc.edu.cn/info/1013/26120.htm",
+      "type": "official_landmark_photo_set",
+      "trust_level": "official_school_news",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "gate_front",
+        "landmark_front",
+        "entrance_detail",
+        "campus_context"
+      ],
+      "image_urls": [
+        "https://news.ustc.edu.cn/__local/5/10/78/AE134EBA9430D234E3D9F72C101_F4FDBCEA_7E6E61.jpg",
+        "https://news.ustc.edu.cn/__local/3/1A/F9/35A90C2B8E36490277A7CC1D256_19648A5E_249F8.jpg",
+        "https://news.ustc.edu.cn/__local/7/EB/8E/2B9B129D7AADAA2F56DE5490E15_BD34DCBD_9149.jpg",
+        "https://news.ustc.edu.cn/__local/4/04/81/106AF9073F82BB20EB8C318EC3F_3F2DBB41_117FC.jpg",
+        "https://news.ustc.edu.cn/__local/8/43/F1/3CA3A9D3FC4DEFBF94844E2AC33_335C5BB0_BC8A5.jpg"
+      ],
+      "use": "官方地标建筑图集，用于校门、入口构图、地标立面和人尺度核对。"
+    },
+    {
+      "id": "ustc_official_360_panorama_archive",
+      "url": "https://vr.shouxi360.com/c/pNiHHxiHjPg.html",
+      "type": "official_panorama_archive",
+      "trust_level": "official_school_news_linked_archive",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "360_panorama",
+        "walking",
+        "front",
+        "back",
+        "road_alignment",
+        "lake_context"
+      ],
+      "use": "学校新闻页面链接的全景档案，适合按全景点位复核建筑背面、道路衔接、湖岸和地标之间的空间关系。运行时不嵌入第三方全景资源。",
+      "rights_note": "全景站点作为参考链接使用，任何媒体复用需遵守页面许可。"
+    },
+    {
+      "id": "bilibili_ustc_2018_campus_aerial",
+      "url": "https://www.bilibili.com/video/BV1yb411G7ri/",
+      "type": "third_party_bilibili_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "aerial",
+        "campus_context",
+        "road_alignment",
+        "historical_massing"
+      ],
+      "use": "2018年东、中、西区航拍，用于历史体量、道路关系和成片树冠密度的交叉核对。"
+    },
+    {
+      "id": "bilibili_ustc_hightech_official_vlog",
+      "url": "https://www.bilibili.com/video/BV1fD4y1B7h7/",
+      "type": "official_bilibili_video",
+      "trust_level": "official_school_account",
+      "account": "中国科学技术大学",
+      "campuses": [
+        "hightech"
+      ],
+      "views": [
+        "walking",
+        "front",
+        "entrance_context",
+        "student_scale",
+        "campus_routine"
+      ],
+      "use": "官方B站高新校区第一视角Vlog，补充高新校区入口、步行高度和建筑近景。",
+      "rights_note": "官方账号视频仅作参考链接，发行版不复制视频画面。"
+    },
+    {
+      "id": "bilibili_ustc_west_library_mc_reference",
+      "url": "https://www.bilibili.com/video/BV14T4111723/",
+      "type": "official_account_reference_video",
+      "trust_level": "official_ustc_graduate_account",
+      "account": "中国科学技术大学研究生招生",
+      "campuses": [
+        "west"
+      ],
+      "buildings": [
+        "西区图书馆"
+      ],
+      "views": [
+        "front",
+        "side",
+        "low_poly_reference",
+        "building_mass"
+      ],
+      "use": "官方研究生院账号转发的西区图书馆还原视频，用于补充体块拆分和低多边形建模检查。原视频链接由页面明确给出，实际建筑几何仍以地图和实拍为准。"
+    },
+    {
+      "id": "bilibili_ustc_east_campus_spring_walk",
+      "url": "https://www.bilibili.com/video/BV1r34y1x7zV/",
+      "type": "third_party_bilibili_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east"
+      ],
+      "views": [
+        "walking",
+        "tree_canopy",
+        "road_edge",
+        "building_context"
+      ],
+      "use": "东区春季步行视频，用于树冠高度、行人视点和道路边缘连续性的交叉核对。"
+    },
+    {
+      "id": "bilibili_ustc_east_library_walk",
+      "url": "https://www.bilibili.com/video/BV1af4y1X7eD/",
+      "type": "third_party_bilibili_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east"
+      ],
+      "buildings": [
+        "东区图书馆"
+      ],
+      "views": [
+        "interior_scale",
+        "entrance_context",
+        "student_density",
+        "daytime_usage"
+      ],
+      "use": "东区图书馆中午时段实拍，用于室内入口尺度、学习场景和人流时段设定。"
+    },
+    {
+      "id": "bilibili_ustc_east_library_second_teaching_go2",
+      "url": "https://www.bilibili.com/video/BV12Q4y1d7QB/",
+      "type": "third_party_bilibili_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east"
+      ],
+      "buildings": [
+        "东区图书馆",
+        "第二教学楼"
+      ],
+      "views": [
+        "360_walk",
+        "front",
+        "side",
+        "entrance_context",
+        "hidden_side_continuity"
+      ],
+      "use": "Insta360 GO2连续步行镜头，用于正背面连续性、入口高度和楼间距复核。"
     }
   ]
 }
