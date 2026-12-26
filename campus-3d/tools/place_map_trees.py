@@ -113,7 +113,12 @@ def populate(c,doc,auth,g,boundary,terrain,shells):
             # The official sheets show clustered crowns in groves. Keep the
             # source detector's suppression as the main guard and allow close
             # trunks so the runtime density does not thin the planted beds.
-            duplicate_radius=1.55 if exact else 1.30
+            # The detector already returns one stem per visible crown.  The
+            # previous large suppression radius moved or dropped trees in
+            # dense groves, which made the runtime planting drift from the
+            # official map.  Keep only a small same-stem guard and preserve
+            # separate trunks even when their canopies touch.
+            duplicate_radius=.48
             if any((a-x)**2+(b-y)**2<duplicate_radius**2 for j in range(bx-1,bx+2) for k in range(by-1,by+2) for a,b in bins.get((j,k),())):continue
             best=(round(x,4),round(y,4),round(height,3))
             break
