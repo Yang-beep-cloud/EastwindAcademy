@@ -1,9 +1,6 @@
 {
-  "building_registry": "res://scenes/individual_generation_20261103/building_registry.json",
-  "generation": "individual_20261103",
   "regions": {
     "east": {
-      "building_source": "res://data/reconstruction/individual_rebuild/east.json",
       "buildings": 95,
       "footprints": [
         [
@@ -2627,8 +2624,8 @@
       "parts": 142,
       "reused_buildings": 30,
       "roads": 21,
-      "runtime_scene": "res://scenes/individual_generation_20261103/runtime/east.scn",
-      "scene": "res://scenes/individual_generation_20261103/editable/east.tscn",
+      "runtime_scene": "res://scenes/runtime_campuses/east.scn",
+      "scene": "res://scenes/native_campuses/east.tscn",
       "tree_models": 48,
       "trees": 230,
       "unique_models": 65,
@@ -2810,7 +2807,6 @@
       ]
     },
     "hightech": {
-      "building_source": "res://data/reconstruction/individual_rebuild/hightech.json",
       "buildings": 20,
       "footprints": [
         [
@@ -4092,8 +4088,8 @@
       "parts": 53,
       "reused_buildings": 3,
       "roads": 13,
-      "runtime_scene": "res://scenes/individual_generation_20261103/runtime/hightech.scn",
-      "scene": "res://scenes/individual_generation_20261103/editable/hightech.tscn",
+      "runtime_scene": "res://scenes/runtime_campuses/hightech.scn",
+      "scene": "res://scenes/native_campuses/hightech.tscn",
       "tree_models": 21,
       "trees": 103,
       "unique_models": 17,
@@ -4231,61 +4227,60 @@
       ]
     },
     "middle": {
-      "building_source": "res://data/reconstruction/individual_rebuild/middle.json",
       "buildings": 14,
       "footprints": [
         [
           [
-            1692.0,
-            1006.0
+            1148.67175292969,
+            2507.49853515625
           ],
           [
-            1752.0,
-            910.0
+            1208.67175292969,
+            2411.49853515625
           ],
           [
-            2304.0,
-            1054.0
+            1760.67175292969,
+            2555.49853515625
           ],
           [
-            2244.0,
-            1182.0
+            1700.67175292969,
+            2683.49853515625
           ]
         ],
         [
           [
-            1510.0,
-            1176.0
+            966.671752929688,
+            2677.49853515625
           ],
           [
-            1638.0,
-            940.0
+            1094.67175292969,
+            2441.49853515625
           ],
           [
-            1746.0,
-            976.0
+            1202.67175292969,
+            2477.49853515625
           ],
           [
-            1624.0,
-            1212.0
+            1080.67175292969,
+            2713.49853515625
           ]
         ],
         [
           [
-            1152.0,
-            1036.0
+            608.671752929688,
+            2537.49853515625
           ],
           [
-            1206.0,
-            952.0
+            662.671752929688,
+            2453.49853515625
           ],
           [
-            1492.0,
-            1018.0
+            948.671752929688,
+            2519.49853515625
           ],
           [
-            1436.0,
-            1146.0
+            892.671752929688,
+            2647.49853515625
           ]
         ],
         [
@@ -4326,226 +4321,226 @@
         ],
         [
           [
-            2650.0,
-            1364.0
+            1903.2880859375,
+            2489.638671875
           ],
           [
-            2740.0,
-            1230.0
+            1993.2880859375,
+            2355.638671875
           ],
           [
-            3214.0,
-            1364.0
+            2467.2880859375,
+            2489.638671875
           ],
           [
-            3128.0,
-            1510.0
+            2381.2880859375,
+            2635.638671875
           ]
         ],
         [
           [
-            3044.0,
-            1462.0
+            2297.2880859375,
+            2587.638671875
           ],
           [
-            3098.0,
-            1388.0
+            2351.2880859375,
+            2513.638671875
           ],
           [
-            3220.0,
-            1424.0
+            2473.2880859375,
+            2549.638671875
           ],
           [
-            3172.0,
-            1510.0
+            2425.2880859375,
+            2635.638671875
           ]
         ],
         [
           [
-            3354.0,
-            1552.0
+            2718.0,
+            2448.0
           ],
           [
-            3444.0,
-            1418.0
+            2808.0,
+            2314.0
           ],
           [
-            3918.0,
-            1552.0
+            3282.0,
+            2448.0
           ],
           [
-            3832.0,
-            1698.0
+            3196.0,
+            2594.0
           ]
         ],
         [
           [
-            3748.0,
-            1650.0
+            3112.0,
+            2546.0
           ],
           [
-            3802.0,
-            1576.0
+            3166.0,
+            2472.0
           ],
           [
-            3924.0,
-            1612.0
+            3288.0,
+            2508.0
           ],
           [
-            3876.0,
-            1698.0
+            3240.0,
+            2594.0
           ]
         ],
         [
           [
-            4062.0,
-            1782.0
+            3550.0,
+            2462.0
           ],
           [
-            4152.0,
-            1648.0
+            3640.0,
+            2328.0
           ],
           [
-            4626.0,
-            1782.0
+            4114.0,
+            2462.0
           ],
           [
-            4540.0,
-            1928.0
+            4028.0,
+            2608.0
           ]
         ],
         [
           [
-            4456.0,
-            1880.0
+            3944.0,
+            2560.0
           ],
           [
-            4510.0,
-            1806.0
+            3998.0,
+            2486.0
           ],
           [
-            4632.0,
-            1842.0
+            4120.0,
+            2522.0
           ],
           [
-            4584.0,
-            1928.0
+            4072.0,
+            2608.0
           ]
         ],
         [
           [
-            3584.0,
-            1206.0
+            2846.87963867188,
+            2051.04956054688
           ],
           [
-            3662.0,
-            1092.0
+            2924.87963867188,
+            1937.04956054688
           ],
           [
-            4086.0,
-            1206.0
+            3348.87963867188,
+            2051.04956054688
           ],
           [
-            4008.0,
-            1334.0
+            3270.87963867188,
+            2179.04956054688
           ]
         ],
         [
           [
-            4342.0,
-            1418.0
+            3572.0,
+            1802.0
           ],
           [
-            4420.0,
-            1304.0
+            3650.0,
+            1688.0
           ],
           [
-            4844.0,
-            1418.0
+            4074.0,
+            1802.0
           ],
           [
-            4766.0,
-            1546.0
+            3996.0,
+            1930.0
           ]
         ],
         [
           [
-            4554.0,
-            1080.0
+            3692.58178710938,
+            1650.24890136719
           ],
           [
-            4626.0,
-            964.0
+            3764.58178710938,
+            1534.24890136719
           ],
           [
-            5002.0,
-            1074.0
+            4140.58203125,
+            1644.24890136719
           ],
           [
-            4930.0,
-            1200.0
+            4068.58178710938,
+            1770.24890136719
           ]
         ],
         [
           [
-            1218.0,
-            1510.0
+            622.936828613281,
+            3165.23388671875
           ],
           [
-            1298.0,
-            1400.0
+            702.936828613281,
+            3055.23388671875
           ],
           [
-            1570.0,
-            1492.0
+            974.936828613281,
+            3147.23388671875
           ],
           [
-            1492.0,
-            1612.0
+            896.936828613281,
+            3267.23388671875
           ]
         ],
         [
           [
-            1498.0,
-            1606.0
+            902.936828613281,
+            3261.23388671875
           ],
           [
-            1576.0,
-            1492.0
+            980.936828613281,
+            3147.23388671875
           ],
           [
-            1832.0,
-            1436.0
+            1236.93676757813,
+            3091.23388671875
           ],
           [
-            1910.0,
-            1504.0
+            1314.93676757813,
+            3159.23388671875
           ],
           [
-            1740.0,
-            1576.0
+            1144.93676757813,
+            3231.23388671875
           ],
           [
-            1618.0,
-            1656.0
+            1022.93682861328,
+            3311.23388671875
           ]
         ],
         [
           [
-            1268.0,
-            1394.0
+            672.936828613281,
+            3049.23388671875
           ],
           [
-            1340.0,
-            1280.0
+            744.936828613281,
+            2935.23388671875
           ],
           [
-            1450.0,
-            1316.0
+            854.936828613281,
+            2971.23388671875
           ],
           [
-            1394.0,
-            1450.0
+            798.936828613281,
+            3105.23388671875
           ]
         ],
         [
@@ -4640,16 +4635,15 @@
       "lakes": 0,
       "parts": 21,
       "reused_buildings": 3,
-      "roads": 9,
-      "runtime_scene": "res://scenes/individual_generation_20261103/runtime/middle.scn",
-      "scene": "res://scenes/individual_generation_20261103/editable/middle.tscn",
+      "roads": 51,
+      "runtime_scene": "res://scenes/runtime_campuses/middle.scn",
+      "scene": "res://scenes/native_campuses/middle.tscn",
       "tree_models": 9,
-      "trees": 275,
+      "trees": 259,
       "unique_models": 11,
       "water": []
     },
     "north": {
-      "building_source": "res://data/reconstruction/individual_rebuild/north.json",
       "buildings": 25,
       "footprints": [
         [
@@ -5287,15 +5281,14 @@
       "parts": 35,
       "reused_buildings": 8,
       "roads": 7,
-      "runtime_scene": "res://scenes/individual_generation_20261103/runtime/north.scn",
-      "scene": "res://scenes/individual_generation_20261103/editable/north.tscn",
+      "runtime_scene": "res://scenes/runtime_campuses/north.scn",
+      "scene": "res://scenes/native_campuses/north.tscn",
       "tree_models": 16,
       "trees": 78,
       "unique_models": 17,
       "water": []
     },
     "south": {
-      "building_source": "res://data/reconstruction/individual_rebuild/south.json",
       "buildings": 28,
       "footprints": [
         [
@@ -6025,15 +6018,14 @@
       "parts": 39,
       "reused_buildings": 6,
       "roads": 8,
-      "runtime_scene": "res://scenes/individual_generation_20261103/runtime/south.scn",
-      "scene": "res://scenes/individual_generation_20261103/editable/south.tscn",
+      "runtime_scene": "res://scenes/runtime_campuses/south.scn",
+      "scene": "res://scenes/native_campuses/south.tscn",
       "tree_models": 9,
       "trees": 53,
       "unique_models": 22,
       "water": []
     },
     "west": {
-      "building_source": "res://data/reconstruction/individual_rebuild/west.json",
       "buildings": 36,
       "footprints": [
         [
@@ -7323,8 +7315,8 @@
       "parts": 69,
       "reused_buildings": 5,
       "roads": 9,
-      "runtime_scene": "res://scenes/individual_generation_20261103/runtime/west.scn",
-      "scene": "res://scenes/individual_generation_20261103/editable/west.tscn",
+      "runtime_scene": "res://scenes/runtime_campuses/west.scn",
+      "scene": "res://scenes/native_campuses/west.tscn",
       "tree_models": 16,
       "trees": 78,
       "unique_models": 31,
@@ -7424,6 +7416,6 @@
       ]
     }
   },
-  "schema_version": 4,
-  "status": "complete_source_batch_NOT_visual_acceptance"
+  "schema_version": 3,
+  "status": "individual_reference_trace_NOT_site_survey"
 }

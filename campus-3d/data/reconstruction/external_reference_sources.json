@@ -1084,6 +1084,43 @@
         "pedestrian_scale"
       ],
       "use": "新华社报道转载的东区樱花大道无人机和入口照片，用于树冠密度、入口宽度和行人尺度复核。"
+    },
+    {
+      "id": "openstreetmap_ustc_middle_campus_gps",
+      "url": "https://www.openstreetmap.org/way/298734692",
+      "type": "open_data_gps_geometry",
+      "trust_level": "community_mapped_open_data",
+      "campuses": [
+        "middle"
+      ],
+      "views": [
+        "gps_roads",
+        "building_footprints",
+        "pedestrian_paths",
+        "campus_boundary"
+      ],
+      "use": "Top-down GPS geometry for Middle Campus road correction, dormitory spacing and Taoli Yuan access loop. Used as an editable alignment layer, not as a runtime map texture.",
+      "rights_note": "OpenStreetMap data is used under the OpenStreetMap license. Attribution remains in project documentation."
+    },
+    {
+      "id": "ustc_taoli_yuan_official_food_guide",
+      "url": "https://zsb.ustc.edu.cn/sjms/list.htm",
+      "type": "official_ustc_admissions_page",
+      "trust_level": "official_ustc_page",
+      "campuses": [
+        "middle"
+      ],
+      "landmarks": [
+        "桃李苑餐厅"
+      ],
+      "views": [
+        "campus_function",
+        "relative_location"
+      ],
+      "geometry_notes": [
+        "页面说明桃李苑餐厅位于中区宿舍楼群西侧。"
+      ],
+      "use": "Semantic anchor for the GPS correction of the Taoli Yuan dining hall and adjacent service paths."
     }
   ]
 }
