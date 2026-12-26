@@ -33,10 +33,10 @@
   "all_mesh_objects": 10,
   "image_textures": 0,
   "generated_sources": {
-    "art/blender/hightech_landmarks/p18006.blend": "026523e1691b2f5931d42a51c611985312e8f79df4cbdec9625cb46a75e79d51",
-    "art/blender/hightech_landmarks/p17996.blend": "a0b0d6f4050917c457887c06105625471f3472501ad4c599a4c6b53bdb6de575",
-    "art/blender/hightech_landmarks/hightech_stadium_stand.blend": "1b9c7e53b9e1e477d74a9fae2842f9decaccf609746527ffd30bfcb9ed13d277",
-    "art/blender/hightech_landmarks/hightech_landmarks_group.blend": "1484bfda189d281211756211dd4d4163d88ef18326355302810845838a8d764f"
+    "art/blender/hightech_landmarks/p18006.blend": "46b10077f9d787e17b5627613c602c67c3e283efa2b4dde65c5a602ff9746a6a",
+    "art/blender/hightech_landmarks/p17996.blend": "2f5e82bfc55db7d2d5d2daac98f6259233b41bc3efd75df22ac319e8bd4d92a9",
+    "art/blender/hightech_landmarks/hightech_stadium_stand.blend": "34fe6642116d86f1f5f6fb29a673182ad4708cd5694429c7d20db2e232d33fec",
+    "art/blender/hightech_landmarks/hightech_landmarks_group.blend": "4364850f60e1e983e055df0524c459d597a293aa8f8a1bc62ff82c7ea163a740"
   },
   "authoring": "data\\blender_models\\hightech_landmarks_authored.json",
   "status": "pending_same_camera_review"

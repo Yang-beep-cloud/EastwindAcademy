@@ -157,7 +157,7 @@ def library(col, parts):
                     if floor == 2 and i % 2 == 0:
                         screen_base = edge_mid + outward*.34 + Vector((0,0,.2))
                         screen_top = screen_base + Vector((0,0,h-.4))
-                        beam(screens,screen_base,screen_top,.12,"brick_dark")
+                        beam(screens,screen_base,screen_top,.18,"brick")
                         # A small alternating return gives the screen a
                         # shallow curved rhythm without changing the footprint.
                         if i % 4 == 0:
