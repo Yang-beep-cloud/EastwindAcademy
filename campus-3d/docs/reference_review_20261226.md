@@ -4,7 +4,7 @@
 
 ## 本轮新增资料
 
-工程清单 `data/reconstruction/external_reference_sources.json` 已登记 49 个来源，其中包含 26 个可直接打开的原图地址。运行时不会嵌入这些外部媒体，模型仍然使用项目内的原生 Blender 和 Godot 几何。
+工程清单 `data/reconstruction/external_reference_sources.json` 已登记 55 个来源，其中包含 26 个可直接打开的原图地址。运行时不会嵌入这些外部媒体，模型仍然使用项目内的原生 Blender 和 Godot 几何。
 
 | 资料类型 | 主要覆盖 | 使用方式 |
 | --- | --- | --- |
