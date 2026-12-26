@@ -852,6 +852,67 @@
         "hidden_side_continuity"
       ],
       "use": "Insta360 GO2连续步行镜头，用于正背面连续性、入口高度和楼间距复核。"
+    },
+    {
+      "id": "bilibili_ustc_orientation_first_person",
+      "url": "https://www.bilibili.com/video/BV1qp4y1P7hf/",
+      "type": "official_bilibili_video",
+      "trust_level": "official_school_account",
+      "account": "中国科学技术大学",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "hightech"
+      ],
+      "views": [
+        "first_person",
+        "entrance_context",
+        "dorm_context",
+        "student_scale"
+      ],
+      "use": "官方B站开学报到第一视角，补充入口动线、宿舍区近景、人尺度和人流场景。",
+      "rights_note": "官方账号视频仅作参考链接，发行版不复制视频画面。"
+    },
+    {
+      "id": "bilibili_ustc_east_metro_context",
+      "url": "https://www.bilibili.com/video/BV1TG4y1E7iU/",
+      "type": "official_bilibili_video",
+      "trust_level": "official_school_account",
+      "account": "中国科学技术大学",
+      "campuses": [
+        "east"
+      ],
+      "landmarks": [
+        "东区地铁站"
+      ],
+      "views": [
+        "campus_boundary",
+        "street_context",
+        "transit_context",
+        "entrance_context"
+      ],
+      "use": "官方B站东区地铁站视频，补充东区东北角与黄山路、宿松路的外部边界和公共交通语境。"
+    },
+    {
+      "id": "douyin_ustc_long_campus_visit_2025",
+      "url": "https://www.douyin.com/video/7573382258171040434",
+      "type": "third_party_douyin_video",
+      "trust_level": "user_generated",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "long_walk",
+        "wutong_trees",
+        "pomegranate_trees",
+        "tunnel",
+        "teaching_building",
+        "sports_facilities"
+      ],
+      "use": "较长的校园连续走拍，补充梧桐树、石榴树、隧道、教学楼、游泳馆和篮球场等线索。所有树种与建筑位置仍以官方地图和实测资料为准。"
     }
   ]
 }
