@@ -956,6 +956,44 @@
       ],
       "use": "官方抖音科技周采访，补充校园活动、人流组织、志愿者站位和可交互科研场景线索。",
       "rights_note": "官方账号视频仅作参考链接，发行版不复制视频画面。"
+    },
+    {
+      "id": "youku_ustc_image_promo_2014",
+      "url": "http://v.youku.com/v_show/id_XNjYxNDY1OTQ4.html",
+      "type": "official_promotional_video",
+      "trust_level": "official_school_news_linked_video",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "campus_context",
+        "landmark_sequence",
+        "road_alignment",
+        "seasonal_reference"
+      ],
+      "use": "中国科大新闻网2014年官方微博回顾中列出的《科大映像》中文版优酷链接，用于历史校园风貌和地标顺序交叉核对。来源页为 https://news.ustc.edu.cn/info/1055/56780.htm 。",
+      "rights_note": "仅保留官方新闻页提供的外部视频链接，不下载或嵌入视频。"
+    },
+    {
+      "id": "youku_ustc_campus_mv_2014",
+      "url": "http://v.youku.com/v_show/id_XNzM2ODk1NDEy.html",
+      "type": "official_campus_mv",
+      "trust_level": "official_school_news_linked_video",
+      "campuses": [
+        "east",
+        "middle",
+        "west"
+      ],
+      "views": [
+        "campus_life",
+        "student_scale",
+        "roadside_landscape",
+        "building_context"
+      ],
+      "use": "中国科大新闻网2014年官方微博回顾中列出的《我在科大的日子》优酷链接，用于校园生活、人尺度和道路景观氛围交叉核对。来源页为 https://news.ustc.edu.cn/info/1055/56780.htm 。",
+      "rights_note": "仅保留官方新闻页提供的外部视频链接，不下载或嵌入视频。"
     }
   ]
 }
