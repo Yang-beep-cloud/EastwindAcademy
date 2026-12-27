@@ -142,7 +142,8 @@ static func gate_rotation(position_raw: Array, boundary: Array) -> float:
 
 
 static func region_data(id: String) -> Dictionary:
-	var inventory=read("res://data/reconstruction/campus_inventory.json")
+	var live_inventory_path := "res://data/reconstruction/campus_inventory_live_20261226.json"
+	var inventory=read(live_inventory_path if FileAccess.file_exists(live_inventory_path) else "res://data/reconstruction/campus_inventory.json")
 	var region: Dictionary={}
 	for r in inventory.regions:
 		if r.id==id: region=r; break

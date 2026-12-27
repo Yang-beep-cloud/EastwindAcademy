@@ -1121,6 +1121,60 @@
         "页面说明桃李苑餐厅位于中区宿舍楼群西侧。"
       ],
       "use": "Semantic anchor for the GPS correction of the Taoli Yuan dining hall and adjacent service paths."
+    },
+    {
+      "id": "ustc_gis_live_layers",
+      "url": "https://gis.ustc.edu.cn/",
+      "type": "official_gis",
+      "campuses": [
+        "east",
+        "middle",
+        "west",
+        "north",
+        "south",
+        "hightech"
+      ],
+      "views": [
+        "building_layers",
+        "campus_labels",
+        "shuttle_markers"
+      ],
+      "use": "Live GIS layer and campus-name cross-check for the six-campus inventory.",
+      "rights_note": "Used as a public reference link. No GIS raster or third-party media is packaged into the game."
+    },
+    {
+      "id": "ustc_live_poi_categories",
+      "url": "https://map.ustc.edu.cn/japi/get_poi_by_sort_xq?sortcode=010013",
+      "type": "official_api",
+      "campuses": [
+        "east",
+        "west",
+        "north",
+        "south"
+      ],
+      "views": [
+        "shuttle_stops",
+        "poi_labels",
+        "source_coordinates"
+      ],
+      "use": "Live official POI category endpoint. The 2026-12-26 snapshot drives station identity, source coordinates and timetable-photo fields.",
+      "rights_note": "Public metadata is stored as a project snapshot with provenance. It is not presented as a survey of building footprints."
+    },
+    {
+      "id": "ustc_shuttle_album_endpoint",
+      "url": "https://map.ustc.edu.cn/album?t={timestamp} action=getalbum id={poi_id}",
+      "type": "official_album_api",
+      "campuses": [
+        "east",
+        "west",
+        "north",
+        "south"
+      ],
+      "views": [
+        "shuttle_timetable_photo"
+      ],
+      "use": "Official album endpoint discovered from the public map UI. The blue timetable board is reconstructed as editable geometry rather than shipped as a photo texture.",
+      "rights_note": "Only URL, filename and modelling notes are stored in the project. Runtime contains no source photograph."
     }
   ]
 }

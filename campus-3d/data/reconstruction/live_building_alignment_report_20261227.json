@@ -1,0 +1,133 @@
+{
+  "generated_at_utc": "2026-12-27T00:40:00Z",
+  "source": "https://map.ustc.edu.cn/japi/get_poi_by_sort_xq?sortcode={code}",
+  "notice": "POI points validate identity and vicinity. They are not surveyed building footprints. Geometry remains independently traced from official oblique tiles.",
+  "regions": {
+    "east": {
+      "official_poi_count": 247,
+      "independent_model_count": 95,
+      "matched_model_count": 60,
+      "manual_review_candidates": [],
+      "median_distance_overview": 17.27,
+      "max_distance_overview": 54.38,
+      "unmatched_model_ids": [
+        "east_visual_west_lab",
+        "east_kindergarten_wing",
+        "east_kindergarten_wing_b",
+        "east_sports_annex"
+      ]
+    },
+    "west": {
+      "official_poi_count": 147,
+      "independent_model_count": 36,
+      "matched_model_count": 6,
+      "manual_review_candidates": [],
+      "median_distance_overview": 34.23,
+      "max_distance_overview": 61.2,
+      "unmatched_model_ids": [
+        "west_north_tower",
+        "west_north_square",
+        "west_red_north",
+        "west_white_north01",
+        "west_white_north02",
+        "west_south_ring_wing",
+        "west_mid_lab01",
+        "west_mid_lab02",
+        "west_west_small",
+        "west_lake_south01",
+        "west_lake_south02",
+        "west_lake_eastlab",
+        "west_southeast_lab",
+        "west_south_red01",
+        "west_south_red02",
+        "west_dorm_type_a",
+        "west_dorm_type_b",
+        "west_octagonal_hall",
+        "west_blue_hall",
+        "west_west_warehouse",
+        "west_north_east_hall",
+        "west_southwest_small",
+        "west_lakeside_small",
+        "west_south_gate_office",
+        "west_south_dining"
+      ]
+    },
+    "middle": {
+      "official_poi_count": 32,
+      "independent_model_count": 14,
+      "matched_model_count": 4,
+      "manual_review_candidates": [],
+      "median_distance_overview": 34.64,
+      "max_distance_overview": 60.83,
+      "unmatched_model_ids": [
+        "middle_north_hall",
+        "middle_red_slab_01",
+        "middle_red_slab_04",
+        "middle_red_slab_06",
+        "middle_white_court",
+        "middle_south_office",
+        "middle_east_pavilion"
+      ]
+    },
+    "north": {
+      "official_poi_count": 27,
+      "independent_model_count": 25,
+      "matched_model_count": 2,
+      "manual_review_candidates": [],
+      "median_distance_overview": 34.43,
+      "max_distance_overview": 46.48,
+      "unmatched_model_ids": [
+        "north_front_brick",
+        "north_center_twin",
+        "north_north_slab",
+        "north_cream_slab",
+        "north_east_tower",
+        "north_east_tower03",
+        "north_east_white",
+        "north_southeast_small",
+        "north_west_small01",
+        "north_west_small02",
+        "north_west_small03",
+        "north_service01",
+        "north_west_warehouse",
+        "north_inner_lowhall",
+        "north_blue_hall"
+      ]
+    },
+    "south": {
+      "official_poi_count": 74,
+      "independent_model_count": 28,
+      "matched_model_count": 8,
+      "manual_review_candidates": [],
+      "median_distance_overview": 22.68,
+      "max_distance_overview": 36.32,
+      "unmatched_model_ids": [
+        "south_north_slab",
+        "south_west_slab",
+        "south_west_facility",
+        "south_southwest_l",
+        "south_northeast_hall",
+        "south_northeast_slab",
+        "south_northeast_slab02",
+        "south_east_lab",
+        "south_east_slab",
+        "south_east_court",
+        "south_east_white_l",
+        "south_central_hall_wing",
+        "south_stadium_stand",
+        "south_west_central_small"
+      ]
+    },
+    "hightech": {
+      "official_poi_count": 41,
+      "independent_model_count": 20,
+      "matched_model_count": 16,
+      "manual_review_candidates": [],
+      "median_distance_overview": 24.98,
+      "max_distance_overview": 67.02,
+      "unmatched_model_ids": [
+        "hightech_stadium_stand"
+      ]
+    }
+  }
+}

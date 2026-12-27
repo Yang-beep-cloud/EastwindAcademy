@@ -1,0 +1,50 @@
+{
+  "generated_at_utc": "2026-12-27T00:42:00Z",
+  "source": "https://map.ustc.edu.cn/",
+  "changes": [
+    {
+      "id": "p17995",
+      "delta_overview": [
+        -44.69,
+        -70.42
+      ],
+      "target_overview": [
+        654.31,
+        272.73
+      ]
+    },
+    {
+      "id": "p17993",
+      "delta_overview": [
+        -159.53,
+        -47.93
+      ],
+      "target_overview": [
+        722.89,
+        327.65
+      ]
+    },
+    {
+      "id": "p18003",
+      "delta_overview": [
+        -0.2,
+        -77.3
+      ],
+      "target_overview": [
+        204.94,
+        192.77
+      ]
+    },
+    {
+      "id": "p18001",
+      "delta_overview": [
+        6.78,
+        -73.49
+      ],
+      "target_overview": [
+        125.78,
+        284.01
+      ]
+    }
+  ]
+}

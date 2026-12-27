@@ -62,7 +62,10 @@ var last_progress = Vector2.ZERO
 var progress_timer = 0.0
 
 func _ready() -> void:
-	inventory = _read("res://data/reconstruction/campus_inventory.json")
+	# Prefer the latest official POI snapshot when it is present. The legacy file
+	# remains as a deterministic fallback for older exports.
+	var live_inventory_path := "res://data/reconstruction/campus_inventory_live_20261226.json"
+	inventory = _read(live_inventory_path if FileAccess.file_exists(live_inventory_path) else "res://data/reconstruction/campus_inventory.json")
 	routes_config = _read("res://data/reconstruction/full_campus_routes.json")
 	features = _read("res://data/reconstruction/full_campus_features.json")
 	pixel_art = _read("res://data/reconstruction/pixel_campuses.json")

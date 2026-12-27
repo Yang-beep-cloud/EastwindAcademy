@@ -124,9 +124,15 @@ func is_walkable(at: Vector3) -> bool:
 		var local = at-source_to_world(marker.position)
 		if absf(local.x-.9) < .875 and absf(local.z) < .35: return false
 		if marker.kind == "bus":
-			if absf(local.x)<1.85 and absf(local.z+2.1)<.5: return false
-			for offset in [-2.2,2.2]:
-				if absf(local.x-offset)<.345 and absf(local.z+1.8)<.345: return false
+			var style:=str(marker.get("campus_style", ""))
+			if style=="west_official_roundabout":
+				if absf(local.x-1.8)<.4 and absf(local.z)<.4: return false
+			elif style=="east_official_junction" or style.ends_with("official_roadside"):
+				if absf(local.x-1.45)<.4 and absf(local.z+.8)<.4: return false
+			else:
+				if absf(local.x)<1.85 and absf(local.z+2.1)<.5: return false
+				for offset in [-2.2,2.2]:
+					if absf(local.x-offset)<.345 and absf(local.z+1.8)<.345: return false
 	return true
 
 func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
@@ -237,6 +243,7 @@ func _frame_entry(at: Vector3, arrival_id: String = "") -> void:
 	var focus: Array = local.get("entry_look_toward",[])
 	var station := _station()
 	var at_station := not station.is_empty() and at.distance_to(marker_position(station))<float(config.interaction_radius)
+	var station_style:=str(station.get("campus_style", ""))
 	if at_station: focus=local.get("station_look_toward",focus)
 	for marker in markers:
 		if not arrival_id.is_empty() and marker.id==arrival_id and marker.has("arrival_toward"):
@@ -255,8 +262,8 @@ func _frame_entry(at: Vector3, arrival_id: String = "") -> void:
 	preview.follow.entry_origin=at
 	var angles: Array=[0,-25,25,-50,50,-75,75,-105,105,-140,140,180]
 	if at_station:
-		# A narrow diagonal can be the only route that clears both the sign
-		# at the player's shoulder and the bench behind it.
+		# A narrow diagonal can be the only route that clears a real sign or the
+		# old shelter geometry. Junction stops use their open road apron instead.
 		angles=[0]
 		for i in range(1,12): angles.append_array([-15*i,15*i])
 		angles.append(180)
@@ -267,7 +274,7 @@ func _frame_entry(at: Vector3, arrival_id: String = "") -> void:
 		for step in [1.0,2.0,3.0,4.0,4.7]:
 			var back: Vector3=at-dir*float(step)
 			if not is_walkable(back): score-=3
-			if at_station:
+			if at_station and station_style!="east_official_junction" and station_style!="west_official_roundabout" and not station_style.ends_with("official_roadside"):
 				var near_shelter: Vector3=back-marker_position(station)
 				if absf(near_shelter.x)<2.85 and near_shelter.z> -3.2 and near_shelter.z< -.55: score-=6
 		if score>best_score:
@@ -333,6 +340,53 @@ func _lettering(parent: Node3D, words: String, at: Vector3, reverse: bool, size_
 	lettering.visibility_range_end=50
 	parent.add_child(lettering)
 
+func _box_fixture(parent: Node3D, id: String, at: Vector3, dimensions: Vector3, color: Color) -> void:
+	var item:=MeshInstance3D.new()
+	item.name=id
+	var box:=BoxMesh.new()
+	box.size=dimensions
+	item.mesh=box
+	var material:=StandardMaterial3D.new()
+	material.albedo_color=color
+	material.roughness=0.82
+	item.material_override=material
+	item.position=at
+	parent.add_child(item)
+
+func _official_bus_marker(root: Node3D, marker: Dictionary) -> void:
+	var style:=str(marker.get("campus_style",""))
+	_fixture(root,"Wayfinder",Vector3(.9,0,0))
+	_contact(root,Vector3(.9,.8,0),Vector3(.14,1.6,.14))
+	_contact(root,Vector3(.9,1.65,0),Vector3(1.25,.6,.12))
+	if style=="west_official_roundabout":
+		_box_fixture(root,"OfficialRoundaboutRoad",Vector3(0,.025,0),Vector3(7.0,.05,5.2),Color("686e72"))
+		var island:=CylinderMesh.new()
+		island.top_radius=1.15
+		island.bottom_radius=1.15
+		island.height=.08
+		var island_node:=MeshInstance3D.new()
+		island_node.name="OfficialRoundaboutIsland"
+		island_node.mesh=island
+		var island_mat:=StandardMaterial3D.new()
+		island_mat.albedo_color=Color("779954")
+		island_node.material_override=island_mat
+		island_node.position=Vector3(0,.08,2.0)
+		root.add_child(island_node)
+		_box_fixture(root,"OfficialCrossing",Vector3(0,.065,-2.35),Vector3(2.4,.025,.12),Color("ede9dc"))
+		_box_fixture(root,"OfficialCrossing2",Vector3(0,.066,-2.05),Vector3(2.4,.025,.12),Color("ede9dc"))
+		_box_fixture(root,"OfficialTimetableBoard",Vector3(1.8,1.6,0),Vector3(1.6,1.05,.10),Color("104c9c"))
+		_box_fixture(root,"OfficialTimetablePole",Vector3(1.8,.8,0),Vector3(.10,1.6,.10),Color("59666b"))
+	else:
+		_box_fixture(root,"OfficialEastRoadApron",Vector3(0,.025,0),Vector3(8.0,.05,3.4),Color("686e72"))
+		_box_fixture(root,"OfficialEastCurb",Vector3(0,.075,1.7),Vector3(8.0,.12,.12),Color("d9cfaa"))
+		for i in range(4):
+			_box_fixture(root,"OfficialEastCrossing_%02d" % i,Vector3(-1.1+i*.52,.085,-.7),Vector3(.22,.025,2.0),Color("ede9dc"))
+		_box_fixture(root,"OfficialTimetableBoard",Vector3(1.45,1.6,-.8),Vector3(1.6,1.05,.10),Color("104c9c"))
+		_box_fixture(root,"OfficialTimetablePole",Vector3(1.45,.8,-.8),Vector3(.10,1.6,.10),Color("59666b"))
+	for dir in [-1,1]:
+		_lettering(root,str(marker.label),Vector3(.9,1.96,.061*dir),dir<0,.115)
+		_lettering(root,"USTC  /  校车",Vector3(.9,1.76,.062*dir),dir<0,.081)
+
 func _build_marker_models() -> void:
 	for marker in markers:
 		if marker.get("mode","")=="tunnel" or marker.kind=="avenue": continue
@@ -347,13 +401,16 @@ func _build_marker_models() -> void:
 		for dir in [-1,1]:
 			_lettering(root,title_text,Vector3(.9,1.721,.060*dir),dir<0,minf(.16,1.08/title_text.length()))
 			_lettering(root,"USTC    /    "+str(region.label),Vector3(.9,1.532,.062*dir),dir<0,.081)
-		if marker.kind=="bus":
+		if marker.kind=="bus" and not str(marker.get("campus_style","")).begins_with("east_official") and not str(marker.get("campus_style","")).begins_with("west_official"):
 			_fixture(root,"WaitingPavilion")
 			for offset in [-2.2,2.2]:
 				_contact(root,Vector3(offset,1.25,-1.8),Vector3(.13,2.5,.13))
 			_contact(root,Vector3(0,.265,-2.1),Vector3(3.2,.53,.5))
 			for dir in [-1,1]:
 				_lettering(root,"科大校车    /    CAMPUS SHUTTLE",Vector3(0,2.469,-1.8+1.19*dir),dir<0,.116)
+		elif marker.kind=="bus":
+			for child in root.get_children(): child.queue_free()
+			_official_bus_marker(root,marker)
 
 func _build_ui() -> void:
 	ui = Control.new()
