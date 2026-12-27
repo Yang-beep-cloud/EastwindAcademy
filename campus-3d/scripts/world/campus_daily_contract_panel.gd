@@ -58,7 +58,14 @@ func _render_progress() -> void:
 	var value := CampusContracts.progress_summary()
 	var daily := "今日循环奖励已领取" if bool(value.daily_bonus_claimed) else "完成全部委托可领循环奖励"
 	var weekly := "本周奖励已领取" if bool(value.weekly_bonus_claimed) else "本周完成 %d 天可领周奖励" % int(value.weekly_target)
-	progress_label.text = "校园成长　%s\n%s　·　%s" % [CampusContracts.progress_text(), daily, weekly]
+	var clock_text := ""
+	if campus != null:
+		var timetable = campus.get("timetable")
+		if timetable != null:
+			var density := float(timetable.period.get("density", 1.0))
+			var crowd := "人流高" if density >= .75 else "人流中" if density >= .35 else "人流低"
+			clock_text = "当前 %s · %s · %s" % [str(timetable.text), str(timetable.period.get("name", "校园时间")), crowd]
+	progress_label.text = "校园成长　%s\n%s　·　%s%s" % [CampusContracts.progress_text(), daily, weekly, ("\n" + clock_text) if not clock_text.is_empty() else ""]
 
 func _set_announcement() -> void:
 	# Dialogue Manager is used as a runtime parser here, so the board can later
@@ -98,7 +105,8 @@ func _render_contracts() -> void:
 		row_box.add_child(AppUI.expand(body))
 		var title := AppUI.label(str(row.title), 18, Color("f7d58e"))
 		body.add_child(title)
-		var progress := AppUI.label("%s    %d / %d" % [str(row.summary), int(row.progress), int(row.target)], 14, Color("d3eee0"))
+		var when_text := str(row.get("when", ""))
+		var progress := AppUI.label("%s    %d / %d%s" % [str(row.summary), int(row.progress), int(row.target), ("\n建议：" + when_text) if not when_text.is_empty() else ""], 14, Color("d3eee0"))
 		body.add_child(progress)
 		var bar := ProgressBar.new()
 		bar.max_value = maxi(1, int(row.target))

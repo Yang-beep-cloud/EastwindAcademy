@@ -8,6 +8,7 @@
     "xp": 20,
     "summary": "今天在不同建筑完成 3 枚集章",
     "reputation": 2,
+    "when": "课外时段适合沿路集章",
     "places": ["p10620", "p10621", "p10622", "p10746", "p10773", "p17991", "p10756", "p10780"]
   },
   {
@@ -19,6 +20,7 @@
     "xp": 24,
     "summary": "今天和 2 位校园人物交谈",
     "reputation": 2,
+    "when": "课间或课外更容易遇到 NPC",
     "places": ["p10624", "p10717", "p10746", "p10777", "p17993", "p10780"]
   },
   {
@@ -30,6 +32,7 @@
     "xp": 30,
     "summary": "在教学楼完成 2 次答题或课堂学习",
     "reputation": 2,
+    "when": "教学楼开放时完成答题",
     "places": ["p10620", "p10621", "p10756", "p10776", "p17991"]
   },
   {
@@ -41,6 +44,7 @@
     "xp": 32,
     "summary": "在真实篮球场投进 3 球",
     "reputation": 3,
+    "when": "课外时段前往真实篮球场",
     "places": ["east_hoop_0", "south_hoop_0", "west_hoop_0", "hightech_hoop_0"]
   },
   {
@@ -52,6 +56,7 @@
     "xp": 36,
     "summary": "乘校车抵达另一个校区",
     "reputation": 3,
+    "when": "从公交站乘车完成跨校区移动",
     "places": ["east", "middle", "west", "south", "north", "hightech"]
   },
   {
@@ -63,6 +68,7 @@
     "xp": 45,
     "summary": "完成第一教学楼的大学物理实验",
     "reputation": 4,
+    "when": "前往第一教学楼完成实验",
     "places": ["p10620"]
   }
 ]
