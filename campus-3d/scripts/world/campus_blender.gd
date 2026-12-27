@@ -315,6 +315,11 @@ func _layout_display() -> void:
 
 func _contact(parent: Node3D, at: Vector3, dimensions: Vector3) -> void:
 	var body:=StaticBody3D.new()
+	# Signposts and bus-stop boards are visual interaction markers. They must
+	# not become invisible walls on the pedestrian mesh or block approaches to
+	# nearby buildings.
+	body.collision_layer=0
+	body.collision_mask=0
 	var collider:=CollisionShape3D.new()
 	var shape:=BoxShape3D.new()
 	shape.size=dimensions
