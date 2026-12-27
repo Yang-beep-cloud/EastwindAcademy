@@ -224,6 +224,7 @@ func _build_hud() -> void:
 	labels.name = _chip(bar, "旅人")
 	labels.stars = _chip(bar, "星石 0")
 	labels.levels = _chip(bar, "队伍 Lv.1")
+	labels.reputation = _chip(bar, "校园声望 Lv.1")
 
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -303,6 +304,9 @@ func _refresh_hud() -> void:
 	for id in Game.state.get("team", []):
 		best = maxi(best, int(Game.state.get("roster", {}).get(id, {}).get("level", 1)))
 	labels.levels.text = "队伍 Lv.%d" % best
+	if not Game.state.is_empty() and is_instance_valid(CampusContracts):
+		var progress := CampusContracts.progress_summary()
+		labels.reputation.text = "声望 Lv.%d · %d" % [int(progress.rank), int(progress.points)]
 
 func _toast(text: String) -> void:
 	if not toast_layer:

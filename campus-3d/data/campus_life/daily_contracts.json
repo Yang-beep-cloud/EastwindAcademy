@@ -7,6 +7,7 @@
     "reward": 80,
     "xp": 20,
     "summary": "今天在不同建筑完成 3 枚集章",
+    "reputation": 2,
     "places": ["p10620", "p10621", "p10622", "p10746", "p10773", "p17991", "p10756", "p10780"]
   },
   {
@@ -17,6 +18,7 @@
     "reward": 90,
     "xp": 24,
     "summary": "今天和 2 位校园人物交谈",
+    "reputation": 2,
     "places": ["p10624", "p10717", "p10746", "p10777", "p17993", "p10780"]
   },
   {
@@ -27,6 +29,7 @@
     "reward": 100,
     "xp": 30,
     "summary": "在教学楼完成 2 次答题或课堂学习",
+    "reputation": 2,
     "places": ["p10620", "p10621", "p10756", "p10776", "p17991"]
   },
   {
@@ -37,6 +40,7 @@
     "reward": 110,
     "xp": 32,
     "summary": "在真实篮球场投进 3 球",
+    "reputation": 3,
     "places": ["east_hoop_0", "south_hoop_0", "west_hoop_0", "hightech_hoop_0"]
   },
   {
@@ -47,6 +51,7 @@
     "reward": 120,
     "xp": 36,
     "summary": "乘校车抵达另一个校区",
+    "reputation": 3,
     "places": ["east", "middle", "west", "south", "north", "hightech"]
   },
   {
@@ -57,6 +62,7 @@
     "reward": 150,
     "xp": 45,
     "summary": "完成第一教学楼的大学物理实验",
+    "reputation": 4,
     "places": ["p10620"]
   }
 ]

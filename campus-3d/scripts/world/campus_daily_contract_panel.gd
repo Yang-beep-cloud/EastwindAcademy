@@ -9,6 +9,7 @@ var campus
 var stack: VBoxContainer
 var intro: Label
 var footer: Label
+var progress_label: Label
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -42,11 +43,22 @@ func _ready() -> void:
 	intro = AppUI.paragraph("正在整理校务处的公告…", 16, Color("d6eee0"))
 	intro.custom_minimum_size.y = 44
 	stack.add_child(intro)
+	progress_label = AppUI.paragraph("", 14, Color("8fe0c6"))
+	progress_label.custom_minimum_size.y = 30
+	stack.add_child(progress_label)
 	stack.add_child(HSeparator.new())
 	_render_contracts()
-	footer = AppUI.paragraph("委托每天 05:00 按北京时间刷新。完成后可以直接领取星石和队伍经验。", 13, Color("91b8b1"))
+	footer = AppUI.paragraph("委托每天按北京时间刷新。完成全部三项会触发额外的校园循环奖励。", 13, Color("91b8b1"))
 	stack.add_child(footer)
+	_render_progress()
 	_set_announcement.call_deferred()
+
+func _render_progress() -> void:
+	if not is_instance_valid(progress_label): return
+	var value := CampusContracts.progress_summary()
+	var daily := "今日循环奖励已领取" if bool(value.daily_bonus_claimed) else "完成全部委托可领循环奖励"
+	var weekly := "本周奖励已领取" if bool(value.weekly_bonus_claimed) else "本周完成 %d 天可领周奖励" % int(value.weekly_target)
+	progress_label.text = "校园成长　%s\n%s　·　%s" % [CampusContracts.progress_text(), daily, weekly]
 
 func _set_announcement() -> void:
 	# Dialogue Manager is used as a runtime parser here, so the board can later
@@ -104,7 +116,8 @@ func _render_contracts() -> void:
 		elif bool(row.completed):
 			var claim := AppUI.button("领取奖励", func():
 				CampusContracts.claim(str(row.id))
-				_render_contracts())
+				_render_contracts()
+				_render_progress())
 			claim.custom_minimum_size.y = 34
 			actions.add_child(claim)
 		else:

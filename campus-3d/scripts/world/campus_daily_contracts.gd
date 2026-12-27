@@ -5,6 +5,14 @@ extends Node
 const DATA_PATH := "res://data/campus_life/daily_contracts.json"
 const METRICS_KEY := "campus_contract_metrics"
 const STATE_KEY := "campus_contracts"
+const PROGRESS_KEY := "campus_progress"
+const DAILY_BONUS_STARS := 180
+const DAILY_BONUS_XP := 50
+const WEEKLY_TARGET := 5
+const WEEKLY_BONUS_STARS := 500
+const WEEKLY_BONUS_XP := 120
+const RANK_THRESHOLDS := [0, 4, 10, 18, 30, 45, 65]
+const RANK_NAMES := ["新生", "熟路同学", "校园观察员", "社团骨干", "校园向导", "学术伙伴", "星轨校友"]
 
 var definitions: Array = []
 
@@ -52,12 +60,107 @@ func _snapshot() -> Dictionary:
 		"experiment": bool(Game.state.get("experiment", {}).get("completed", false))
 	}
 
+func _unix_day() -> int:
+	return floori((Time.get_unix_time_from_system() + 8 * 3600) / 86400.0)
+
+func _day_from_offset(offset: int) -> String:
+	return Time.get_datetime_string_from_unix_time((_unix_day() + offset) * 86400 - 8 * 3600).substr(0, 10)
+
+func _week_key() -> String:
+	return str(floori(_unix_day() / 7.0))
+
+func _rank_for_points(points: int) -> int:
+	var rank := 1
+	for threshold in RANK_THRESHOLDS:
+		if points >= int(threshold): rank = RANK_THRESHOLDS.find(threshold) + 1
+	return rank
+
+func _progress() -> Dictionary:
+	var value: Dictionary = Game.state.get(PROGRESS_KEY, {})
+	if value.is_empty():
+		value = {
+			"points": 0,
+			"rank": 1,
+			"streak": 0,
+			"last_complete_day": "",
+			"week_key": _week_key(),
+			"week_days": 0,
+			"daily_bonus_claimed": false,
+			"weekly_bonus_claimed": false
+		}
+	if str(value.get("week_key", "")) != _week_key():
+		value["week_key"] = _week_key()
+		value["week_days"] = 0
+		value["weekly_bonus_claimed"] = false
+	value["rank"] = _rank_for_points(int(value.get("points", 0)))
+	Game.state[PROGRESS_KEY] = value
+	return value
+
+func progress_summary() -> Dictionary:
+	var value := _progress()
+	var points := int(value.get("points", 0))
+	var rank := int(value.get("rank", 1))
+	var next_points: int = int(RANK_THRESHOLDS[rank]) if rank < RANK_THRESHOLDS.size() else points
+	return {
+		"points": points,
+		"rank": rank,
+		"rank_name": RANK_NAMES[mini(rank - 1, RANK_NAMES.size() - 1)],
+		"next_points": next_points,
+		"streak": int(value.get("streak", 0)),
+		"week_days": int(value.get("week_days", 0)),
+		"weekly_target": WEEKLY_TARGET,
+		"daily_bonus_claimed": bool(value.get("daily_bonus_claimed", false)),
+		"weekly_bonus_claimed": bool(value.get("weekly_bonus_claimed", false))
+	}
+
+func progress_text() -> String:
+	var value := progress_summary()
+	var rank_text := "Lv.%d %s · 声望 %d" % [int(value.rank), str(value.rank_name), int(value.points)]
+	var next_text := "满级" if int(value.next_points) <= int(value.points) else "下一档 %d" % int(value.next_points)
+	var streak_text := "连续完成 %d 天" % int(value.streak) if int(value.streak) > 0 else "今天开始连续记录"
+	return "%s · %s · %s · 本周 %d/%d 天" % [rank_text, next_text, streak_text, int(value.week_days), WEEKLY_TARGET]
+
+func _record_claim(row: Dictionary, saved: Dictionary) -> void:
+	var value := _progress()
+	var old_rank := int(value.get("rank", 1))
+	value["points"] = int(value.get("points", 0)) + maxi(1, int(row.get("reputation", 1)))
+	value["rank"] = _rank_for_points(int(value.points))
+	if int(value.rank) > old_rank:
+		Game.notice("校园声望提升：Lv.%d %s" % [int(value.rank), RANK_NAMES[mini(int(value.rank) - 1, RANK_NAMES.size() - 1)]])
+	var complete := true
+	var claimed: Dictionary = saved.get("claimed", {})
+	for active in saved.get("active", []):
+		if not bool(claimed.get(str(active.get("id", "")), false)):
+			complete = false
+			break
+	if not complete: return
+	var today := _day_key()
+	if str(value.get("last_complete_day", "")) == today: return
+	var yesterday := _day_from_offset(-1)
+	value["streak"] = int(value.get("streak", 0)) + 1 if str(value.get("last_complete_day", "")) == yesterday else 1
+	value["last_complete_day"] = today
+	value["week_days"] = int(value.get("week_days", 0)) + 1
+	if not bool(value.get("daily_bonus_claimed", false)):
+		value["daily_bonus_claimed"] = true
+		Game.state.stars = int(Game.state.get("stars", 0)) + DAILY_BONUS_STARS
+		Game.add_xp(DAILY_BONUS_XP)
+		Game.notice("今日校园循环完成：星石 +%d，队伍经验 +%d" % [DAILY_BONUS_STARS, DAILY_BONUS_XP])
+	if int(value.week_days) >= WEEKLY_TARGET and not bool(value.get("weekly_bonus_claimed", false)):
+		value["weekly_bonus_claimed"] = true
+		Game.state.stars = int(Game.state.get("stars", 0)) + WEEKLY_BONUS_STARS
+		Game.add_xp(WEEKLY_BONUS_XP)
+		Game.notice("本周校园目标达成：星石 +%d，队伍经验 +%d" % [WEEKLY_BONUS_STARS, WEEKLY_BONUS_XP])
+
 func ensure_day() -> void:
 	if Game.state.is_empty():
 		return
 	if definitions.is_empty():
 		_reload()
 	var key := _day_key()
+	var value := _progress()
+	if Game.state.get(STATE_KEY, {}).get("day", "") != key:
+		value["daily_bonus_claimed"] = false
+	Game.state[PROGRESS_KEY] = value
 	var saved: Dictionary = Game.state.get(STATE_KEY, {})
 	if saved.get("day", "") == key and saved.get("active") is Array:
 		return
@@ -138,8 +241,10 @@ func claim(id: String) -> bool:
 	Game.state[STATE_KEY] = saved
 	Game.state.stars = int(Game.state.get("stars", 0)) + int(row.get("reward", 0))
 	Game.add_xp(int(row.get("xp", 0)))
+	_record_claim(row, saved)
 	Game.save()
-	Game.notice("每日委托完成：%s　星石 +%d　经验 +%d" % [str(row.title), int(row.reward), int(row.xp)])
+	var reputation := maxi(1, int(row.get("reputation", 1)))
+	Game.notice("每日委托完成：%s　星石 +%d　经验 +%d　声望 +%d" % [str(row.title), int(row.reward), int(row.xp), reputation])
 	return true
 
 func _bump(name: String, amount: int = 1) -> void:
