@@ -180,6 +180,20 @@ func ensure_day() -> void:
 		var pool: Array = definitions.duplicate(true)
 		if bool(baseline.get("experiment", false)):
 			pool = pool.filter(func(item): return str(item.get("kind", "")) != "experiment")
+		# Keep the daily loop varied. A movement task, a learning task and a
+		# campus activity task create a route through different parts of the map.
+		# Remaining slots are filled with seeded random picks for replayability.
+		var selected: Dictionary = {}
+		for slot in ["movement", "learning", "activity"]:
+			var candidates: Array = []
+			for item in pool:
+				if str(item.get("slot", "")) == slot:
+					candidates.append(item)
+			if candidates.is_empty(): continue
+			var pick: Dictionary = candidates[rng.randi_range(0, candidates.size() - 1)].duplicate(true)
+			picks.append(pick)
+			selected[str(pick.get("id", ""))] = true
+		pool = pool.filter(func(item): return not selected.has(str(item.get("id", ""))))
 		while picks.size() < mini(3, pool.size()):
 			var index := rng.randi_range(0, pool.size() - 1)
 			picks.append(pool[index].duplicate(true))

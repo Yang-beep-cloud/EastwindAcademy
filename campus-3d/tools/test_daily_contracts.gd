@@ -14,9 +14,12 @@ func _run() -> void:
 	contracts.ensure_day()
 	var rows: Array = contracts.contracts()
 	assert(rows.size() == 3, "expected three daily contracts")
+	var slots := {}
 	for row in rows:
 		assert(int(row.target) > 0, "contract target must be positive")
 		assert(int(row.progress) == 0, "fresh contract must start at zero")
+		slots[str(row.get("slot", ""))] = true
+	assert(slots.size() == 3, "daily contracts should cover movement, learning and activity")
 	var resource = dialogue.create_resource_from_text("~ start\n校务处: 测试公告。\n=> END")
 	assert(resource != null, "Dialogue Manager failed to compile runtime text")
 	var line = await resource.get_next_dialogue_line("start")
