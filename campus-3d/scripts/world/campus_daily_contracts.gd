@@ -2,6 +2,8 @@ extends Node
 ## Daily campus contracts inspired by the time/event loop seen in open-source campus RPGs.
 ## The implementation is project-owned and stores only JSON-safe progress in Game.state.
 
+signal changed
+
 const DATA_PATH := "res://data/campus_life/daily_contracts.json"
 const METRICS_KEY := "campus_contract_metrics"
 const STATE_KEY := "campus_contracts"
@@ -253,6 +255,7 @@ func claim(id: String) -> bool:
 	Game.save()
 	var reputation := maxi(1, int(row.get("reputation", 1)))
 	Game.notice("每日委托完成：%s　星石 +%d　经验 +%d　声望 +%d" % [str(row.title), reward, xp, reputation])
+	changed.emit()
 	return true
 
 func _bump(name: String, amount: int = 1) -> void:
@@ -261,6 +264,7 @@ func _bump(name: String, amount: int = 1) -> void:
 	metrics[name] = int(metrics.get(name, 0)) + amount
 	Game.state[METRICS_KEY] = metrics
 	Game.save()
+	changed.emit()
 
 func on_shot_made() -> void:
 	_bump("shots")

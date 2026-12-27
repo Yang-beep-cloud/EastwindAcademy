@@ -22,6 +22,7 @@ var toast_layer: Control
 var labels := {}
 var legacy_campus = false
 var map_mode_button: Button
+var daily_button: Button
 
 func _ready() -> void:
 	# UI 必须放在 CanvasLayer，避免被 Camera2D 变换
@@ -33,6 +34,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Game.changed.connect(_refresh_hud)
 	Game.notification.connect(_toast)
+	CampusContracts.changed.connect(_refresh_hud)
 	_build_login()
 	if OS.get_cmdline_user_args().has("--campus-check"):
 		add_child(preload("res://scripts/core/campus_check.gd").new())
@@ -232,9 +234,10 @@ func _build_hud() -> void:
 
 	for item in [["队伍", _open_roster], ["纪要", _open_notes], ["今日委托", _open_daily_contracts], ["菜单", _open_menu]]:
 		var b := AppUI.button(item[0])
-		b.custom_minimum_size = Vector2(78, 36)
+		b.custom_minimum_size = Vector2(108 if item[0] == "今日委托" else 78, 36)
 		b.pressed.connect(item[1])
 		bar.add_child(b)
+		if item[0] == "今日委托": daily_button = b
 	map_mode_button = AppUI.button("校园地图 M",_toggle_campus_mode)
 	map_mode_button.custom_minimum_size = Vector2(120,36)
 	bar.add_child(map_mode_button)
@@ -307,6 +310,12 @@ func _refresh_hud() -> void:
 	if not Game.state.is_empty() and is_instance_valid(CampusContracts):
 		var progress := CampusContracts.progress_summary()
 		labels.reputation.text = "声望 Lv.%d · %d" % [int(progress.rank), int(progress.points)]
+		if is_instance_valid(daily_button):
+			var rows := CampusContracts.contracts()
+			var done := 0
+			for row in rows:
+				if bool(row.get("claimed", false)): done += 1
+			daily_button.text = "今日委托 %d/%d" % [done, rows.size()]
 
 func _toast(text: String) -> void:
 	if not toast_layer:
@@ -739,7 +748,7 @@ func _dismiss_panel(root: Control) -> void:
 func _show_guide() -> void:
 	_open_panel(_simple_card(
 		"欢迎来到校园",
-		"· 按 M 切换全图和步行。WASD / 方向键移动，Shift 奔跑\n· 地图搜陈若禾，沿青线到学生公寓 230。按 F 交谈或参加活动\n· 搜「教室」与同学自习。搜「篮球场」走到白圈旁，按 F 准备投篮\n· 路牌旁按 E 上课、做实验、参加试炼或乘校车\n· 西区和中区走肥西路，中区和东区走地下通道，其他校区乘校车\n\n室内布局、人物和委托为游戏设定。\n完成纪要引导与一次课程答题，可领新手 1000 星石。",
+		"· 按 M 切换全图和步行。WASD / 方向键移动，Shift 奔跑\n· 地图搜陈若禾，沿青线到学生公寓 230。按 F 交谈或参加活动\n· 搜「教室」与同学自习。搜「篮球场」走到白圈旁，按 F 准备投篮\n· 路牌旁按 E 上课、做实验、参加试炼或乘校车\n· 西区和中区走肥西路，中区和东区走地下通道，其他校区乘校车\n· 打开「今日委托」查看当天三项目标。完成三项并领取后会获得校园声望、循环奖励和连续天数\n\n室内布局、人物和委托为游戏设定。\n完成纪要引导与一次课程答题，可领新手 1000 星石。",
 		func():
 			Game.state["guided"] = true
 			Game.save()
