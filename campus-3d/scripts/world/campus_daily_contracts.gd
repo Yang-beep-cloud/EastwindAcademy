@@ -101,6 +101,7 @@ func progress_summary() -> Dictionary:
 	var points := int(value.get("points", 0))
 	var rank := int(value.get("rank", 1))
 	var next_points: int = int(RANK_THRESHOLDS[rank]) if rank < RANK_THRESHOLDS.size() else points
+	var reward_bonus := mini(25, maxi(0, rank - 1) * 5)
 	return {
 		"points": points,
 		"rank": rank,
@@ -109,6 +110,7 @@ func progress_summary() -> Dictionary:
 		"streak": int(value.get("streak", 0)),
 		"week_days": int(value.get("week_days", 0)),
 		"weekly_target": WEEKLY_TARGET,
+		"reward_bonus": reward_bonus,
 		"daily_bonus_claimed": bool(value.get("daily_bonus_claimed", false)),
 		"weekly_bonus_claimed": bool(value.get("weekly_bonus_claimed", false))
 	}
@@ -118,7 +120,11 @@ func progress_text() -> String:
 	var rank_text := "Lv.%d %s · 声望 %d" % [int(value.rank), str(value.rank_name), int(value.points)]
 	var next_text := "满级" if int(value.next_points) <= int(value.points) else "下一档 %d" % int(value.next_points)
 	var streak_text := "连续完成 %d 天" % int(value.streak) if int(value.streak) > 0 else "今天开始连续记录"
-	return "%s · %s · %s · 本周 %d/%d 天" % [rank_text, next_text, streak_text, int(value.week_days), WEEKLY_TARGET]
+	return "%s · %s · %s · 本周 %d/%d 天 · 委托奖励 +%d%%" % [rank_text, next_text, streak_text, int(value.week_days), WEEKLY_TARGET, int(value.reward_bonus)]
+
+func _reward_multiplier() -> float:
+	var rank := int(_progress().get("rank", 1))
+	return 1.0 + float(mini(25, maxi(0, rank - 1) * 5)) / 100.0
 
 func _record_claim(row: Dictionary, saved: Dictionary) -> void:
 	var value := _progress()
@@ -239,12 +245,14 @@ func claim(id: String) -> bool:
 	claimed[id] = true
 	saved["claimed"] = claimed
 	Game.state[STATE_KEY] = saved
-	Game.state.stars = int(Game.state.get("stars", 0)) + int(row.get("reward", 0))
-	Game.add_xp(int(row.get("xp", 0)))
+	var reward := roundi(float(row.get("reward", 0)) * _reward_multiplier())
+	var xp := roundi(float(row.get("xp", 0)) * _reward_multiplier())
+	Game.state.stars = int(Game.state.get("stars", 0)) + reward
+	Game.add_xp(xp)
 	_record_claim(row, saved)
 	Game.save()
 	var reputation := maxi(1, int(row.get("reputation", 1)))
-	Game.notice("每日委托完成：%s　星石 +%d　经验 +%d　声望 +%d" % [str(row.title), int(row.reward), int(row.xp), reputation])
+	Game.notice("每日委托完成：%s　星石 +%d　经验 +%d　声望 +%d" % [str(row.title), reward, xp, reputation])
 	return true
 
 func _bump(name: String, amount: int = 1) -> void:

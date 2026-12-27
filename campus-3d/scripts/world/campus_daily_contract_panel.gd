@@ -106,7 +106,9 @@ func _render_contracts() -> void:
 		var title := AppUI.label(str(row.title), 18, Color("f7d58e"))
 		body.add_child(title)
 		var when_text := str(row.get("when", ""))
-		var progress := AppUI.label("%s    %d / %d%s" % [str(row.summary), int(row.progress), int(row.target), ("\n建议：" + when_text) if not when_text.is_empty() else ""], 14, Color("d3eee0"))
+		var reward_bonus := int(CampusContracts.progress_summary().reward_bonus)
+		var reward_text := "奖励：星石 %d · 经验 %d（当前等级 +%d%%）" % [int(row.reward), int(row.xp), reward_bonus]
+		var progress := AppUI.label("%s    %d / %d\n%s%s" % [str(row.summary), int(row.progress), int(row.target), reward_text, ("\n建议：" + when_text) if not when_text.is_empty() else ""], 14, Color("d3eee0"))
 		body.add_child(progress)
 		var bar := ProgressBar.new()
 		bar.max_value = maxi(1, int(row.target))

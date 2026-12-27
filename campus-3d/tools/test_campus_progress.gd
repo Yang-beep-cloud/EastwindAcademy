@@ -36,6 +36,7 @@ func _run() -> void:
 	assert(bool(summary.daily_bonus_claimed), "daily bonus should be claimed")
 	assert(int(summary.points) >= 4, "reputation should increase")
 	assert(int(game.state.stars) >= 180, "daily bonus stars missing")
+	assert(int(summary.reward_bonus) >= 5, "rank reward bonus missing")
 	var after := int(game.state.stars)
 	assert(not contracts.claim(str(rows[0].id)), "duplicate claim should be rejected")
 	assert(int(game.state.stars) == after, "duplicate claim changed stars")
