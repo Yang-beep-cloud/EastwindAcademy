@@ -1098,6 +1098,7 @@ data/reconstruction/authored/refinements.json
 data/reconstruction/authored/south.json
 data/reconstruction/authored/west.json
 data/reconstruction/campus_inventory.json
+data/reconstruction/campus_inventory_live_20261226.json
 data/reconstruction/campus_transit.json
 data/reconstruction/d201.json
 data/reconstruction/full_campus_features.json
