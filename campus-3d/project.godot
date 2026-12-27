@@ -26,6 +26,8 @@ Game="*res://scripts/core/game.gd"
 Backend="*res://scripts/core/backend.gd"
 AssetDB="*res://scripts/core/asset_db.gd"
 DevShots="*res://scripts/world/diag_shots.gd"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+CampusContracts="*res://scripts/world/campus_daily_contracts.gd"
 
 [display]
 
@@ -38,7 +40,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg")
 
 [physics]
 

@@ -418,6 +418,7 @@ func _result(success:bool, reason:String) -> void:
 	last_text=reason
 	if not success: return
 	made+=1
+	CampusContracts.on_shot_made()
 	cheer=1.12
 	if indoor: scoreboard.text="命 中    %02d      /      连 中    %02d"%[made,streak]
 	var book:Dictionary=campus.life.journal()

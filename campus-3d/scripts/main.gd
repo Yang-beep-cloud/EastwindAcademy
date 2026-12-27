@@ -229,7 +229,7 @@ func _build_hud() -> void:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(spacer)
 
-	for item in [["队伍", _open_roster], ["纪要", _open_notes], ["菜单", _open_menu]]:
+	for item in [["队伍", _open_roster], ["纪要", _open_notes], ["今日委托", _open_daily_contracts], ["菜单", _open_menu]]:
 		var b := AppUI.button(item[0])
 		b.custom_minimum_size = Vector2(78, 36)
 		b.pressed.connect(item[1])
@@ -373,6 +373,29 @@ func _open_notes() -> void:
 	n.course_id = "physics"
 	_open_panel(n)
 
+func _open_daily_contracts() -> void:
+	var panel := preload("res://scripts/world/campus_daily_contract_panel.gd").new()
+	panel.campus = campus
+	panel.route_requested.connect(func(id: String):
+		_close_overlay()
+		if id == "__station__":
+			campus.set_atlas(true)
+			var station: Dictionary = campus._station()
+			if not station.is_empty():
+				station["region"] = campus.region.id
+				station["type"] = "marker"
+				campus._choose_entry(station)
+			campus.set_atlas(false)
+		elif campus.life.courts.has(id):
+			campus.set_atlas(true)
+			campus._choose_entry(campus.life.courts[id])
+			campus.set_atlas(false)
+		elif campus.life.places.has(id):
+			campus.set_atlas(true)
+			campus._choose_entry(campus.life.places[id])
+			campus.set_atlas(false))
+	_open_panel(panel)
+
 func _open_course(course_id: String) -> void:
 	var c := Course.new()
 	c.course_id = course_id
@@ -392,6 +415,8 @@ func _on_visit(place: Dictionary) -> void:
 			session.campus=campus
 			session.request=place
 			_open_panel(session)
+		"daily_contracts":
+			_open_daily_contracts()
 		"campus_life", "journal":
 			var panel := preload("res://scripts/world/campus_conversation.gd").new()
 			panel.campus = campus

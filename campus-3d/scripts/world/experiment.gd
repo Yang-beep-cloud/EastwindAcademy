@@ -293,6 +293,7 @@ func _finish() -> void:
 	data["completed_at"] = Time.get_datetime_string_from_system()
 	Game.state["events"]["experiment_completed"] = true
 	Game.state["events"]["experiment_gpa"] = 3.3
+	CampusContracts.ensure_day()
 	_save()
 	Game.notice("单摆实验完成！本次剧情 GPA：3.3。")
 	_refresh()

@@ -136,6 +136,7 @@ func is_walkable(at: Vector3) -> bool:
 	return true
 
 func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
+	var previous_region := str(region.get("id", ""))
 	if not regions.has(id) or paused: return false
 	var scene = load(str(regions[id].scene)) as PackedScene
 	if scene == null: return false
@@ -221,6 +222,8 @@ func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
 	daylight.update(preview,timetable)
 	_sync_guidance()
 	_update_lock()
+	if save_current and not previous_region.is_empty() and previous_region != id:
+		CampusContracts.on_travel(id)
 	return true
 
 func _entry_platform(base: Vector3) -> Vector3:

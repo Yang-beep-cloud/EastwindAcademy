@@ -8,7 +8,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-SUFFIXES = {".uid", ".import", ".tscn", ".scn", ".glb", ".png", ".gd", ".gdshader", ".json", ".tres", ".svg", ".res", ".ttf", ".otf"}
+SUFFIXES = {".uid", ".import", ".tscn", ".scn", ".glb", ".png", ".gd", ".gdshader", ".json", ".tres", ".svg", ".res", ".ttf", ".otf", ".po"}
 
 def runtime_files(layout):
     # Large development trees can keep a matching release file list locally.
@@ -33,6 +33,14 @@ def stage_project(layout, stage):
         dest = stage / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, dest)
+    # Keep the third-party license with the packaged runtime even though legal
+    # files are intentionally outside the trimmed asset suffix list.
+    for legal in ("THIRD_PARTY_NOTICES.md", "addons/dialogue_manager/LICENSE"):
+        source = ROOT / legal
+        if source.is_file():
+            target = stage / legal
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
     config = (ROOT / "project.godot").read_text(encoding="utf-8")
     config = re.sub(r"(?m)^DevShots=.*$", "", config)
     config = re.sub(r"(?m)^enabled=PackedStringArray\(.*plugin\.cfg.*$", "enabled=PackedStringArray()", config)
@@ -81,6 +89,10 @@ def main():
         run("--export-release", "Windows Desktop", str(exe))
         shutil.copy2(ROOT / "tools/windows_notices.gd", stage)
         run("--script", "res://windows_notices.gd", "--", str(package / "THIRD_PARTY_NOTICES.txt"))
+        third_party = ROOT / "THIRD_PARTY_NOTICES.md"
+        if third_party.is_file():
+            with (package / "THIRD_PARTY_NOTICES.txt").open("a", encoding="utf-8") as notices:
+                notices.write("\n\n" + third_party.read_text(encoding="utf-8"))
         guide = (ROOT / "tools/Windows使用说明.txt").read_text(encoding="utf-8")
         config = (stage / "project.godot").read_text(encoding="utf-8")
         if 'config/use_custom_user_dir=true' in config:
