@@ -26,6 +26,9 @@ var hp_max := 100
 var intel := 10
 var intel_max := 30
 var intel_min := 1
+var active_character_id := ""
+var active_skill := ""
+var active_skill_name := ""
 
 # 恶龙
 var dragon_hp := 100
@@ -82,6 +85,12 @@ func _load_stats() -> void:
 	hp = hp_max
 	# 智力：以存档智力为起点（越高题越简单）
 	intel = clampi(int(Game.state.get("intel", cfg.get("intel_start", 10))), intel_min, intel_max)
+	var team: Array = Game.state.get("team", [])
+	if not team.is_empty():
+		active_character_id = str(team[0])
+		var active_character: Dictionary = Game.character(active_character_id)
+		active_skill = str(active_character.get("skill", ""))
+		active_skill_name = str(active_character.get("skill_name", "校园专注"))
 	var spec: Dictionary = cfg.get("tutorial" if tutorial else "standard", {})
 	dragon_max = int(spec.get("hp", 100))
 	dragon_hp = dragon_max
@@ -343,7 +352,7 @@ func _next_question(first: bool = false) -> void:
 		else:
 			b.visible = false
 	feedback_label.text = ""
-	status_label.text = "智力 %d：题目难度 %s。答对伤龙，答错受伤。" % [intel, tag]
+	status_label.text = "智力 %d：题目难度 %s。答对伤龙，答错受伤。出战被动：%s" % [intel, tag, active_skill_name if not active_skill_name.is_empty() else "校园专注"]
 	combo_label.text = ("连对 ×%d（伤害 +%d%%）" % [combo, int(combo * 5)]) if combo > 0 else ""
 	_refresh_bars()
 
@@ -365,27 +374,34 @@ func _answer(index: int) -> void:
 		best_combo = maxi(best_combo, combo)
 		intel = mini(intel + int(cfg.get("intel_right_gain", 1)), intel_max)
 		var dmg: int = int(int(cfg.get("dragon_damage_on_right", 25)) * (1.0 + combo * float(cfg.get("combo_bonus", 0.05))))
+		var skill_result := _skill_effect(true, dmg, combo)
+		dmg = int(skill_result.get("damage", dmg))
 		dmg = int(round(dmg))
 		dragon_hp = maxi(0, dragon_hp - dmg)
 		hero_node.play("cast")
 		dragon_node.play("hit")
 		dragon_node.modulate = Color(2.2, 1.3, 1.3)
 		_show_damage(dmg, true)
-		feedback_label.text = "答对！魔法命中恶龙，造成 %d 伤害。%s" % [dmg, str(current.get("explanation", ""))]
+		feedback_label.text = "答对！魔法命中恶龙，造成 %d 伤害。%s%s" % [dmg, str(current.get("explanation", "")), str(skill_result.get("message", ""))]
 		feedback_label.add_theme_color_override("font_color", Color("75e1b1"))
 		status_label.text = "连对 ×%d　智力 +1 → %d" % [combo, intel]
 	else:
 		option_buttons[index].modulate = Color(1.5, 0.5, 0.5)
 		wrong_count += 1
+		var combo_before := combo
 		combo = 0
 		intel = maxi(intel - int(cfg.get("intel_wrong_penalty", 2)), intel_min)
 		var dmg: int = int(cfg.get("hero_damage_on_wrong", 15))
+		var skill_result := _skill_effect(false, dmg, combo_before)
+		dmg = int(skill_result.get("damage", dmg))
+		if bool(skill_result.get("preserve_combo", false)):
+			combo = combo_before
 		hp = maxi(0, hp - dmg)
 		hero_node.play("hit")
 		hero_node.modulate = Color(1.8, 0.7, 0.7)
 		dragon_node.play("idle")
 		_show_damage(dmg, false)
-		feedback_label.text = "答错！恶龙反击，你受到 %d 伤害。正确答案：%s" % [dmg, str(current.get("options", ["?"])[correct])]
+		feedback_label.text = "答错！恶龙反击，你受到 %d 伤害。正确答案：%s%s" % [dmg, str(current.get("options", ["?"])[correct]), str(skill_result.get("message", ""))]
 		feedback_label.add_theme_color_override("font_color", Color("ff8a8a"))
 		status_label.text = "智力 -2 → %d（题目变难）" % intel
 
@@ -401,6 +417,113 @@ func _answer(index: int) -> void:
 		_finish(false)
 	else:
 		_next_question()
+
+func _skill_effect(correct: bool, base_damage: int, combo_count: int) -> Dictionary:
+	var result: Dictionary = {"damage": base_damage, "message": "", "preserve_combo": false}
+	if active_skill.is_empty():
+		return result
+	if correct:
+		match active_skill:
+			"star_shot":
+				if combo_count >= 2:
+					result.damage += 8
+					result.message = " 星点速射触发，连击伤害额外 +8。"
+			"resonant_strike":
+				if combo_count >= 2:
+					result.damage = roundi(float(result.damage) * 1.2)
+					result.message = " 弦音突进触发，本次伤害提高 20%。"
+			"dawn_dash":
+				if combo_count >= 3:
+					stamina = minf(stamina_max, stamina + 8.0)
+					result.message = " 破晓冲刺触发，战斗体力 +8。"
+			"photon_lance":
+				result.damage = roundi(float(result.damage) * 1.15)
+				result.message = " 光子长矛聚焦，伤害提高 15%。"
+			"limit_chain":
+				result.damage += combo_count * 2
+				result.message = " 极限链叠加，连击额外转化为伤害。"
+			"echo_note":
+				hp = mini(hp_max, hp + 2)
+				result.message = " 回声便签为队伍恢复 2 点血量。"
+			"arc_pass":
+				if combo_count >= 2:
+					result.damage += 6
+					result.message = " 弧线传球接力，伤害额外 +6。"
+			"pendulum_field":
+				if correct_count == 1:
+					result.damage += 10
+					result.message = " 摆线场校准完成，首题奖励伤害 +10。"
+			"leaf_restore":
+				if correct_count % 2 == 0:
+					hp = mini(hp_max, hp + 6)
+					result.message = " 叶脉回生恢复 6 点血量。"
+			"legendary_call":
+				if correct_count == 1:
+					combo = mini(combo + 1, int(cfg.get("combo_cap", 5)))
+					result.damage += 5
+					result.message = " 传奇号角让连击从 1 层起步。"
+			"debug_burst":
+				if combo_count >= 2:
+					result.damage += 5
+					result.message = " 调试爆发追加 5 点伤害。"
+			"harmony_wave":
+				if combo_count >= 4:
+					hp = mini(hp_max, hp + 5)
+					result.message = " 和声波为队伍恢复 5 点血量。"
+			"ridge_break":
+				if _difficulty_tier() == "hard":
+					result.damage = roundi(float(result.damage) * 1.35)
+					result.message = " 山脊破势克制困难题，伤害提高 35%。"
+			"warm_meal":
+				if correct_count == 1:
+					hp = mini(hp_max, hp + 8)
+					result.message = " 热饭补给恢复 8 点血量。"
+			"fourier_crown":
+				result.damage = roundi(float(result.damage) * 1.1)
+				intel = mini(intel_max, intel + 1)
+				result.message = " 傅里叶冠冕提高伤害并恢复 1 点智力。"
+			"crystal_shift":
+				if wrong_count >= 2:
+					result.damage += wrong_count * 3
+					result.message = " 晶格偏移把连续失误转为反击增幅。"
+			"memory_restore":
+				intel = mini(intel_max, intel + 1)
+				result.message = " 记忆修复恢复 1 点智力。"
+			"vector_drive":
+				result.damage = roundi(float(result.damage) * 1.08)
+				result.message = " 向量推进提高 8% 伤害。"
+			"resonance_heal":
+				if combo_count >= 3:
+					hp = mini(hp_max, hp + 5)
+					result.message = " 共振疗愈恢复 5 点血量。"
+			"catalyst_bloom":
+				if combo_count >= 2:
+					intel = mini(intel_max, intel + 1)
+					result.message = " 催化绽放恢复 1 点智力。"
+			"autumn_meter":
+				if combo_count >= 2:
+					result.damage += 4
+					result.message = " 秋叶节拍追加 4 点伤害。"
+	else:
+		match active_skill:
+			"ink_barrier":
+				result.damage = maxi(1, base_damage - 4)
+				result.message = " 墨线护页减免 4 点伤害。"
+			"tide_guard":
+				result.preserve_combo = combo_count > 0
+				if result.preserve_combo:
+					result.message = " 潮汐护场保留 1 层连击。"
+			"compile_shield":
+				result.preserve_combo = true
+				result.damage = maxi(1, base_damage - 3)
+				result.message = " 编译护盾避免连击清零并减免 3 点伤害。"
+			"blueprint_wall":
+				result.damage = maxi(1, base_damage - 5)
+				result.message = " 图纸墙生成护盾，减免 5 点伤害。"
+			"blue_current":
+				result.damage = maxi(1, base_damage - 2)
+				result.message = " 蓝流回旋减免 2 点反击伤害。"
+	return result
 
 func _show_damage(dmg: int, to_dragon: bool) -> void:
 	var lbl := Label.new()
