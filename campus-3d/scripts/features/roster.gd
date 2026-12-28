@@ -101,7 +101,8 @@ func _refresh() -> void:
 		var character: Dictionary = Game.character(str(id))
 		var record: Dictionary = Game.state.roster[id]
 		var character_id := str(id)
-		var button := _button("%s　Lv.%d\n%s" % [character.get("name", id), int(record.get("level", 1)), "已出战" if Game.state.team.has(id) else "待命"], func(): selected_id = character_id; _show_character())
+		var tier := str(character.get("tier", {"gold":"S", "purple":"A", "blue":"C"}.get(str(character.get("rarity", "blue")), "C")))
+		var button := _button("[%s] %s　Lv.%d\n%s" % [tier, character.get("name", id), int(record.get("level", 1)), "已出战" if Game.state.team.has(id) else "待命"], func(): selected_id = character_id; _show_character())
 		button.custom_minimum_size.y = 76
 		button.add_theme_color_override("font_color", Game.rarity_color(str(character.get("rarity", "blue"))))
 		list_column.add_child(button)
@@ -120,7 +121,14 @@ func _show_character() -> void:
 	var level := int(record.get("level", 1))
 	var cost := 40 + 20 * (level - 1)
 	var skills := {"strike": "强力一击：蓝色 1.6 倍、紫色 1.8 倍攻击，冷却两个自身回合。", "shield": "星光护盾：全队各获 18 点护盾，不叠加，至施法者下次行动，冷却两个自身回合。", "heal_strike": "星辉斩：1.8 倍攻击，并为血量比例最低的存活队友恢复至多 12 HP，冷却两个自身回合。"}
-	details.text = "%s　%s\n\n等级 %d / 10　　星级 %d / 3\n生命 %d　攻击 %d　防御 %d\n经验 %d / %d　碎片 %d\n\n%s\n\n%s" % [character.get("name", selected_id), character.get("role", "校园伙伴"), level, int(record.get("star", 0)), int(stat.get("hp", 0)), int(stat.get("atk", 0)), int(stat.get("def", 0)), int(record.get("xp", 0)), cost, int(record.get("shards", 0)), skills.get(str(character.get("skill", "strike")), "普通攻击"), "已在出战队伍中" if Game.state.team.has(selected_id) else "可选择一个队伍位置替换"]
+	var skill_name := str(character.get("skill_name", ""))
+	var skill_desc := str(character.get("skill_desc", ""))
+	if skill_name.is_empty():
+		skill_name = "基础技能"
+	if skill_desc.is_empty():
+		skill_desc = skills.get(str(character.get("skill", "strike")), "普通攻击")
+	var tier := str(character.get("tier", {"gold":"S", "purple":"A", "blue":"C"}.get(str(character.get("rarity", "blue")), "C")))
+	details.text = "%s　[%s]　%s\n\n性别 %s　　等级 %d / 10　　星级 %d / 3\n生命 %d　攻击 %d　防御 %d\n经验 %d / %d　碎片 %d\n\n技能：%s\n%s\n\n%s" % [character.get("name", selected_id), tier, character.get("role", "校园伙伴"), "男" if str(character.get("gender", "M")) == "M" else "女", level, int(record.get("star", 0)), int(stat.get("hp", 0)), int(stat.get("atk", 0)), int(stat.get("def", 0)), int(record.get("xp", 0)), cost, int(record.get("shards", 0)), skill_name, skill_desc, "已在出战队伍中" if Game.state.team.has(selected_id) else "可选择一个队伍位置替换"]
 	join_button.disabled = Game.state.team.has(selected_id)
 	level_button.disabled = level >= 10 or int(record.get("xp", 0)) < cost
 	star_button.disabled = int(record.get("star", 0)) >= 3 or int(record.get("shards", 0)) < 3
@@ -131,7 +139,9 @@ func _show_character() -> void:
 	if path.is_empty():
 		path = str(character.get("poster", ""))
 	portrait.texture = null
-	if not path.is_empty() and FileAccess.file_exists(path):
+	if path.ends_with(".svg") and ResourceLoader.exists(path):
+		portrait.texture = load(path) as Texture2D
+	elif not path.is_empty() and FileAccess.file_exists(path):
 		var loaded_image := Image.load_from_file(path)
 		if loaded_image != null and not loaded_image.is_empty():
 			portrait.texture = ImageTexture.create_from_image(loaded_image)

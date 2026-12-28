@@ -6,8 +6,10 @@ var drawing := false
 var results: Array = []
 var current_result := 0
 var best_rarity := "blue"
+var best_tier := "C"
 var currency_label: Label
 var pity_label: Label
+var materials_label: Label
 var reveal_label: Label
 var result_label: Label
 var poster: TextureRect
@@ -16,6 +18,7 @@ var ten_button: Button
 var skip_button: Button
 var next_button: Button
 var exit_button: Button
+var bgm: AudioStreamPlayer
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -31,7 +34,7 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	column.add_child(header)
 	var title := Label.new()
-	title.text = "肥西路 · 星轨招募"
+	title.text = "肥西路 · 常驻星轨招募"
 	title.add_theme_font_size_override("font_size", 28)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
@@ -39,6 +42,9 @@ func _ready() -> void:
 	header.add_child(exit_button)
 	currency_label = Label.new()
 	column.add_child(currency_label)
+	materials_label = Label.new()
+	materials_label.add_theme_font_size_override("font_size", 14)
+	column.add_child(materials_label)
 	pity_label = Label.new()
 	pity_label.add_theme_font_size_override("font_size", 15)
 	column.add_child(pity_label)
@@ -62,11 +68,11 @@ func _ready() -> void:
 	reveal_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texts.add_child(reveal_label)
 	result_label = Label.new()
-	result_label.text = "课堂积累星砂，在校园遇见新伙伴。\n角色二次元海报等待手绘上传。\n当前为本地原型，不含付费抽卡。"
+	result_label.text = "课堂积累星砂，在校园遇见新伙伴。\n海报采用校园主题二次元插画，实机角色保持像素化表现。"
 	result_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texts.add_child(result_label)
 	var odds := Label.new()
-	odds.text = "金色 2% · 紫色 18% · 蓝色 80%　|　10 次必得紫色或以上，50 次必得金色。\n十连按顺序结算；金色重置双保底。重复角色转为 1 碎片。结果先保存，再播放动画。"
+	odds.text = "S 级 2% · A 级 18% · B 级 30% · C 级 50%　|　10 次必得 A/S，50 次必得 S。\n常驻池会额外概率掉落数学分析 B1/B2。限定池正在开发，当前不会进入常驻池。"
 	odds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	odds.add_theme_font_size_override("font_size", 14)
 	column.add_child(odds)
@@ -75,11 +81,17 @@ func _ready() -> void:
 	column.add_child(buttons)
 	one_button = _button("招募一次 · 100 星砂", func(): _pull(1))
 	ten_button = _button("招募十次 · 1000 星砂", func(): _pull(10))
+	var limited_button := _button("限定池 · 开发中", func(): pass)
+	limited_button.disabled = true
 	skip_button = _button("跳过动画", _skip)
 	next_button = _button("下一位", _next)
-	for button in [one_button, ten_button, skip_button, next_button]:
+	for button in [one_button, ten_button, limited_button, skip_button, next_button]:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		buttons.add_child(button)
+	bgm = AudioStreamPlayer.new()
+	bgm.stream = load("res://assets/audio/recruit_theme.wav") if ResourceLoader.exists("res://assets/audio/recruit_theme.wav") else null
+	bgm.volume_db = -8.0
+	add_child(bgm)
 	_refresh()
 
 func _button(text: String, callback: Callable) -> Button:
@@ -91,6 +103,8 @@ func _button(text: String, callback: Callable) -> Button:
 
 func _refresh() -> void:
 	currency_label.text = "持有星砂　%d" % int(Game.state.get("stars", 0))
+	var materials: Dictionary = Game.state.get("materials", {})
+	materials_label.text = "教材材料　B1 ×%d　·　B2 ×%d" % [int(materials.get("math_b1", 0)), int(materials.get("math_b2", 0))]
 	pity_label.text = "距金色保底最多 %d 次　·　距紫色或以上保底最多 %d 次" % [50 - int(Game.state.get("pity_gold", 0)), 10 - int(Game.state.get("pity_purple", 0))]
 	one_button.disabled = drawing or int(Game.state.get("stars", 0)) < 100
 	ten_button.disabled = drawing or int(Game.state.get("stars", 0)) < 1000
@@ -109,7 +123,10 @@ func _pull(count: int) -> void:
 		return
 	current_result = 0
 	best_rarity = "blue"
+	best_tier = "C"
 	for result in results:
+		var tier := str(result.get("tier", "C"))
+		if _tier_rank(tier) > _tier_rank(best_tier): best_tier = tier
 		if str(result.get("rarity", "blue")) == "gold":
 			best_rarity = "gold"
 		elif str(result.get("rarity", "blue")) == "purple" and best_rarity != "gold":
@@ -117,6 +134,8 @@ func _pull(count: int) -> void:
 	drawing = true
 	animation_time = 0.0
 	poster.texture = null
+	if is_instance_valid(bgm):
+		bgm.play()
 	reveal_label.text = "星光正在划过肥西路…"
 	reveal_label.modulate = Color.WHITE
 	result_label.text = "本次结果已保存，跳过或退出都不会重复扣款。"
@@ -136,6 +155,7 @@ func _skip() -> void:
 	if results.is_empty():
 		return
 	drawing = false
+	if is_instance_valid(bgm): bgm.stop()
 	_show_result()
 	_refresh()
 
@@ -150,8 +170,9 @@ func _show_result() -> void:
 	var id := str(result.get("id", ""))
 	var character: Dictionary = Game.character(id)
 	var rarity := str(result.get("rarity", "blue"))
-	var rarity_text := {"blue": "蓝色 · 同行者", "purple": "紫色 · 闪耀伙伴", "gold": "金色 · 星辉伙伴"}
-	reveal_label.text = "%s\n%s" % [rarity_text.get(rarity, "蓝色"), character.get("name", id)]
+	var tier := str(result.get("tier", {"gold":"S", "purple":"A", "blue":"C"}.get(rarity, "C")))
+	var rarity_text := {"S": "S 级 · 星辉伙伴", "A": "A 级 · 闪耀伙伴", "B": "B 级 · 校园伙伴", "C": "C 级 · 同行者"}
+	reveal_label.text = "%s\n%s" % [rarity_text.get(tier, "C 级"), character.get("name", id)]
 	reveal_label.modulate = Game.rarity_color(rarity)
 	var asset: Dictionary = Game.state.get("assets", {}).get(id, {})
 	var path := str(asset.get("poster", ""))
@@ -160,15 +181,27 @@ func _show_result() -> void:
 	if path.is_empty():
 		path = str(character.get("poster", ""))
 	poster.texture = null
-	if not path.is_empty() and FileAccess.file_exists(path):
-		var loaded_image := Image.load_from_file(path)
-		if loaded_image != null and not loaded_image.is_empty():
-			poster.texture = ImageTexture.create_from_image(loaded_image)
+	poster.texture = _load_poster(path)
 	var extra := "重复角色 · 已转化为 1 碎片" if bool(result.get("duplicate", false)) else "新伙伴已加入角色库"
+	var bonus: Dictionary = result.get("bonus", {})
+	if not bonus.is_empty(): extra += "\n额外获得：%s ×%d" % [str(bonus.get("name", bonus.get("id", "教材"))), int(bonus.get("amount", 1))]
 	var all_names: Array[String] = []
 	for item in results:
 		all_names.append(str(Game.character(str(item.get("id", ""))).get("name", item.get("id", ""))))
-	result_label.text = "%d / %d　%s\n%s\n\n本次招募：%s" % [current_result + 1, results.size(), extra, "二次元角色海报待上传（非最终美术）" if poster.texture == null else "已加载外部手绘海报", "、".join(all_names)]
+	result_label.text = "%d / %d　%s\n%s\n\n本次招募：%s" % [current_result + 1, results.size(), extra, "海报资源未加载" if poster.texture == null else "校园主题二次元海报", "、".join(all_names)]
+
+func _load_poster(path: String) -> Texture2D:
+	if path.is_empty(): return null
+	if path.ends_with(".svg") and ResourceLoader.exists(path):
+		var resource = load(path)
+		return resource as Texture2D
+	if FileAccess.file_exists(path):
+		var image := Image.load_from_file(path)
+		if image != null and not image.is_empty(): return ImageTexture.create_from_image(image)
+	return null
+
+func _tier_rank(tier: String) -> int:
+	return {"C": 0, "B": 1, "A": 2, "S": 3}.get(tier, 0)
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("101d2a"))
@@ -191,6 +224,23 @@ func _draw() -> void:
 			var tail := head - direction * index * 8
 			draw_circle(tail, maxf(1, 8 - index * 0.28), Color(color, (1.0 - index / 22.0) * 0.75))
 		draw_circle(head, 7, Color.WHITE)
+		if best_tier == "S" and animation_time > 1.45:
+			for ray in range(12):
+				var angle := float(ray) * TAU / 12.0 + elapsed * .35
+				var inner := head + Vector2(cos(angle), sin(angle)) * 28.0
+				var outer := head + Vector2(cos(angle), sin(angle)) * (70.0 + 12.0 * sin(elapsed * 4.0 + ray))
+				draw_line(inner, outer, Color(color, .82), 3.0)
+			draw_arc(head, 42.0 + 18.0 * sin(animation_time * 5.0), 0, TAU, 48, Color("ffe5a3"), 4.0)
+		elif best_tier == "A" and animation_time > 1.35:
+			var diamond := PackedVector2Array([head + Vector2(0,-48), head + Vector2(48,0), head + Vector2(0,48), head + Vector2(-48,0)])
+			draw_polyline(diamond, Color("e6b6ff"), 5.0)
+			draw_arc(head, 58.0, -elapsed, TAU - elapsed, 48, Color(color, .72), 3.0)
+		elif best_tier == "B" and animation_time > 1.25:
+			for star in range(5):
+				var p := head + Vector2(cos(elapsed * 1.6 + star * 1.26), sin(elapsed * 1.6 + star * 1.26)) * (34.0 + star * 7.0)
+				draw_circle(p, 4.0, Color("a7e7ff"))
+		else:
+			draw_arc(head, 38.0, 0, TAU, 32, Color(color, .5), 2.0)
 		if animation_time > 2.5:
 			draw_arc(head, (animation_time - 2.5) * 260, 0, TAU, 64, Color(color, maxf(0, 1 - (animation_time - 2.5))), 3)
 	elif poster != null and poster.texture == null:

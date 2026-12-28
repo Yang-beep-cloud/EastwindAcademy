@@ -12,6 +12,7 @@ const Notes = preload("res://scripts/features/notes.gd")
 const Experiment = preload("res://scripts/world/experiment.gd")
 const Admin = preload("res://scripts/features/admin.gd")
 const SchoolSong = preload("res://scripts/core/school_song.gd")
+const StaminaBadge = preload("res://scripts/ui/campus_stamina_badge.gd")
 
 var ui_layer: CanvasLayer
 var campus: Node2D
@@ -23,6 +24,7 @@ var labels := {}
 var legacy_campus = false
 var map_mode_button: Button
 var daily_button: Button
+var stamina_badge: Control
 
 func _ready() -> void:
 	# UI 必须放在 CanvasLayer，避免被 Camera2D 变换
@@ -35,6 +37,7 @@ func _ready() -> void:
 	Game.changed.connect(_refresh_hud)
 	Game.notification.connect(_toast)
 	CampusContracts.changed.connect(_refresh_hud)
+	Game.stamina_changed.connect(_refresh_hud)
 	_build_login()
 	if OS.get_cmdline_user_args().has("--campus-check"):
 		add_child(preload("res://scripts/core/campus_check.gd").new())
@@ -225,6 +228,8 @@ func _build_hud() -> void:
 
 	labels.name = _chip(bar, "旅人")
 	labels.stars = _chip(bar, "星石 0")
+	stamina_badge = StaminaBadge.new()
+	bar.add_child(stamina_badge)
 	labels.levels = _chip(bar, "队伍 Lv.1")
 	labels.reputation = _chip(bar, "校园声望 Lv.1")
 
@@ -371,6 +376,10 @@ func _close_overlay() -> void:
 	_refresh_hud()
 
 func _open_battle(tutorial: bool = false) -> void:
+	if not tutorial:
+		var cost := int(Game.config.get("stamina", {}).get("battle_cost", 20))
+		if not Game.consume_stamina(cost, "星轨试炼"):
+			return
 	var b := Battle.new()
 	b.tutorial = tutorial
 	_open_panel(b)

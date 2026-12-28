@@ -2,6 +2,7 @@ extends Node
 
 signal changed
 signal notification(text: String)
+signal stamina_changed
 
 var config: Dictionary = {}
 var state: Dictionary = {}
@@ -34,6 +35,7 @@ func load_remote_state(remote: Dictionary) -> void:
 		state["notes"] = []
 	if not state.has("assets"):
 		state["assets"] = {}
+	_ensure_resource_state()
 	profile_path = "user://profiles/remote_" + str(state.get("name", "player")).sha256_text().substr(0, 16) + ".json"
 	save()
 	notice("已从服务器载入存档")
@@ -53,7 +55,7 @@ func login(profile: String) -> bool:
 	var key = profile.sha256_text().substr(0, 24)
 	DirAccess.make_dir_recursive_absolute("user://profiles")
 	profile_path = "user://profiles/" + key + ".json"
-	state = {"version":1,"name":profile,"stars":0,"team":["lin","chen","xu"],"roster":{},"pity_gold":0,"pity_purple":0,"history":[],"daily":{},"events":{},"experiment":{"step":0,"records":[],"answers":[],"completed":false},"position":_spawn_array(),"notes":[],"onboarding":false,"guided":false,"settings":{"reduce_motion":false},"assets":{}}
+	state = {"version":1,"name":profile,"stars":0,"team":["lin","chen","xu"],"roster":{},"pity_gold":0,"pity_purple":0,"history":[],"daily":{},"events":{},"experiment":{"step":0,"records":[],"answers":[],"completed":false},"position":_spawn_array(),"notes":[],"onboarding":false,"guided":false,"settings":{"reduce_motion":false},"assets":{},"materials":{"math_b1":0,"math_b2":0},"stamina":120,"stamina_max":120,"stamina_updated_at":int(Time.get_unix_time_from_system())}
 	for id in state.team:
 		state.roster[id] = {"level":1,"xp":0,"star":0,"shards":0}
 	if FileAccess.file_exists(profile_path):
@@ -63,6 +65,57 @@ func login(profile: String) -> bool:
 			return false
 		state.merge(saved, true)
 	save()
+	return true
+
+func _ensure_resource_state() -> void:
+	if not state.get("materials") is Dictionary:
+		state["materials"] = {}
+	var materials: Dictionary = state.materials
+	for id in ["math_b1", "math_b2"]:
+		if not materials.has(id): materials[id] = 0
+	var stamina_cfg: Dictionary = config.get("stamina", {})
+	var stamina_max := int(state.get("stamina_max", stamina_cfg.get("max", 120)))
+	state["stamina_max"] = maxi(1, stamina_max)
+	if not state.has("stamina"):
+		state["stamina"] = state.stamina_max
+	if not state.has("stamina_updated_at"):
+		state["stamina_updated_at"] = int(Time.get_unix_time_from_system())
+
+func refresh_stamina() -> void:
+	if state.is_empty(): return
+	_ensure_resource_state()
+	var max_value := int(state.get("stamina_max", 120))
+	var current := int(state.get("stamina", max_value))
+	var now := int(Time.get_unix_time_from_system())
+	var last := int(state.get("stamina_updated_at", now))
+	var interval := maxi(30, int(config.get("stamina", {}).get("regen_seconds", 300)))
+	if current >= max_value:
+		state["stamina"] = max_value
+		state["stamina_updated_at"] = now
+		return
+	var gained := floori(float(now - last) / float(interval))
+	if gained <= 0: return
+	state["stamina"] = mini(max_value, current + gained)
+	state["stamina_updated_at"] = last + gained * interval
+	save()
+	stamina_changed.emit()
+
+func stamina_summary() -> Dictionary:
+	refresh_stamina()
+	_ensure_resource_state()
+	return {"value": int(state.get("stamina", 0)), "max": int(state.get("stamina_max", 120)), "materials": state.get("materials", {}).duplicate(true)}
+
+func consume_stamina(amount: int, reason: String = "") -> bool:
+	refresh_stamina()
+	_ensure_resource_state()
+	var cost := maxi(0, amount)
+	if int(state.get("stamina", 0)) < cost:
+		notice("体力不足。绿色体力圆环恢复后再进行%s。" % (reason if not reason.is_empty() else "本次通关"))
+		return false
+	state["stamina"] = int(state.stamina) - cost
+	state["stamina_updated_at"] = int(Time.get_unix_time_from_system())
+	save()
+	stamina_changed.emit()
 	return true
 
 func save() -> void:
@@ -164,30 +217,53 @@ func recruit(count: int, op_id: String = "") -> Array:
 		notice("星石不足。完成纪要引导与一次答题，可领新手 1000 星石。")
 		return []
 	var results: Array = []
+	_ensure_resource_state()
 	for i in range(count):
 		state.pity_gold += 1
 		state.pity_purple += 1
-		var rarity = "blue"
+		var tier := "C"
 		var roll = rng.randf()
-		if int(state.pity_gold) >= int(config.gacha.gold_pity) or roll < float(config.gacha.gold_rate):
-			rarity = "gold"
-		elif int(state.pity_purple) >= int(config.gacha.purple_pity) or roll < float(config.gacha.gold_rate) + float(config.gacha.purple_rate):
-			rarity = "purple"
-		if rarity == "gold":
+		var s_rate := float(config.gacha.get("gold_rate", 0.02))
+		var a_rate := float(config.gacha.get("purple_rate", 0.18))
+		var b_rate := float(config.gacha.get("blue_rate", 0.30))
+		if int(state.pity_gold) >= int(config.gacha.gold_pity) or roll < s_rate:
+			tier = "S"
+		elif int(state.pity_purple) >= int(config.gacha.purple_pity) or roll < s_rate + a_rate:
+			tier = "A"
+		elif roll < s_rate + a_rate + b_rate:
+			tier = "B"
+		var rarity: String = str({"S":"gold", "A":"purple", "B":"blue", "C":"blue"}.get(tier, "blue"))
+		if tier == "S":
 			state.pity_gold = 0
-		if rarity != "blue":
+		if tier in ["S", "A"]:
 			state.pity_purple = 0
 		var pool: Array = []
 		for c in config.characters:
-			if c.rarity == rarity:
+			var character_tier := str(c.get("tier", ""))
+			if character_tier.is_empty(): character_tier = {"gold":"S", "purple":"A", "blue":"C"}.get(str(c.get("rarity", "blue")), "C")
+			if character_tier == tier:
 				pool.append(c)
+		if pool.is_empty():
+			for c in config.characters:
+				if str(c.get("rarity", "blue")) == rarity: pool.append(c)
+		if pool.is_empty(): continue
 		var picked = pool[rng.randi_range(0,pool.size()-1)]
 		var dup = state.roster.has(picked.id)
 		if dup:
 			state.roster[picked.id].shards += 1
 		else:
 			state.roster[picked.id] = {"level":1,"xp":0,"star":0,"shards":0}
-		results.append({"id":picked.id,"rarity":rarity,"duplicate":dup})
+		var bonus: Dictionary = {}
+		var material_roll := rng.randf()
+		var b2_rate := float(config.gacha.get("material_bonus_rates", {}).get("math_b2", 0.025))
+		var b1_rate := float(config.gacha.get("material_bonus_rates", {}).get("math_b1", 0.10))
+		if material_roll < b2_rate:
+			bonus = {"id":"math_b2", "name":str(config.get("materials", {}).get("math_b2", {}).get("name", "数学分析 B2")), "amount":1}
+		elif material_roll < b2_rate + b1_rate:
+			bonus = {"id":"math_b1", "name":str(config.get("materials", {}).get("math_b1", {}).get("name", "数学分析 B1")), "amount":1}
+		if not bonus.is_empty():
+			state.materials[bonus.id] = int(state.materials.get(bonus.id, 0)) + 1
+		results.append({"id":picked.id,"rarity":rarity,"tier":tier,"duplicate":dup,"bonus":bonus})
 	state.stars -= count*int(config.gacha.cost)
 	state.history.push_front({"time":Time.get_datetime_string_from_system(),"results":results.duplicate(true)})
 	if state.history.size() > 200:
