@@ -237,7 +237,7 @@ func _build_hud() -> void:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(spacer)
 
-	for item in [["队伍", _open_roster], ["纪要", _open_notes], ["今日委托", _open_daily_contracts], ["菜单", _open_menu]]:
+	for item in [["队伍", _open_roster], ["招募", _open_recruit], ["纪要", _open_notes], ["今日委托", _open_daily_contracts], ["菜单", _open_menu]]:
 		var b := AppUI.button(item[0])
 		b.custom_minimum_size = Vector2(108 if item[0] == "今日委托" else 78, 36)
 		b.pressed.connect(item[1])
@@ -587,6 +587,10 @@ func _open_menu() -> void:
 	col.add_child(AppUI.label("菜单", 24, AppUI.GOLD))
 	col.add_child(AppUI.label("档案：%s" % str(Game.state.get("name", "")), 14, AppUI.MUTED))
 	col.add_child(AppUI.label("星石：%d" % int(Game.state.get("stars", 0)), 14, AppUI.MUTED))
+	var resource_summary := Game.stamina_summary()
+	var material_summary: Dictionary = resource_summary.get("materials", {})
+	col.add_child(AppUI.label("绿色体力：%d / %d" % [int(resource_summary.get("value", 0)), int(resource_summary.get("max", 120))], 14, Color("8ee9a9")))
+	col.add_child(AppUI.label("中科大教材：上册 B1 ×%d　下册 B2 ×%d" % [int(material_summary.get("math_b1", 0)), int(material_summary.get("math_b2", 0))], 14, AppUI.MUTED))
 
 	var reduce := CheckButton.new()
 	reduce.text = "减少动态效果"
