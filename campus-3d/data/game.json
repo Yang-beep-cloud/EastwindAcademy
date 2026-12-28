@@ -2014,15 +2014,25 @@
   ],
   "materials": {
     "math_b1": {
-      "name": "数学分析 B1",
-      "description": "低级升级材料。记录极限、连续与一元微积分的课堂笔记。",
+      "name": "中科大数学分析教程·上册（第4版）",
+      "short_name": "数学分析 B1",
+      "description": "低级升级材料。中国科学技术大学出版社《数学分析教程》上册第4版，覆盖实数、数列极限、连续、导数、Taylor定理、积分与多变量微分。",
       "tier": "B1",
+      "edition": "第4版",
+      "authors": "常庚哲、史济怀",
+      "publisher": "中国科学技术大学出版社",
+      "source_url": "https://press.ustc.edu.cn/2026/0407/c29280a725832/page.htm",
       "icon": "res://assets/materials/math_analysis_b1.svg"
     },
     "math_b2": {
-      "name": "数学分析 B2",
-      "description": "高级升级材料。记录积分、级数与 Fourier 分析的进阶笔记。",
+      "name": "中科大数学分析教程·下册（第4版）",
+      "short_name": "数学分析 B2",
+      "description": "高级升级材料。中国科学技术大学出版社《数学分析教程》下册第4版，覆盖多重积分、曲线积分、曲面积分、场的数学、级数、反常积分与Fourier分析。",
       "tier": "B2",
+      "edition": "第4版",
+      "authors": "常庚哲、史济怀",
+      "publisher": "中国科学技术大学出版社",
+      "source_url": "https://www.zxhsd.com/kgsm/ts/2026/03/13/6798194.shtml",
       "icon": "res://assets/materials/math_analysis_b2.svg"
     }
   },

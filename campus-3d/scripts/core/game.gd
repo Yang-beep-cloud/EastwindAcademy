@@ -258,9 +258,9 @@ func recruit(count: int, op_id: String = "") -> Array:
 		var b2_rate := float(config.gacha.get("material_bonus_rates", {}).get("math_b2", 0.025))
 		var b1_rate := float(config.gacha.get("material_bonus_rates", {}).get("math_b1", 0.10))
 		if material_roll < b2_rate:
-			bonus = {"id":"math_b2", "name":str(config.get("materials", {}).get("math_b2", {}).get("name", "数学分析 B2")), "amount":1}
+			bonus = {"id":"math_b2", "name":str(config.get("materials", {}).get("math_b2", {}).get("name", "中科大数学分析教程·下册（第4版）")), "amount":1}
 		elif material_roll < b2_rate + b1_rate:
-			bonus = {"id":"math_b1", "name":str(config.get("materials", {}).get("math_b1", {}).get("name", "数学分析 B1")), "amount":1}
+			bonus = {"id":"math_b1", "name":str(config.get("materials", {}).get("math_b1", {}).get("name", "中科大数学分析教程·上册（第4版）")), "amount":1}
 		if not bonus.is_empty():
 			state.materials[bonus.id] = int(state.materials.get(bonus.id, 0)) + 1
 		results.append({"id":picked.id,"rarity":rarity,"tier":tier,"duplicate":dup,"bonus":bonus})

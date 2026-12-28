@@ -72,7 +72,7 @@ func _ready() -> void:
 	result_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texts.add_child(result_label)
 	var odds := Label.new()
-	odds.text = "S 级 2% · A 级 18% · B 级 30% · C 级 50%　|　10 次必得 A/S，50 次必得 S。\n常驻池会额外概率掉落数学分析 B1/B2。限定池正在开发，当前不会进入常驻池。"
+	odds.text = "S 级 2% · A 级 18% · B 级 30% · C 级 50%　|　10 次必得 A/S，50 次必得 S。\n常驻池额外掉落中科大《数学分析教程》上册 B1 / 下册 B2。限定池正在开发，当前不会进入常驻池。"
 	odds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	odds.add_theme_font_size_override("font_size", 14)
 	column.add_child(odds)
@@ -104,7 +104,7 @@ func _button(text: String, callback: Callable) -> Button:
 func _refresh() -> void:
 	currency_label.text = "持有星砂　%d" % int(Game.state.get("stars", 0))
 	var materials: Dictionary = Game.state.get("materials", {})
-	materials_label.text = "教材材料　B1 ×%d　·　B2 ×%d" % [int(materials.get("math_b1", 0)), int(materials.get("math_b2", 0))]
+	materials_label.text = "中科大教材　上册 B1 ×%d　·　下册 B2 ×%d" % [int(materials.get("math_b1", 0)), int(materials.get("math_b2", 0))]
 	pity_label.text = "距金色保底最多 %d 次　·　距紫色或以上保底最多 %d 次" % [50 - int(Game.state.get("pity_gold", 0)), 10 - int(Game.state.get("pity_purple", 0))]
 	one_button.disabled = drawing or int(Game.state.get("stars", 0)) < 100
 	ten_button.disabled = drawing or int(Game.state.get("stars", 0)) < 1000
