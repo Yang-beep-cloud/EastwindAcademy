@@ -8,7 +8,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-SUFFIXES = {".uid", ".import", ".tscn", ".scn", ".glb", ".png", ".gd", ".gdshader", ".json", ".tres", ".svg", ".res", ".ttf", ".otf", ".po"}
+SUFFIXES = {".uid", ".import", ".tscn", ".scn", ".glb", ".png", ".gd", ".gdshader", ".json", ".tres", ".svg", ".res", ".ttf", ".otf", ".po", ".wav"}
 
 def runtime_files(layout):
     # Large development trees can keep a matching release file list locally.
