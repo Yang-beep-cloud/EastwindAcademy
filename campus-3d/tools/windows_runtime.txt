@@ -44,6 +44,7 @@ scripts/world/campus_basket.gd
 scripts/world/campus_basket.gd.uid
 scripts/world/campus_blender.gd
 scripts/world/campus_blender.gd.uid
+scripts/world/campus_player_3d.gd
 scripts/world/campus_blender_markers.gd
 scripts/world/campus_blender_markers.gd.uid
 scripts/world/campus_clock.gd
