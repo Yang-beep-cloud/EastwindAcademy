@@ -10,6 +10,12 @@ func all_nodes(node: Node) -> Array:
 	var result: Array = [node]
 	for child in node.get_children(): result.append_array(all_nodes(child))
 	return result
+func stable_state(value: Dictionary) -> Dictionary:
+	var copy := value.duplicate(true)
+	# Stamina refresh is a clock-driven cache and may tick while this long menu
+	# tour is rendering. It is intentionally excluded from scene mutation QA.
+	copy.erase("stamina_updated_at")
+	return copy
 func _ready() -> void:
 	Game.profile_path = ""
 	Game.state = {"name":"Blender menu test","stars":0,"roster":{"lin":{"level":1},"chen":{"level":1},"xu":{"level":1}},"team":["lin","chen","xu"],"position":[900,900],"events":{},"experiment":{"completed":false,"step":0,"records":[],"answers":[]},"notes":[],"guided":true,"settings":{"reduce_motion":true},"assets":{},"daily":{}}
@@ -33,7 +39,7 @@ func _ready() -> void:
 				button = node
 		verify(button != null,"menu entry exists "+variant)
 		if button == null: continue
-		var before = Game.state.duplicate(true)
+		var before = stable_state(Game.state)
 		button.pressed.emit()
 		await get_tree().physics_frame
 		await get_tree().physics_frame
@@ -70,7 +76,7 @@ func _ready() -> void:
 		verify(main.campus==campus and not campus.paused,"original campus restored without recreation")
 		verify(campus.player.position.is_equal_approx(original_position),"real campus position unchanged")
 		verify(campus.map_open and campus.player.input_locked,"atlas pause retained after closing preview")
-		verify(Game.state==before and Game.profile_path.is_empty(),"no save/state mutation "+variant)
+		verify(stable_state(Game.state)==before and Game.profile_path.is_empty(),"no save/state mutation "+variant)
 	main.queue_free()
 	await get_tree().process_frame
 	print("BLENDER_INTEGRATION_TEST checks=",checks," failures=",failures)

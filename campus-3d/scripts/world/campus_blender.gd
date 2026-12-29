@@ -11,6 +11,10 @@ var config: Dictionary
 var regions: Dictionary
 var transit: Dictionary
 var region: Dictionary = {}
+## Compatibility view for tools and interaction scripts that inspect the active
+## campus layout directly. It mirrors the current preview data instead of
+## maintaining a second building registry.
+var layout: Dictionary = {}
 var preview: Control
 var player: CharacterBody3D
 var markers: Array = []
@@ -40,6 +44,7 @@ var directory_page = 0
 var results: Array[Dictionary] = []
 var experiment_approached = false
 var save_timer = 0.0
+var auto_walk_active := false
 var ui: Control
 var title: Label
 var status: Label
@@ -151,6 +156,7 @@ func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
 	preview.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_resize_view()
 	preview.get_node("PreviewControls").hide()
+	layout = preview.data
 	_setup_walk_lens()
 	preview.set_process_unhandled_key_input(false)
 	# The adapter supplies interactions; it does not run the preview's E handler.
@@ -160,8 +166,27 @@ func switch_region(id: String, save_current = true, arrival_id = "") -> bool:
 	preview.world.add_child(route_ribbon)
 	region = {"id":id,"label":regions[id].label}
 	markers = regions[id].markers.duplicate(true)
+	# Keep building geometry and interaction metadata in one inspection view.
+	# The Blender scene owns mesh dimensions, while campus_gameplay.json owns
+	# courses, dialogue, notes and transit destinations.
+	layout = preview.data.duplicate(true)
+	var building_rows: Array = layout.get("buildings", []).duplicate(true)
+	var building_index: Dictionary = {}
+	for row in building_rows:
+		building_index[str(row.get("id", ""))] = row
+	for marker in markers:
+		var marker_id := str(marker.get("id", ""))
+		if marker_id.is_empty() or marker.get("kind", "") in ["avenue", "bus", "gate"]:
+			continue
+		if building_index.has(marker_id):
+			building_index[marker_id].merge(marker, true)
+		else:
+			building_rows.append(marker.duplicate(true))
+			building_index[marker_id] = building_rows[building_rows.size() - 1]
+	layout["buildings"] = building_rows
 	active_marker = {}
 	selected_marker = {}
+	auto_walk_active = false
 	last_gate = ""
 	experiment_approached = false
 	var desired = _entry_platform(preview.design_position(preview.data.spawn))
@@ -615,6 +640,32 @@ func _choose_entry(entry: Dictionary) -> void:
 	_frame_guide()
 	_sync_guidance()
 
+## Compatibility route entry used by legacy campus panels and automated
+## interaction tests. The 3D adapter keeps the same destination contract as
+## the older campus scene while resolving the destination through the native
+## walk graph and the independent building meshes in this region.
+func route_to(place: Dictionary) -> bool:
+	if paused or is_transit_busy(): return false
+	if map_open: set_atlas(false)
+	var target := place.duplicate(true)
+	if str(target.get("region", "")).is_empty(): target["region"] = region.id
+	if str(target.get("type", "")).is_empty(): target["type"] = "building"
+	guide.destination = target
+	guide.prepare(self)
+	selected_marker = guide.leg
+	_sync_guidance()
+	if guide.leg.is_empty():
+		Game.notice("这里还没有连通的步行路线。")
+		return false
+	if guide.points.is_empty():
+		Game.notice("这里还没有连通的步行路线。")
+		return false
+	# Legacy campus panels expect route_to to start the guided walk. The
+	# ordinary atlas selection still leaves control with the player, while this
+	# compatibility entry follows the already validated native mesh route.
+	auto_walk_active = true
+	return true
+
 func _clear_guide() -> void:
 	guide.clear()
 	selected_marker = {}
@@ -725,6 +776,7 @@ func _choose_walk_lens(index: int) -> void:
 func set_atlas(value: bool) -> void:
 	if paused or is_transit_busy() or not is_instance_valid(preview): return
 	map_open = value
+	if value: auto_walk_active = false
 	neighbors.visible=not value
 	talk_button.hide()
 	if value: _refresh_atlas()
@@ -741,6 +793,7 @@ func set_atlas(value: bool) -> void:
 
 func set_paused(value: bool) -> void:
 	paused = value
+	if value: auto_walk_active = false
 	ui.visible = not value
 	if not value and map_open: _refresh_atlas()
 	_update_lock()
@@ -748,6 +801,8 @@ func set_paused(value: bool) -> void:
 func _update_lock() -> void:
 	if not is_instance_valid(preview): return
 	preview.input_enabled = not (paused or map_open or is_transit_busy())
+	if is_instance_valid(preview.character):
+		preview.character.set("input_locked", not preview.input_enabled)
 	preview.set_physics_process(preview.input_enabled)
 	if not preview.input_enabled:
 		orbit_dragging = false
@@ -755,6 +810,27 @@ func _update_lock() -> void:
 
 func is_transit_busy() -> bool:
 	return travel_active or station_menu_open
+
+func _advance_auto_walk(delta: float) -> void:
+	if not auto_walk_active or guide.points.size() < 2 or not is_instance_valid(player): return
+	var index := mini(guide.cursor, guide.points.size() - 1)
+	var target: Vector3 = guide.points[index]
+	target.y = player.position.y
+	var offset := target - player.position
+	var distance := offset.length()
+	if distance <= 0.82:
+		if index < guide.points.size() - 1:
+			guide.cursor += 1
+		else:
+			auto_walk_active = false
+		return
+	var direction := offset / distance
+	var step := minf(distance, 3.8 * delta)
+	player.position += direction * step
+	if preview.tunnel != null:
+		player.position.y = preview.tunnel.foot_height(player.position)
+	preview.previous_position = player.position
+	preview.student_body.face(direction)
 
 func return_home() -> void:
 	if paused or is_transit_busy(): return
@@ -804,6 +880,7 @@ func _process(delta: float) -> void:
 	if is_instance_valid(preview) and daylight: daylight.update(preview,timetable)
 	if time_label.text!=timetable.text: time_label.text=timetable.text
 	if not is_instance_valid(player) or paused or map_open or is_transit_busy(): return
+	_advance_auto_walk(delta)
 	var goal:=str(guide.leg.get("id","")) if guide.leg.get("kind","")=="building" else ""
 	neighbors.tick(delta,player,life,region.id,goal,Game.state.get("settings",{}).get("reduce_motion",false))
 	crowd.tick(delta,player,Game.state.get("settings",{}).get("reduce_motion",false))
@@ -833,7 +910,13 @@ func _process(delta: float) -> void:
 		if marker.kind == "gate" and _in_reach(marker,true):
 			request_gate(marker.id)
 			return
-		if marker.id == "p10620" and distance < 2.4 and not experiment_approached and not bool(Game.state.get("experiment",{}).get("completed",false)):
+		var first_teaching_distance: float = distance
+		if marker.id == "p10620" and life.places.has("p10620"):
+			# The official POI pin is the building centroid. The playable door is
+			# the verified activity stop, so arrival checks must use that entrance
+			# or a student can stand at the door without triggering the lesson.
+			first_teaching_distance = player.position.distance_to(life.places["p10620"].stop)
+		if marker.id == "p10620" and first_teaching_distance < 2.4 and not experiment_approached and not bool(Game.state.get("experiment",{}).get("completed",false)):
 			experiment_approached = true
 			visit.emit(marker)
 			return

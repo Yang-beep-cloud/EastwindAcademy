@@ -112,7 +112,11 @@ func run() -> void:
 	verify(campus.player.position.distance_to(start)>.2,"keyboard moves actual 3D character")
 	verify(not campus.request_bus("north"),"cannot board remotely")
 	# The first physics experiment is triggered by actually approaching its marker.
-	place_at(marker("p10620"))
+	# The POI is the building centroid. Approach the verified activity stop so
+	# the compulsory experiment check uses the real playable entrance.
+	campus.player.position = campus.life.places["p10620"].stop
+	campus.player.velocity = Vector3.ZERO
+	campus.preview.previous_position = campus.player.position
 	await get_tree().process_frame
 	await get_tree().process_frame
 	verify(main._overlay_valid() and campus.paused,"D201 approach opens compulsory experiment intro")

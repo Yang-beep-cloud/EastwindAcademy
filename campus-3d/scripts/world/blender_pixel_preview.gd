@@ -17,6 +17,7 @@ var world: Node3D
 var model: Node3D
 var grove := preload("res://scripts/world/campus_grove.gd").new()
 var spring := preload("res://scripts/world/campus_spring.gd").new()
+const CAMPUS_PLAYER := preload("res://scripts/world/campus_player_3d.gd")
 var camera: Camera3D
 var character: CharacterBody3D
 var puppet: Node2D
@@ -274,7 +275,7 @@ func _outline(raw: Array) -> PackedVector2Array:
 	return outline
 
 func _build_character() -> void:
-	character = CharacterBody3D.new()
+	character = CAMPUS_PLAYER.new()
 	character.name = "ScaleCalibratedStudent"
 	world.add_child(character)
 	character.position = design_position(data.spawn)+Vector3.UP*0.2

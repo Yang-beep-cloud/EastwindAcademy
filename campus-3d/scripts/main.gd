@@ -430,6 +430,11 @@ func _open_experiment() -> void:
 func _on_visit(place: Dictionary) -> void:
 	var kind := str(place.get("kind", ""))
 	if campus:
+		# A visit is a walking-mode interaction. Closing the atlas first keeps
+		# the player contract consistent when a panel or a test invokes a visit
+		# directly from a selected map entry.
+		if campus.has_method("set_atlas") and campus.get("map_open"):
+			campus.set_atlas(false)
 		campus.set_paused(true)
 	match kind:
 		"gym", "classroom", "shoot":
